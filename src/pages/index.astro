@@ -8,6 +8,13 @@ import laundromat from '../assets/hakea-street/laundromat.webp';
 import shed from '../assets/hakea-street/shed.webp';
 import galahs from '../assets/hakea-street/galahs.webp';
 
+const metadata = {
+  canonical: 'https://ad2.design/',
+  openGraphTitle: 'AD² — Dmitriy Antipin',
+  openGraphDescription: 'Independent designer portfolio featuring selected work in digital design, art direction and design systems.',
+  siteName: 'AD²',
+};
+
 const featuredProjects: Array<{
   project: typeof hakeaStreet;
   image: ImageMetadata;
@@ -40,14 +47,18 @@ const notes = [
   },
 ];
 ---
-<Portfolio title="AD² · Dmitriy Antipin" description="Dmitriy Antipin's design portfolio and selected work.">
+<Portfolio
+  title="Dmitriy Antipin — Independent Designer &amp; Art Director"
+  description="Independent UI/UX Designer and Art Director specializing in websites, digital experiences and scalable design systems. Available for projects worldwide."
+  {metadata}
+>
   <section class="intro" aria-labelledby="intro-title">
     <h1 id="intro-title">Dmitriy Antipin</h1>
-    <p>Design portfolio and selected work.</p>
+    <p>Independent Designer &amp; Art Director specializing in websites, digital experiences and scalable design systems.</p>
     <a class="explore" href="#work">Scroll to explore</a>
   </section>
   <section id="work" class="work" aria-labelledby="work-title">
-    <h2 id="work-title" class="visually-hidden">Selected work</h2>
+    <h2 id="work-title" class="visually-hidden">Selected Works</h2>
     <work-presentation>
       {featuredProjects.map(({ project, image, year }, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
@@ -67,9 +78,9 @@ const notes = [
     <div class="ethos-content">
       <h2 id="ethos-title">Ethos</h2>
       <div class="ethos-text">
-        <p>Design that makes complex subjects clear and brings each project’s character into focus.</p>
-        <a href="#about-dmitriy">About <span aria-hidden="true">→</span></a>
-        <p id="about-dmitriy" tabindex="-1">AD² is the design portfolio of Dmitriy Antipin.</p>
+        <p>I create digital experiences that bring together visual identity, functionality and business objectives.</p>
+        <a href="#about-dmitriy">More About Me <span aria-hidden="true">→</span></a>
+        <p id="about-dmitriy" tabindex="-1">With over five years of experience in digital design, I work across industries, helping brands and businesses translate complex ideas into clear, distinctive and functional digital experiences. My approach combines strategic thinking, art direction and attention to detail — from the initial concept to the final product.</p>
       </div>
       <ethos-reel aria-hidden="true">
         {ethosImages.map((image, index) => (
@@ -94,7 +105,7 @@ const notes = [
             <h3>{note.title}</h3>
             <p>{note.summary}</p>
             <details>
-              <summary>Read more<span class="visually-hidden"> about {note.title}</span></summary>
+              <summary>Read Article<span class="visually-hidden"> about {note.title}</span></summary>
               <p>{note.text}</p>
             </details>
           </article>

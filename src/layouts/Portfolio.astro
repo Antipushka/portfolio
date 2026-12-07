@@ -7,9 +7,15 @@ interface Props {
   title: string;
   description: string;
   theme?: ProjectTheme;
+  metadata?: {
+    canonical: string;
+    openGraphTitle: string;
+    openGraphDescription: string;
+    siteName: string;
+  };
 }
 
-const { title, description, theme } = Astro.props;
+const { title, description, theme, metadata } = Astro.props;
 const themeStyle = theme && {
   '--paper': theme.background,
   '--ink': theme.foreground,
@@ -27,6 +33,15 @@ const themeStyle = theme && {
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    {metadata && (
+      <>
+        <link rel="canonical" href={metadata.canonical} />
+        <meta property="og:title" content={metadata.openGraphTitle} />
+        <meta property="og:description" content={metadata.openGraphDescription} />
+        <meta property="og:site_name" content={metadata.siteName} />
+        <meta property="og:url" content={metadata.canonical} />
+      </>
+    )}
     <ClientRouter fallback="swap" />
   </head>
   <body>
@@ -37,14 +52,15 @@ const themeStyle = theme && {
         <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
         <nav aria-label="Main navigation">
           <a href={theme ? '/#work' : '#work'}>Works</a>
+          {metadata && <a href="/#about">About</a>}
           <span aria-disabled="true">Shots</span>
-          <a href="/#about">About</a>
+          {!metadata && <a href="/#about">About</a>}
           <a href="/#journal">Journal</a>
           <span aria-disabled="true">Contact</span>
         </nav>
       </details>
       {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
-        : <span class="site-status">Design portfolio</span>}
+        : <span class="site-status">{metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
     </header>
     <main id="content" tabindex="-1">
       <slot />
