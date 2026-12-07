@@ -1,19 +1,79 @@
 ---
+import { Image } from 'astro:assets';
 import Portfolio from '../../layouts/Portfolio.astro';
+import { hakeaStreet as project, publicationsFor } from '../../data/projects';
+import sitePlan from '../../assets/hakea-street/site-plan.webp';
+import yard from '../../assets/hakea-street/yard.webp';
+import office from '../../assets/hakea-street/office.webp';
+import laundromat from '../../assets/hakea-street/laundromat.webp';
+import shed from '../../assets/hakea-street/shed.webp';
+import magpie from '../../assets/hakea-street/magpie.webp';
+import galahs from '../../assets/hakea-street/galahs.webp';
+
+const publications = publicationsFor(project);
+const gallery = [
+  { image: sitePlan, alt: 'Diagram of the working premises and open land on the same title', caption: 'Site plan from the listing', wide: true, diagram: true },
+  { image: office, alt: 'Meeting table and chairs in the office', caption: 'Office' },
+  { image: laundromat, alt: 'Working coin-operated laundromat machine', caption: 'Laundromat' },
+  { image: shed, alt: 'Storage shed in the back yard', caption: 'Outbuildings', wide: true },
+  { image: magpie, alt: 'Magpie standing in the grass at the property', caption: 'Magpie' },
+  { image: galahs, alt: 'Two pink galahs on the lawn', caption: 'Galahs' },
+  { image: yard, alt: 'View of the yard and open sky over the property', caption: 'The property and its setting', wide: true },
+];
 ---
-<Portfolio title="9 Hakea Street · AD²" description="A sample project page for the AD² portfolio prototype." project>
+<Portfolio title={`${project.title} · AD²`} description="A property listing case study for 9 Hakea Street, Lucindale." theme={project.theme}>
   <article class="case">
     <header class="case-header">
-      <span class="case-index" aria-hidden="true">01</span>
-      <h1 id="project-title" tabindex="-1">9 Hakea Street</h1>
+      <span class="case-index" aria-hidden="true">{project.number}</span>
+      <h1 id="project-title" tabindex="-1">{project.title}</h1>
     </header>
     <div class="cover case-cover" aria-hidden="true">
       <span class="cover-address">9 Hakea<br />Street.</span>
       <span class="cover-location">Lucindale, SA</span>
     </div>
-    <section class="case-summary" aria-labelledby="summary-title">
-      <h2 id="summary-title">Project sample</h2>
-      <p>This prototype uses the property listing supplied in the project files to demonstrate a case page.</p>
+    <section class="case-summary editorial-grid" aria-labelledby="summary-title">
+      <dl class="project-meta">
+        <div><dt>Project</dt><dd>{project.title}</dd></div>
+        <div><dt>Type</dt><dd>{project.type}</dd></div>
+        <div><dt>Location</dt><dd>{project.location}</dd></div>
+        {publications.length > 0 && (
+          <div>
+            <dt>Publications</dt>
+            <dd>
+              <ul class="publications">
+                {publications.map(({ label, href }) => (
+                  <li><a href={href} target="_blank" rel="noopener noreferrer">{label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+      </dl>
+      <div>
+        <h2 id="summary-title" class="section-label">About</h2>
+        <p class="case-lead">One property, with a working roadside business and open land behind it.</p>
+        <p class="editorial-copy">The listing introduces the site as a whole before moving inside the office, laundromat and pet wash. It then follows the property beyond the working premises to the yard and outbuildings.</p>
+      </div>
+    </section>
+    <section class="case-gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">Project gallery</h2>
+      {gallery.map(({ image, alt, caption, wide, diagram }) => (
+        <figure class:list={{ 'gallery-wide': wide, 'gallery-diagram': diagram }}>
+          <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'} />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))}
+    </section>
+    <section class="case-credit editorial-grid" aria-labelledby="credit-title">
+      <h2 id="credit-title" class="section-label">Credits</h2>
+      <p class="editorial-copy">Project material and photographs from the supplied 9 Hakea Street listing.</p>
+    </section>
+    <figure class="case-statement editorial-grid">
+      <figcaption class="section-label">From the listing</figcaption>
+      <blockquote><p class="editorial-title">One title — a running business and room to grow.</p></blockquote>
+    </figure>
+    <section class="more-works" aria-labelledby="more-title">
+      <h2 id="more-title" class="editorial-title">Selected work</h2>
       <a class="back-link" href="/#work"><span aria-hidden="true">↖</span> Back to selected work</a>
     </section>
   </article>

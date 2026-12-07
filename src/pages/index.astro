@@ -1,5 +1,35 @@
 ---
+import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
+import { hakeaStreet } from '../data/projects';
+import yard from '../assets/hakea-street/yard.webp';
+import laundromat from '../assets/hakea-street/laundromat.webp';
+import shed from '../assets/hakea-street/shed.webp';
+import galahs from '../assets/hakea-street/galahs.webp';
+
+const notes = [
+  {
+    title: 'Start with the site plan',
+    image: yard,
+    alt: 'Back yard at 9 Hakea Street',
+    summary: 'How one diagram can make a mixed-use property easier to understand.',
+    text: 'The listing brings the working premises and the open land together in a single plan. It gives the reader a point of reference before the individual spaces are introduced.',
+  },
+  {
+    title: 'Give practical details room',
+    image: laundromat,
+    alt: 'Coin-operated machine at the laundromat',
+    summary: 'The small details that explain how a space is used.',
+    text: 'A close view of the laundromat equipment tells a different story from a wide view of the site. The two scales help describe the property and day-to-day use in the same presentation.',
+  },
+  {
+    title: 'A sense of place',
+    image: galahs,
+    alt: 'Two pink galahs on the lawn',
+    summary: 'What the photographs add to the address and floor area.',
+    text: 'Photographs of the yard and its surroundings give the listing a sense of place. The images show the setting that a plan or a list of features can only describe.',
+  },
+];
 ---
 <Portfolio title="AD² · Dmitriy Antipin" description="Dmitriy Antipin's design portfolio and selected work.">
   <section class="intro" aria-labelledby="intro-title">
@@ -9,15 +39,91 @@ import Portfolio from '../layouts/Portfolio.astro';
   </section>
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected work</h2>
-    <a id="featured-project" class="project-link" href="/works/hakea-street/">
+    <a id="featured-project" class="project-link" href={`/works/${hakeaStreet.slug}/`}>
       <div class="cover" aria-hidden="true">
         <span class="cover-address">9 Hakea<br />Street.</span>
         <span class="cover-location">Lucindale, SA</span>
       </div>
       <span class="project-caption">
-        <span>9 Hakea Street <small>Prototype sample</small></span>
-
+        <span>{hakeaStreet.title} <small>{hakeaStreet.type}</small></span>
       </span>
     </a>
   </section>
+  <section id="about" class="ethos editorial-grid" aria-labelledby="ethos-title" tabindex="-1">
+    <h2 id="ethos-title" class="section-label">Ethos</h2>
+    <div>
+      <p class="editorial-title">A design portfolio by Dmitriy Antipin.</p>
+      <p class="editorial-copy">Selected projects and notes on the decisions behind them.</p>
+    </div>
+  </section>
+  <div class="home-media" aria-label="Details from 9 Hakea Street">
+    <Image src={yard} alt="Yard and open sky at 9 Hakea Street" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 58vw" />
+    <Image src={shed} alt="Storage shed in the back yard" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 42vw" />
+  </div>
+  <section id="journal" class="journal" aria-labelledby="journal-title" tabindex="-1">
+    <div class="journal-header">
+      <h2 id="journal-title" class="editorial-title">Journal</h2>
+      <journal-controls hidden>
+        <button type="button" data-direction="-1" aria-label="Previous journal entry">←</button>
+        <button type="button" data-direction="1" aria-label="Next journal entry">→</button>
+      </journal-controls>
+    </div>
+    <ul class="journal-list" aria-label="Notes on the Hakea Street listing">
+      {notes.map((note) => (
+        <li>
+          <article>
+            <Image src={note.image} alt={note.alt} widths={[400, 640, 960]} sizes="(max-width: 680px) 84vw, 32vw" />
+            <h3>{note.title}</h3>
+            <p>{note.summary}</p>
+            <details>
+              <summary>Read more<span class="visually-hidden"> about {note.title}</span></summary>
+              <p>{note.text}</p>
+            </details>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Portfolio>
+
+<script>
+  class JournalControls extends HTMLElement {
+    connectedCallback() {
+      const list = this.closest('.journal')?.querySelector<HTMLUListElement>('.journal-list');
+      const card = list?.firstElementChild;
+      if (!list || !card) return;
+
+      const previous = this.querySelector<HTMLButtonElement>('[data-direction="-1"]');
+      const next = this.querySelector<HTMLButtonElement>('[data-direction="1"]');
+      if (!previous || !next) return;
+      this.abort?.abort();
+      this.abort = new AbortController();
+      const { signal } = this.abort;
+
+      const update = () => {
+        const max = list.scrollWidth - list.clientWidth;
+        this.hidden = max < 2;
+        previous.disabled = list.scrollLeft < 2;
+        next.disabled = list.scrollLeft > max - 2;
+      };
+      const move = (direction: number) => {
+        const gap = parseFloat(getComputedStyle(list).columnGap);
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        list.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior });
+      };
+
+      previous.addEventListener('click', () => move(-1), { signal });
+      next.addEventListener('click', () => move(1), { signal });
+      list.addEventListener('scroll', update, { signal, passive: true });
+      window.addEventListener('resize', update, { signal });
+      update();
+    }
+
+    private abort?: AbortController;
+
+    disconnectedCallback() {
+      this.abort?.abort();
+    }
+  }
+  customElements.define('journal-controls', JournalControls);
+</script>

@@ -1,17 +1,26 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '../styles/portfolio.css';
+import type { ProjectTheme } from '../data/projects';
 
 interface Props {
   title: string;
   description: string;
-  project?: boolean;
+  theme?: ProjectTheme;
 }
 
-const { title, description, project = false } = Astro.props;
+const { title, description, theme } = Astro.props;
+const themeStyle = theme && {
+  '--paper': theme.background,
+  '--ink': theme.foreground,
+  '--muted': theme.muted,
+  '--line': theme.border,
+  '--focus': theme.accent,
+  '--accent': theme.accent,
+};
 ---
 <!doctype html>
-<html lang="en" data-theme={project ? 'project' : 'neutral'}>
+<html lang="en" data-theme={theme ? 'project' : 'neutral'} style={themeStyle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,14 +36,14 @@ const { title, description, project = false } = Astro.props;
       <details class="site-menu">
         <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
         <nav aria-label="Main navigation">
-          <a href={project ? '/#work' : '#work'}>Works</a>
+          <a href={theme ? '/#work' : '#work'}>Works</a>
           <span aria-disabled="true">Shots</span>
-          <span aria-disabled="true">About</span>
-          <span aria-disabled="true">Journal</span>
+          <a href="/#about">About</a>
+          <a href="/#journal">Journal</a>
           <span aria-disabled="true">Contact</span>
         </nav>
       </details>
-      {project ? <span class="site-status" data-progress aria-hidden="true">0%</span>
+      {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
         : <span class="site-status">Design portfolio</span>}
     </header>
     <main id="content" tabindex="-1">
@@ -42,6 +51,12 @@ const { title, description, project = false } = Astro.props;
     </main>
     <footer class="site-footer">
       <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+      <nav aria-label="Footer navigation">
+        <p>Sitemap</p>
+        <a href="/#work">Works</a>
+        <a href="/#about">About</a>
+        <a href="/#journal">Journal</a>
+      </nav>
       <span>Dmitriy Antipin</span>
     </footer>
     <script>
@@ -69,8 +84,9 @@ const { title, description, project = false } = Astro.props;
         const link = event.target.closest<HTMLAnchorElement>('.site-menu a');
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         closeMenu();
-        if (link.pathname === location.pathname) {
-          document.querySelector<HTMLElement>('#featured-project')?.focus({ preventScroll: true });
+        if (link.hash && link.pathname === location.pathname) {
+          const destination = link.hash === '#work' ? '#featured-project' : link.hash;
+          document.querySelector<HTMLElement>(destination)?.focus({ preventScroll: true });
         }
       });
 
