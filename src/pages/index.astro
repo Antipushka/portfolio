@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { hakeaStreet } from '../data/projects';
+import { featuredProjects } from '../data/featured-projects';
 import yard from '../assets/hakea-street/yard.webp';
 import laundromat from '../assets/hakea-street/laundromat.webp';
 import shed from '../assets/hakea-street/shed.webp';
@@ -15,13 +16,17 @@ const metadata = {
   siteName: 'AD²',
 };
 
-const featuredProjects: Array<{
-  project: typeof hakeaStreet;
+// Keep the established showcase until its full replacement is ready.
+const works: Array<{
+  project: { slug: string; title: string; type: string; year?: number };
   image: ImageMetadata;
-  year?: number;
-}> = [{ project: hakeaStreet, image: yard }];
+}> = featuredProjects.length === 4
+  ? featuredProjects.map((project) => ({ project, image: project.cover }))
+  : [{ project: hakeaStreet, image: yard }];
 
-const ethosImages = [laundromat, shed, yard, galahs];
+const ethosImages = featuredProjects.length === 4
+  ? featuredProjects.map((project) => project.cover)
+  : [laundromat, shed, yard, galahs];
 
 const notes = [
   {
@@ -60,14 +65,14 @@ const notes = [
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected Works</h2>
     <work-presentation>
-      {featuredProjects.map(({ project, image, year }, index) => (
+      {works.map(({ project, image }, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
-          <Image class="work-image" src={image} alt="" widths={[480, 800, 1200]} sizes="100vw" />
+          <Image class="work-image" src={image} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
           <span class="work-meta">
             <span>{project.title}</span>
             <span class="work-info">
               <span class="work-type">{project.type}</span>
-              {year && <span class="work-year">{year}</span>}
+              {project.year && <span class="work-year">{project.year}</span>}
             </span>
           </span>
         </a>
@@ -78,9 +83,9 @@ const notes = [
     <div class="ethos-content">
       <h2 id="ethos-title">Ethos</h2>
       <div class="ethos-text">
-        <p>I create digital experiences that bring together visual identity, functionality and business objectives.</p>
+        <p>I design digital products and websites, bringing interface, identity and system together.</p>
         <a href="#about-dmitriy">More About Me <span aria-hidden="true">→</span></a>
-        <p id="about-dmitriy" tabindex="-1">With over five years of experience in digital design, I work across industries, helping brands and businesses translate complex ideas into clear, distinctive and functional digital experiences. My approach combines strategic thinking, art direction and attention to detail — from the initial concept to the final product.</p>
+        <p id="about-dmitriy" tabindex="-1">I’m Dmitriy Antipin, an independent Senior UI/UX Designer. My work spans digital products, web design and development, and visual systems. I bring art direction and interface design together from the initial concept through implementation.</p>
       </div>
       <ethos-reel aria-hidden="true">
         {ethosImages.map((image, index) => (
