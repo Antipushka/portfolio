@@ -3,11 +3,12 @@ import Portfolio from '../layouts/Portfolio.astro';
 ---
 <Portfolio title="AD² · Dmitriy Antipin" description="Dmitriy Antipin's design portfolio and selected work.">
   <section class="intro" aria-labelledby="intro-title">
-    <p>Design portfolio</p>
-    <h1 id="intro-title">Dmitriy<br />Antipin.</h1>
+    <h1 id="intro-title">Dmitriy Antipin</h1>
+    <p>Design portfolio and selected work.</p>
+    <a class="explore" href="#work">Scroll to explore</a>
   </section>
   <section id="work" class="work" aria-labelledby="work-title">
-    <h2 id="work-title">Selected work</h2>
+    <h2 id="work-title" class="visually-hidden">Selected work</h2>
     <a id="featured-project" class="project-link" href="/works/hakea-street/">
       <div class="cover" aria-hidden="true">
         <span class="cover-address">9 Hakea<br />Street.</span>
@@ -15,7 +16,7 @@ import Portfolio from '../layouts/Portfolio.astro';
       </div>
       <span class="project-caption">
         <span>9 Hakea Street <small>Prototype sample</small></span>
-        <span class="project-arrow" aria-hidden="true">↗</span>
+
       </span>
     </a>
   </section>
