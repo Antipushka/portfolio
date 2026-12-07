@@ -1,12 +1,12 @@
 :root {
-  color-scheme: light;
-  --paper: #e8e7e2;
-  --ink: #191a1a;
-  --muted: #545552;
-  --line: #a2a29b;
-  --focus: #2147ba;
-  --cover: #243451;
-  --cover-ink: #e5edff;
+  color-scheme: dark;
+  --paper: #000;
+  --ink: #f5f5f5;
+  --muted: #b8b8b8;
+  --line: #777;
+  --focus: #fff;
+  --cover: #242424;
+  --cover-ink: #f5f5f5;
   --gutter: clamp(1rem, 5vw, 5rem);
   --motion: 540ms;
   --ease: cubic-bezier(.65, 0, .25, 1);
@@ -16,12 +16,7 @@
 }
 
 :root[data-theme="project"] {
-  color-scheme: dark;
   --paper: #17243a;
-  --ink: #f2f5ff;
-  --muted: #c1cce1;
-  --line: #7787a3;
-  --focus: #bacdff;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,7 +86,6 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
   line-height: .84;
   letter-spacing: -.095em;
 }
-.intro h1 span { color: var(--focus); }
 
 .work {
   margin: 0 var(--gutter);
