@@ -1,0 +1,57 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/portfolio.css';
+
+interface Props {
+  title: string;
+  description: string;
+  project?: boolean;
+}
+
+const { title, description, project = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme={project ? 'project' : 'neutral'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+      <nav aria-label="Main navigation">
+        <a href={project ? '/#work' : '#work'}>Selected work <span aria-hidden="true">↘</span></a>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+      <span>Dmitriy Antipin</span>
+    </footer>
+    <script>
+      let returningToWork = false;
+
+      document.addEventListener('astro:before-preparation', (event) => {
+        returningToWork = event.from.pathname.startsWith('/works/')
+          && event.to.pathname === '/'
+          && (event.navigationType === 'traverse' || event.to.hash === '#work');
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        if (returningToWork) {
+          document.querySelector<HTMLAnchorElement>('#featured-project')?.focus({ preventScroll: true });
+          returningToWork = false;
+        } else if (location.pathname.startsWith('/works/')) {
+          document.querySelector<HTMLElement>('#project-title')?.focus({ preventScroll: true });
+        }
+      });
+    </script>
+  </body>
+</html>
