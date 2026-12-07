@@ -1,11 +1,20 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { hakeaStreet } from '../data/projects';
 import yard from '../assets/hakea-street/yard.webp';
 import laundromat from '../assets/hakea-street/laundromat.webp';
 import shed from '../assets/hakea-street/shed.webp';
 import galahs from '../assets/hakea-street/galahs.webp';
+
+const featuredProjects: Array<{
+  project: typeof hakeaStreet;
+  image: ImageMetadata;
+  year?: number;
+}> = [{ project: hakeaStreet, image: yard }];
+
+const ethosImages = [laundromat, shed, yard, galahs];
 
 const notes = [
   {
@@ -39,27 +48,36 @@ const notes = [
   </section>
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected work</h2>
-    <a id="featured-project" class="project-link" href={`/works/${hakeaStreet.slug}/`}>
-      <div class="cover" aria-hidden="true">
-        <span class="cover-address">9 Hakea<br />Street.</span>
-        <span class="cover-location">Lucindale, SA</span>
-      </div>
-      <span class="project-caption">
-        <span>{hakeaStreet.title} <small>{hakeaStreet.type}</small></span>
-      </span>
-    </a>
+    <work-presentation>
+      {featuredProjects.map(({ project, image, year }, index) => (
+        <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
+          <Image class="work-image" src={image} alt="" widths={[480, 800, 1200]} sizes="100vw" />
+          <span class="work-meta">
+            <span>{project.title}</span>
+            <span class="work-info">
+              <span class="work-type">{project.type}</span>
+              {year && <span class="work-year">{year}</span>}
+            </span>
+          </span>
+        </a>
+      ))}
+    </work-presentation>
   </section>
-  <section id="about" class="ethos editorial-grid" aria-labelledby="ethos-title" tabindex="-1">
-    <h2 id="ethos-title" class="section-label">Ethos</h2>
-    <div>
-      <p class="editorial-title">A design portfolio by Dmitriy Antipin.</p>
-      <p class="editorial-copy">Selected projects and notes on the decisions behind them.</p>
+  <section id="about" class="ethos" aria-labelledby="ethos-title" tabindex="-1">
+    <div class="ethos-content">
+      <h2 id="ethos-title">Ethos</h2>
+      <div class="ethos-text">
+        <p>Design that makes complex subjects clear and brings each project’s character into focus.</p>
+        <a href="#about-dmitriy">About <span aria-hidden="true">→</span></a>
+        <p id="about-dmitriy" tabindex="-1">AD² is the design portfolio of Dmitriy Antipin.</p>
+      </div>
+      <ethos-reel aria-hidden="true">
+        {ethosImages.map((image, index) => (
+          <Image src={image} alt="" width={346} class:list={{ 'is-current': index === 0 }} />
+        ))}
+      </ethos-reel>
     </div>
   </section>
-  <div class="home-media" aria-label="Details from 9 Hakea Street">
-    <Image src={yard} alt="Yard and open sky at 9 Hakea Street" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 58vw" />
-    <Image src={shed} alt="Storage shed in the back yard" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 42vw" />
-  </div>
   <section id="journal" class="journal" aria-labelledby="journal-title" tabindex="-1">
     <div class="journal-header">
       <h2 id="journal-title" class="editorial-title">Journal</h2>
@@ -87,6 +105,83 @@ const notes = [
 </Portfolio>
 
 <script>
+  class WorkPresentation extends HTMLElement {
+    private controller?: AbortController;
+    private frame = 0;
+
+    connectedCallback() {
+      const slides = Array.from(this.querySelectorAll('.project-link'));
+      this.controller?.abort();
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+
+      const update = () => {
+        this.frame = 0;
+        const viewportMiddle = window.innerHeight / 2;
+        for (const slide of slides) {
+          const { top, bottom } = slide.getBoundingClientRect();
+          slide.classList.toggle('is-current', top <= viewportMiddle && bottom > viewportMiddle);
+        }
+      };
+      const schedule = () => {
+        if (!this.frame) this.frame = requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', schedule, { passive: true, signal });
+      window.addEventListener('resize', schedule, { signal });
+      update();
+      this.dataset.ready = '';
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+  }
+
+  class EthosReel extends HTMLElement {
+    private observer?: IntersectionObserver;
+    private timer?: number;
+    private controller?: AbortController;
+
+    connectedCallback() {
+      this.disconnectedCallback();
+      const frames = Array.from(this.querySelectorAll('img'));
+      if (frames.length < 2) return;
+
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = Math.max(0, frames.findIndex((frame) => frame.classList.contains('is-current')));
+      let visible = false;
+      this.controller = new AbortController();
+
+      const resetTimer = () => {
+        window.clearInterval(this.timer);
+        if (!visible || motion.matches) return;
+        this.timer = window.setInterval(() => {
+          frames[current].classList.remove('is-current');
+          current = (current + 1) % frames.length;
+          frames[current].classList.add('is-current');
+        }, 2000);
+      };
+      this.observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        resetTimer();
+      });
+      this.observer.observe(this);
+      motion.addEventListener('change', resetTimer, { signal: this.controller.signal });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.controller?.abort();
+      window.clearInterval(this.timer);
+    }
+  }
+
+  customElements.define('work-presentation', WorkPresentation);
+  customElements.define('ethos-reel', EthosReel);
+
   class JournalControls extends HTMLElement {
     connectedCallback() {
       const list = this.closest('.journal')?.querySelector<HTMLUListElement>('.journal-list');
