@@ -5,10 +5,7 @@ import FloatingShots from '../components/FloatingShots.astro';
 import Services from '../components/Services.astro';
 import { notes } from '../data/journal';
 import { featuredProjects } from '../data/featured-projects';
-import yard from '../assets/hakea-street/yard.webp';
-import laundromat from '../assets/hakea-street/laundromat.webp';
-import shed from '../assets/hakea-street/shed.webp';
-import galahs from '../assets/hakea-street/galahs.webp';
+
 
 const metadata = {
   canonical: 'https://ad2.design/',
@@ -17,11 +14,7 @@ const metadata = {
   siteName: 'AD²',
 };
 
-const covers = featuredProjects.flatMap(({ cover }) => cover ? [cover] : []);
-const ethosImages = covers.length === featuredProjects.length
-  ? covers
-  : [laundromat, shed, yard, galahs];
-
+const aboutImages = featuredProjects.map(({ cover }) => cover);
 
 ---
 <Portfolio
@@ -39,10 +32,7 @@ const ethosImages = covers.length === featuredProjects.length
     <work-presentation>
       {featuredProjects.map((project, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
-          {project.cover
-            ? <Image class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
-            : <span class="work-image" style={{ backgroundColor: project.theme.background }} aria-hidden="true" />
-          }
+          <Image class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
           <span class="work-meta">
             <span>{project.title}</span>
             <span class="work-info">
@@ -62,7 +52,7 @@ const ethosImages = covers.length === featuredProjects.length
         <a href="/about/">More About Me <span aria-hidden="true">→</span></a>
       </div>
       <ethos-reel aria-hidden="true">
-        {ethosImages.map((image, index) => (
+        {aboutImages.map((image, index) => (
           <Image src={image} alt="" width={346} class:list={{ 'is-current': index === 0 }} />
         ))}
       </ethos-reel>
@@ -78,7 +68,7 @@ const ethosImages = covers.length === featuredProjects.length
         <button type="button" data-direction="1" aria-label="Next journal entry">→</button>
       </journal-controls>
     </div>
-    <ul class="journal-list" aria-label="Notes on the Hakea Street listing">
+    <ul class="journal-list" aria-label="Project notes">
       {notes.map((note) => (
         <li>
           <article>

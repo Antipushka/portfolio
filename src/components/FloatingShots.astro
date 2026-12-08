@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import laptop from '../assets/projects/kestrel/laptop-home.webp';
-import plan from '../assets/hakea-street/site-plan.webp';
-import yard from '../assets/hakea-street/yard.webp';
-import galahs from '../assets/hakea-street/galahs.webp';
+import { projectImage } from '../data/featured-projects';
 
-const shots = [laptop, yard, plan, galahs];
+const shots = [
+  projectImage('kestrel', 'phone-residence'),
+  projectImage('alcove', 'arch-pattern'),
+  projectImage('fara', 'photography'),
+  projectImage('morant', 'identity'),
+];
 ---
 <section class="floating-shots" aria-labelledby="floating-shots-title">
   <h2 id="floating-shots-title" class="visually-hidden">Shots</h2>

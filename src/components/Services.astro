@@ -1,15 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import plan from '../assets/hakea-street/site-plan.webp';
-import office from '../assets/hakea-street/office.webp';
-import laptop from '../assets/projects/kestrel/laptop-home.webp';
-import yard from '../assets/hakea-street/yard.webp';
+import { projectImage } from '../data/featured-projects';
 
 const services = [
-  { title: 'Strategy', image: plan },
-  { title: 'Branding', image: office },
-  { title: 'Web Design', image: laptop },
-  { title: 'Launch', image: yard },
+  { title: 'Strategy', image: projectImage('kestrel', 'plan-types') },
+  { title: 'Branding', image: projectImage('alcove', 'arch-pattern') },
+  { title: 'Web Design', image: projectImage('fara', 'apartment-search') },
+  { title: 'Launch', image: projectImage('morant', 'cart-checkout') },
 ];
 ---
 <section class="services" aria-labelledby="services-title">

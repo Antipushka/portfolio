@@ -27,7 +27,7 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       <span class="case-index" aria-hidden="true">{project.number}</span>
       <h1 id="project-title" tabindex="-1">{project.title}</h1>
     </header>
-    {project.cover ? <Image
+    <Image
       class="project-case-cover"
       src={project.cover}
       alt={`${project.title} presentation cover`}
@@ -35,7 +35,7 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
-    /> : <div class="project-case-cover project-case-cover-empty" aria-hidden="true" />}
+    />
     <CaseDetails {rows} publications={publicationsFor(project)} challenge={project.challenge}>
       <p>{project.overview}</p>
     </CaseDetails>
@@ -68,7 +68,6 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
 
 <style>
   .project-case-cover { display: block; width: 100%; height: auto; }
-  .project-case-cover-empty { aspect-ratio: 16 / 9; background: var(--cover); }
   .project-case-gallery + .project-case-gallery { margin-block-start: var(--gutter); }
   .project-case-gallery figure { align-self: center; }
   .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }

@@ -1,27 +1,25 @@
-import yard from '../assets/hakea-street/yard.webp';
-import laundromat from '../assets/hakea-street/laundromat.webp';
-import galahs from '../assets/hakea-street/galahs.webp';
+import { projectImage } from './featured-projects';
 
 export const notes = [
   {
-    title: 'Start with the site plan',
-    image: yard,
-    alt: 'Back yard at 9 Hakea Street',
-    summary: 'How one diagram can make a mixed-use property easier to understand.',
-    text: 'The listing brings the working premises and the open land together in a single plan. It gives the reader a point of reference before the individual spaces are introduced.',
+    title: 'Start with the floor plan',
+    image: projectImage('kestrel', 'tablet-floor-plan'),
+    alt: 'Kestrel Residence floor plan displayed on a tablet',
+    summary: 'Using a plan to connect search results with the building itself.',
+    text: 'A list makes residences easy to compare. An interactive floor plan then shows where a home sits in the building and gives buyers a clearer way to explore their shortlist.',
   },
   {
     title: 'Give practical details room',
-    image: laundromat,
-    alt: 'Coin-operated machine at the laundromat',
-    summary: 'The small details that explain how a space is used.',
-    text: 'A close view of the laundromat equipment tells a different story from a wide view of the site. The two scales help describe the property and day-to-day use in the same presentation.',
+    image: projectImage('alcove', 'digital-key'),
+    alt: 'Alcove digital key presentation on a cherry background',
+    summary: 'What happens when a brand moves from a website to a phone.',
+    text: 'Alcove’s digital key carries the club identity into a practical moment. The key stays prominent while typography, colour and the arched symbol connect it to the rest of the experience.',
   },
   {
     title: 'A sense of place',
-    image: galahs,
-    alt: 'Two pink galahs on the lawn',
-    summary: 'What the photographs add to the address and floor area.',
-    text: 'Photographs of the yard and its surroundings give the listing a sense of place. The images show the setting that a plan or a list of features can only describe.',
+    image: projectImage('fara', 'photography'),
+    alt: 'Fara architecture and interior photography',
+    summary: 'How architectural photography can give a property catalogue context.',
+    text: 'Fara pairs wide views of buildings with interior details. That shift in scale helps readers understand both the architecture and what it might feel like to live there.',
   },
 ];

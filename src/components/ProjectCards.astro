@@ -10,11 +10,11 @@ interface Props {
 const { projects, catalogue = false } = Astro.props;
 ---
 <ul class:list={["project-cards", { catalogue }]}>
-    {projects.map(({ slug, title, type, cover, theme }) => (
+    {projects.map(({ slug, title, type, cover }) => (
       <li>
         <a href={`/works/${slug}/`}>
-          <div class="more-works-cover" style={{ backgroundColor: theme.background }}>
-            {cover && <Image src={cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 33vw" />}
+          <div class="more-works-cover">
+            <Image src={cover} alt="" widths={[480, 800, 1200]} sizes={catalogue ? "(max-width: 680px) 100vw, 50vw" : "(max-width: 680px) 100vw, 33vw"} />
           </div>
           <div class="more-works-caption">
             <span>{title}</span>

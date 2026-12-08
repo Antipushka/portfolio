@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import type { ProjectLinks, ProjectTheme } from './projects';
-import frames from './project-frames.json';
 
 interface CaseChapter {
   title: string;
@@ -10,6 +9,7 @@ interface CaseChapter {
 interface FeaturedProject {
   slug: string;
   assetFolder: string;
+  coverFrame?: string;
   title: string;
   type: string;
   year?: number;
@@ -28,6 +28,7 @@ const projects: FeaturedProject[] = [
   {
     slug: 'kestrel-residence',
     assetFolder: 'kestrel',
+    coverFrame: 'laptop-home',
     title: 'Kestrel Residence',
     type: 'Website design & branding',
     year: 2026,
@@ -42,10 +43,10 @@ const projects: FeaturedProject[] = [
       {
         title: 'From the first screen to a shortlist',
         images: [
-          ['laptop-home', 'Laptop displaying the Kestrel Residence homepage'],
           ['home-search', 'Kestrel homepage introduction and apartment search controls'],
           ['laptop-residences', 'Residences catalogue shown on a laptop'],
           ['plan-types', 'Layout comparisons and apartment plan types'],
+          ['facade-selection', 'Building façade selection across desktop and mobile layouts'],
           ['phone-facade', 'Mobile interface for selecting a building façade'],
           ['tablet-floor-plan', 'Interactive floor plan displayed on a tablet'],
           ['phone-residence', 'Individual residence details shown on a phone'],
@@ -55,7 +56,7 @@ const projects: FeaturedProject[] = [
         title: 'A visual language drawn from the building',
         images: [
           ['logo', 'Three-arc Kestrel Residence symbol and wordmark'],
-          ['photography', 'Daylight architectural photography selected for Kestrel Residence'],
+          ['about-location', 'Kestrel Residence architecture, overview screens and neighbourhood map'],
           ['residence-sheet', 'Printed residence sheet showing property information'],
           ['business-card', 'Kestrel Residence business card mockup'],
         ],
@@ -80,10 +81,9 @@ const projects: FeaturedProject[] = [
         title: 'Finding the right club',
         images: [
           ['home', 'Alcove homepage design'],
-          ['clubs-day-pass', 'Homepage sections introducing the clubs and day pass'],
+          ['menu', 'Alcove navigation on desktop and mobile'],
           ['clubs-map', 'Alcove club directory and interactive map'],
           ['club-page', 'Detail page for an individual Alcove club'],
-          ['services', 'Alcove services presentation'],
         ],
       },
       {
@@ -97,9 +97,10 @@ const projects: FeaturedProject[] = [
       {
         title: 'A common identity across locations',
         images: [
-          ['logo-variations', 'Alcove logo variants across brand backgrounds'],
-          ['photography', 'Alcove photography direction for club spaces'],
-          ['stationery', 'Alcove printed stationery and brand applications'],
+          ['logo', 'Alcove logo on its signature cherry background'],
+          ['symbol', 'Alcove arched symbol and its construction'],
+          ['arch-pattern', 'Repeating Alcove arch pattern in cherry and ink'],
+          ['social-media', 'Alcove photography and identity in social media layouts'],
         ],
       },
     ],
@@ -194,24 +195,22 @@ const assets = import.meta.glob<ImageMetadata>('../assets/projects/*/*.webp', {
   import: 'default',
 });
 
-export const featuredProjects = projects.map((project, index) => {
-  const expected = frames.filter((frame) => frame.project === project.assetFolder);
-  const images = new Map(expected.flatMap(({ filename }) => {
-    const image = assets[`../assets/projects/${project.assetFolder}/${filename}`];
-    return image ? [[filename, image] as const] : [];
-  }));
-  const cover = images.get('cover.webp');
+export function projectImage(project: string, filename: string): ImageMetadata {
+  const image = assets[`../assets/projects/${project}/${filename}.webp`];
+  if (!image) throw new Error(`Missing project image: ${project}/${filename}.webp`);
+  return image;
+}
 
-  return {
-    ...project,
-    number: String(index + 1).padStart(2, '0'),
-    cover,
-    chapters: project.chapters.map((chapter) => ({
-      ...chapter,
-      images: chapter.images.flatMap(([name, alt]) => {
-        const image = images.get(`${name}.webp`);
-        return image ? [{ image, alt }] : [];
-      }),
+export const featuredProjects = projects.map((project, index) => ({
+  ...project,
+  number: String(index + 1).padStart(2, '0'),
+  cover: projectImage(project.assetFolder, project.coverFrame ?? 'cover'),
+  chapters: project.chapters.map((chapter) => ({
+    ...chapter,
+    images: chapter.images.map(([name, alt]) => ({
+      name,
+      image: projectImage(project.assetFolder, name),
+      alt,
     })),
-  };
-});
+  })),
+}));

@@ -1,17 +1,10 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import SectionPage from '../layouts/SectionPage.astro';
-import { featuredProjects } from '../data/featured-projects';
-import { hakeaGallery } from '../data/hakea-gallery';
+import { shots } from '../data/shots';
 
-const shots = [
-  ...featuredProjects.flatMap(({ title, slug, chapters }) =>
-    chapters.flatMap(({ images }) => images.map(({ image, alt }) => ({ image, alt, title, slug })))
-  ),
-  ...hakeaGallery.map(({ image, alt, caption }) => ({ image, alt, title: caption, slug: 'hakea-street' })),
-];
 const previews = await Promise.all(shots.map(({ image }) =>
-  getImage({ src: image, width: Math.min(image.width, image.width >= 1200 ? 1200 : 800) })
+  getImage({ src: image, width: Math.min(image.width, 1200) })
 ));
 
 ---
@@ -32,7 +25,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
               <Image
                 src={image}
                 alt={alt}
-                widths={[320, 480, 640, 960]}
+                widths={[480, 800]}
                 sizes="(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 25vw"
                 loading={index < 2 ? 'eager' : 'lazy'}
               />
