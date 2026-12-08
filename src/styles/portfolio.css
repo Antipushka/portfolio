@@ -53,12 +53,13 @@ a { color: inherit; text-underline-offset: .25em; }
   align-items: center;
   height: var(--header-height);
   padding-inline: var(--gutter);
-  background: var(--paper);
+  pointer-events: none;
   font-size: 14px;
   letter-spacing: -.035em;
   view-transition-name: portfolio-header;
 }
 
+.site-header :is(.wordmark, summary, nav) { pointer-events: auto; }
 .wordmark { width: fit-content; text-decoration: none; font-weight: 700; }
 .site-menu { grid-area: 1 / 2; display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .site-menu summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
