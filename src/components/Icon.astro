@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: 'arrow-right-up' | 'arrow-right' | 'arrow-left' | 'close' | 'chevron-right';
+  fallback?: string;
+}
+
+const { name, fallback } = Astro.props;
+// UIcons Free artwork is supplied at build time so the public repo contains no icon files.
+const icons = JSON.parse(import.meta.env.AD2_UICONS_SVG || '{}') as Partial<Record<Props['name'], string>>;
+const svg = icons[name];
+const mask = svg && `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+---
+
+{mask
+  ? <span class="ui-icon" aria-hidden="true" style={{ '--icon-mask': mask }}></span>
+  : fallback && <span aria-hidden="true">{fallback}</span>}
+
+<style>
+  .ui-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -.125em;
+    background: currentColor;
+    mask: var(--icon-mask) center / contain no-repeat;
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import SectionPage from '../layouts/SectionPage.astro';
 import { shots } from '../data/shots';
 
@@ -38,12 +39,12 @@ const previews = await Promise.all(shots.map(({ image }) =>
     <dialog class="shot-preview" aria-labelledby="shot-preview-title">
       <div class="shot-preview-content">
         <form method="dialog">
-          <button type="submit" autofocus aria-label="Close image">×</button>
+          <button type="submit" autofocus aria-label="Close image"><Icon name="close" fallback="Close" /></button>
         </form>
         <img data-detail-image alt="" />
         <div class="shot-preview-caption">
           <h2 id="shot-preview-title"></h2>
-          <a data-case-link href="/works/">View project <span aria-hidden="true">↗</span></a>
+          <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
         </div>
       </div>
     </dialog>
@@ -118,8 +119,9 @@ const previews = await Promise.all(shots.map(({ image }) =>
     background: var(--paper);
     color: var(--ink);
     cursor: pointer;
-    font-size: 24px;
+    font-size: 12px;
   }
+  .shot-preview button :global(.ui-icon) { font-size: 24px; }
   .shot-preview img {
     display: block;
     width: 100%;

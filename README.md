@@ -12,3 +12,7 @@ ASTRO_TELEMETRY_DISABLED=1 npm run build
 ```
 
 Open `/` or `/works/hakea-street/`. Astro's client router uses View Transitions when available. Direct routes and the link back to selected work are also available without client JavaScript. The palette, typography and motion are provisional for design review.
+
+Interface icons use the Round Medium Outline style from [UIcons Free](https://www.uicons.com/legal/free-license). Supply the SVG strings in a private build environment variable named `AD2_UICONS_SVG` as a JSON object keyed by `arrow-right-up`, `arrow-right`, `arrow-left`, `close` and `chevron-right`. Keep the SVG originals out of the public repository. A build without the variable uses text labels.
+
+The Sports sector uses an [illustrative photograph](https://images.unsplash.com/photo-1552674605-db6ffd4facb5) under the [Unsplash License](https://unsplash.com/license).

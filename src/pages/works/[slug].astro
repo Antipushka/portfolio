@@ -16,12 +16,12 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const rows: [string, string][] = [
   ['Project', project.title],
-  ['Type', project.type],
+  ['Sector', project.sector],
 ];
 if (project.year) rows.push(['Year', String(project.year)]);
 rows.push(['Role', project.role], ['Scope', project.scope]);
 ---
-<Portfolio title={`${project.title} — ${project.type} · AD²`} description={project.description} theme={project.theme}>
+<Portfolio title={`${project.title} — ${project.sector} · AD²`} description={project.description} theme={project.theme}>
   <article class="case">
     <header class="case-header">
       <span class="case-index" aria-hidden="true">{project.number}</span>

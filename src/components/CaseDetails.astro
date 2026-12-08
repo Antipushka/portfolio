@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 interface Props {
   rows: [label: string, value: string][];
   publications?: { label: string; href: string }[];
@@ -33,7 +35,7 @@ const { rows, publications = [], challenge } = Astro.props;
             {publications.map(({ label, href }) => (
               <li>
                 <a href={href} target="_blank" rel="noopener noreferrer">
-                  {label} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+                  {label} <Icon name="arrow-right-up" /><span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}

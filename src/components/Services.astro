@@ -1,20 +1,23 @@
 ---
 import { Image } from 'astro:assets';
 import { projectImage } from '../data/featured-projects';
+import sports from '../assets/services/sports.webp';
 
-const services = [
-  { title: 'Strategy', image: projectImage('kestrel', 'plan-types') },
-  { title: 'Branding', image: projectImage('alcove', 'arch-pattern') },
-  { title: 'Web Design', image: projectImage('fara', 'apartment-search') },
-  { title: 'Launch', image: projectImage('morant', 'cart-checkout') },
+const sectors = [
+  { title: 'B2B E-commerce', image: projectImage('morant', 'cart-checkout') },
+  { title: 'Sports', image: sports },
+  { title: 'Real Estate', image: projectImage('kestrel', 'plan-types') },
+  { title: 'Corporate', image: projectImage('morant', 'about-company') },
+  { title: 'Hospitality', image: projectImage('alcove', 'club-page') },
+  { title: 'Manufacturing', image: projectImage('morant', 'production-process') },
 ];
 ---
 <section class="services" aria-labelledby="services-title">
-  <scroll-services>
+  <scroll-services style={{ '--sector-count': sectors.length }}>
     <div class="service-stage">
       <h2 id="services-title">Services</h2>
       <ul>
-        {services.map(({ title, image }, index) => (
+        {sectors.map(({ title, image }, index) => (
           <li class:list={{ 'is-current': index === 0 }}>
             <span>{title}</span>
             <Image src={image} alt="" widths={[320, 480, 640]} sizes="(max-width: 680px) 29vw, 24vw" />
@@ -44,8 +47,12 @@ const services = [
   li + li { margin-block-start: var(--gutter); }
   img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
 
+  @media (max-width: 390px) {
+    li { font-size: clamp(26px, 8.72vw, 34px); }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    scroll-services[data-ready] { min-block-size: 250svh; }
+    scroll-services[data-ready] { min-block-size: calc(88svh + var(--sector-count) * 40.5svh); }
     scroll-services[data-ready] .service-stage {
       position: sticky;
       top: var(--header-height);

@@ -140,7 +140,7 @@ work-presentation { display: block; --work-pin: 400px; }
   transition: opacity 320ms ease;
 }
 .work-info { display: flex; justify-content: space-between; gap: .75rem; }
-.work-type, .work-year { color: var(--muted); }
+.work-sector, .work-year { color: var(--muted); }
 work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-image { opacity: .6; }
 work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-meta { opacity: 0; }
 
@@ -300,9 +300,9 @@ ethos-reel img.is-current { opacity: 1; }
 
 @media (max-width: 1199px) {
   work-presentation { --work-pin: 322px; }
-  .work-meta { grid-template-columns: minmax(0, 1fr) auto; font-size: 20px; }
+  .work-meta { grid-template-columns: minmax(0, 1fr) fit-content(50%); column-gap: .75rem; font-size: 20px; }
   .work-year { display: none; }
-  .work-type { text-align: right; }
+  .work-info { justify-content: end; text-align: right; }
   .ethos { padding-bottom: 50px; }
   .ethos-content { grid-template-columns: 1fr; }
   .ethos-text { grid-column: auto; margin-top: 40px; }
@@ -345,7 +345,9 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .journal-list h3 { margin: .875rem 0 .4rem; font-size: 1.35rem; letter-spacing: -.035em; }
 .journal-list p { color: var(--muted); line-height: 1.45; }
 .journal-list details { margin-top: .75rem; }
-.journal-list summary { cursor: pointer; width: fit-content; }
+.journal-list summary { display: block; cursor: pointer; width: fit-content; }
+.journal-list summary::-webkit-details-marker { display: none; }
+.journal-list details[open] summary .ui-icon { transform: rotate(90deg); }
 .journal-list details p { margin-top: .75rem; }
 
 .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); padding-inline: var(--gutter); }

@@ -10,7 +10,7 @@ interface Project {
   title: string;
   number: string;
   location: string;
-  type: string;
+  sector: string;
   theme: ProjectTheme;
   links: ProjectLinks;
 }
@@ -20,7 +20,7 @@ export const hakeaStreet: Project = {
   title: '9 Hakea Street',
   number: '01',
   location: 'Lucindale, South Australia',
-  type: 'Property listing',
+  sector: 'Real Estate',
   theme: {
     background: '#17243a',
     foreground: '#fff',

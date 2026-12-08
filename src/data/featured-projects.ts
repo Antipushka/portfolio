@@ -11,7 +11,7 @@ interface FeaturedProject {
   assetFolder: string;
   coverFrame?: string;
   title: string;
-  type: string;
+  sector: string;
   year?: number;
   description: string;
   overview: string;
@@ -30,7 +30,7 @@ const projects: FeaturedProject[] = [
     assetFolder: 'kestrel',
     coverFrame: 'laptop-home',
     title: 'Kestrel Residence',
-    type: 'Website design & branding',
+    sector: 'Real Estate',
     year: 2026,
     description: 'A website and visual identity for a residential building in Warsaw’s Wola district.',
     overview: 'A website for a 24-storey residence in Warsaw’s Wola district. Buyers move from apartment search and façade selection to the floor plan of a specific home.',
@@ -80,7 +80,7 @@ const projects: FeaturedProject[] = [
     slug: 'alcove',
     assetFolder: 'alcove',
     title: 'Alcove',
-    type: 'Brand identity & website',
+    sector: 'Hospitality & Workspaces',
     year: 2026,
     description: 'A brand and digital experience for a network of private workspace clubs.',
     overview: 'Alcove brings private workspaces together across London, New York, Dubai, Lisbon, Singapore and Tokyo. The brand and website present each club through its rooms, service and membership experience.',
@@ -129,7 +129,7 @@ const projects: FeaturedProject[] = [
     slug: 'fara',
     assetFolder: 'fara',
     title: 'Fara',
-    type: 'Brand identity & digital platform',
+    sector: 'Real Estate',
     year: 2026,
     description: 'A visual identity and property-search platform for a residential developer in Barcelona and on the coast.',
     overview: 'Fara brings city residences and coastal developments into one catalogue. The site lets buyers move from a portfolio of projects to a building, a floor and a specific apartment.',
@@ -178,7 +178,7 @@ const projects: FeaturedProject[] = [
     slug: 'morant',
     assetFolder: 'morant',
     title: 'Morant®',
-    type: 'Brand identity & B2B e-commerce',
+    sector: 'B2B E-commerce',
     description: 'An industrial identity, corporate website and B2B ordering experience for a sandwich-panel manufacturer.',
     overview: 'Morant manufactures sandwich panels in Elektrostal. The site brings the factory, its products and completed projects together with a way to order directly from the manufacturer.',
     challenge: 'Help contractors select panels for a specific job, find evidence of the manufacturer’s work and place a business order online.',

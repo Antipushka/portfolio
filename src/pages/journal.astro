@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import SectionPage from '../layouts/SectionPage.astro';
 import { notes } from '../data/journal';
 ---
@@ -12,7 +13,7 @@ import { notes } from '../data/journal';
           <h2>{note.title}</h2>
           <p>{note.summary}</p>
           <details>
-            <summary>Read Article<span class="visually-hidden"> about {note.title}</span></summary>
+            <summary><Icon name="chevron-right" /> Read Article<span class="visually-hidden"> about {note.title}</span></summary>
             <p>{note.text}</p>
           </details>
         </article>

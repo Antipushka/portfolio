@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
 import FloatingShots from '../components/FloatingShots.astro';
+import Icon from '../components/Icon.astro';
 import Services from '../components/Services.astro';
 import { notes } from '../data/journal';
 import { featuredProjects } from '../data/featured-projects';
@@ -36,7 +37,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
           <span class="work-meta">
             <span>{project.title}</span>
             <span class="work-info">
-              <span class="work-type">{project.type}</span>
+              <span class="work-sector">{project.sector}</span>
               {project.year && <span class="work-year">{project.year}</span>}
             </span>
           </span>
@@ -49,7 +50,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
       <h2 id="about-title">About</h2>
       <div class="ethos-text">
         <p>I design digital products and websites, bringing interface, identity and system together.</p>
-        <a href="/about/">More About Me <span aria-hidden="true">→</span></a>
+        <a href="/about/">More About Me <Icon name="arrow-right" /></a>
       </div>
       <ethos-reel aria-hidden="true">
         {aboutImages.map((image, index) => (
@@ -64,8 +65,8 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     <div class="journal-header">
       <h2 id="journal-title" class="editorial-title">Journal</h2>
       <journal-controls hidden>
-        <button type="button" data-direction="-1" aria-label="Previous journal entry">←</button>
-        <button type="button" data-direction="1" aria-label="Next journal entry">→</button>
+        <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="arrow-left" fallback="Prev" /></button>
+        <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="arrow-right" fallback="Next" /></button>
       </journal-controls>
     </div>
     <ul class="journal-list" aria-label="Project notes">
@@ -76,7 +77,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
             <h3>{note.title}</h3>
             <p>{note.summary}</p>
             <details>
-              <summary>Read Article<span class="visually-hidden"> about {note.title}</span></summary>
+              <summary><Icon name="chevron-right" /> Read Article<span class="visually-hidden"> about {note.title}</span></summary>
               <p>{note.text}</p>
             </details>
           </article>

@@ -10,7 +10,7 @@ interface Props {
 const { projects, catalogue = false } = Astro.props;
 ---
 <ul class:list={["project-cards", { catalogue }]}>
-    {projects.map(({ slug, title, type, cover }) => (
+    {projects.map(({ slug, title, sector, cover }) => (
       <li>
         <a href={`/works/${slug}/`}>
           <div class="more-works-cover">
@@ -18,7 +18,7 @@ const { projects, catalogue = false } = Astro.props;
           </div>
           <div class="more-works-caption">
             <span>{title}</span>
-            <span>{type}</span>
+            <span>{sector}</span>
           </div>
         </a>
       </li>
