@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from '../../layouts/Portfolio.astro';
+import CaseDetails from '../../components/CaseDetails.astro';
 import { hakeaStreet as project, publicationsFor } from '../../data/projects';
 import sitePlan from '../../assets/hakea-street/site-plan.webp';
 import yard from '../../assets/hakea-street/yard.webp';
@@ -31,30 +32,13 @@ const gallery = [
       <span class="cover-address">9 Hakea<br />Street.</span>
       <span class="cover-location">Lucindale, SA</span>
     </div>
-    <section class="case-summary editorial-grid" aria-labelledby="summary-title">
-      <dl class="project-meta">
-        <div><dt>Project</dt><dd>{project.title}</dd></div>
-        <div><dt>Type</dt><dd>{project.type}</dd></div>
-        <div><dt>Location</dt><dd>{project.location}</dd></div>
-        {publications.length > 0 && (
-          <div>
-            <dt>Publications</dt>
-            <dd>
-              <ul class="publications">
-                {publications.map(({ label, href }) => (
-                  <li><a href={href} target="_blank" rel="noopener noreferrer">{label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        )}
-      </dl>
-      <div>
-        <h2 id="summary-title" class="section-label">About</h2>
-        <p class="case-lead">One property, with a working roadside business and open land behind it.</p>
-        <p class="editorial-copy">The listing introduces the site as a whole before moving inside the office, laundromat and pet wash. It then follows the property beyond the working premises to the yard and outbuildings.</p>
-      </div>
-    </section>
+    <CaseDetails
+      rows={[['Project', project.title], ['Type', project.type], ['Location', project.location]]}
+      {publications}
+    >
+      <p>One property, with a working roadside business and open land behind it.</p>
+      <p>The listing introduces the site as a whole before moving inside the office, laundromat and pet wash. It then follows the property beyond the working premises to the yard and outbuildings.</p>
+    </CaseDetails>
     <section class="case-gallery" aria-labelledby="gallery-title">
       <h2 id="gallery-title" class="visually-hidden">Project gallery</h2>
       {gallery.map(({ image, alt, caption, wide, diagram }) => (
@@ -64,17 +48,21 @@ const gallery = [
         </figure>
       ))}
     </section>
-    <section class="case-credit editorial-grid" aria-labelledby="credit-title">
-      <h2 id="credit-title" class="section-label">Credits</h2>
-      <p class="editorial-copy">Project material and photographs from the supplied 9 Hakea Street listing.</p>
-    </section>
-    <figure class="case-statement editorial-grid">
-      <figcaption class="section-label">From the listing</figcaption>
-      <blockquote><p class="editorial-title">One title — a running business and room to grow.</p></blockquote>
-    </figure>
-    <section class="more-works" aria-labelledby="more-title">
-      <h2 id="more-title" class="editorial-title">Selected work</h2>
-      <a class="back-link" href="/#work"><span aria-hidden="true">↖</span> Back to selected work</a>
+    <section class="case-details case-related" aria-label="Credits and selected work">
+      <div class="case-detail-row">
+        <h2 class="case-detail-label">Credits</h2>
+        <p>Project material and photographs from the supplied 9 Hakea Street listing.</p>
+      </div>
+      <figure class="case-detail-row">
+        <figcaption class="case-detail-label">From the listing</figcaption>
+        <blockquote><p>One title — a running business and room to grow.</p></blockquote>
+      </figure>
+      <div class="case-detail-row">
+        <h2 class="case-detail-label">Selected work</h2>
+        <ul class="case-detail-links">
+          <li><a href="/#work">Back to selected work <span aria-hidden="true">↖</span></a></li>
+        </ul>
+      </div>
     </section>
   </article>
 </Portfolio>

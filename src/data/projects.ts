@@ -13,7 +13,7 @@ interface Project {
   location: string;
   type: string;
   theme: ProjectTheme;
-  links: Partial<Record<'behance' | 'dprofile' | 'live', string>>;
+  links: ProjectLinks;
 }
 
 export const hakeaStreet: Project = {
@@ -32,15 +32,17 @@ export const hakeaStreet: Project = {
   links: {},
 };
 
+export type ProjectLinks = Partial<Record<'behance' | 'dprofile' | 'live', string>>;
+
 const publicationLabels = {
   behance: 'Behance',
   dprofile: 'Dprofile',
   live: 'Live Website',
 } as const;
 
-export function publicationsFor(project: Project) {
+export function publicationsFor(project: { slug: string; links?: ProjectLinks }) {
   return (Object.keys(publicationLabels) as (keyof typeof publicationLabels)[]).flatMap((key) => {
-    const href = project.links[key];
+    const href = project.links?.[key];
     if (!href) return [];
 
     const url = new URL(href);

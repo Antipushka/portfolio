@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { ProjectTheme } from './projects';
+import type { ProjectLinks, ProjectTheme } from './projects';
 import frames from './project-frames.json';
 
 interface CaseChapter {
@@ -20,6 +20,7 @@ interface FeaturedProject {
   role: string;
   scope: string;
   theme: ProjectTheme;
+  links?: ProjectLinks;
   chapters: CaseChapter[];
 }
 

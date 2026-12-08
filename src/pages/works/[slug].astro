@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from '../../layouts/Portfolio.astro';
+import CaseDetails from '../../components/CaseDetails.astro';
+import { publicationsFor } from '../../data/projects';
 import { featuredProjects } from '../../data/featured-projects';
 
 export function getStaticPaths() {
@@ -11,6 +13,12 @@ export function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
+const rows: [string, string][] = [
+  ['Project', project.title],
+  ['Type', project.type],
+];
+if (project.year) rows.push(['Year', String(project.year)]);
+rows.push(['Role', project.role], ['Scope', project.scope]);
 ---
 <Portfolio title={`${project.title} — ${project.type} · AD²`} description={project.description} theme={project.theme}>
   <article class="case">
@@ -27,24 +35,10 @@ const { project, next } = Astro.props;
       loading="eager"
       fetchpriority="high"
     /> : <div class="project-case-cover project-case-cover-empty" aria-hidden="true" />}
-    <section class="case-summary editorial-grid" aria-labelledby="summary-title">
-      <dl class="project-meta">
-        <div><dt>Project</dt><dd>{project.title}</dd></div>
-        <div><dt>Type</dt><dd>{project.type}</dd></div>
-        {project.year && <div><dt>Year</dt><dd>{project.year}</dd></div>}
-        <div><dt>Role</dt><dd>{project.role}</dd></div>
-        <div><dt>Scope</dt><dd>{project.scope}</dd></div>
-      </dl>
-      <div>
-        <h2 id="summary-title" class="section-label">About</h2>
-        <p class="case-lead">{project.description}</p>
-        <p class="editorial-copy">{project.overview}</p>
-      </div>
-    </section>
-    <section class="case-credit editorial-grid" aria-labelledby="challenge-title">
-      <h2 id="challenge-title" class="section-label">Challenge</h2>
-      <p class="editorial-copy">{project.challenge}</p>
-    </section>
+    <CaseDetails {rows} publications={publicationsFor(project)} challenge={project.challenge}>
+      <p>{project.description}</p>
+      <p>{project.overview}</p>
+    </CaseDetails>
     {project.chapters.map((chapter, index) => (
       <section aria-labelledby={`chapter-${index}`}>
         <header class="case-credit editorial-grid">
@@ -68,10 +62,14 @@ const { project, next } = Astro.props;
         </div>}
       </section>
     ))}
-    <section class="more-works" aria-labelledby="more-title">
-      <h2 id="more-title" class="editorial-title">Selected work</h2>
-      {next && <a class="back-link" href={`/works/${next.slug}/`}>{next.title} <span aria-hidden="true">↗</span></a>}
-      <a class="back-link" href="/#work"><span aria-hidden="true">↖</span> Back to selected work</a>
+    <section class="case-details case-related" aria-labelledby="more-title">
+      <div class="case-detail-row">
+        <h2 id="more-title" class="case-detail-label">Selected work</h2>
+        <ul class="case-detail-links">
+          {next && <li><a href={`/works/${next.slug}/`}>{next.title} <span aria-hidden="true">↗</span></a></li>}
+          <li><a href="/#work">Back to selected work <span aria-hidden="true">↖</span></a></li>
+        </ul>
+      </div>
     </section>
   </article>
 </Portfolio>
@@ -81,5 +79,4 @@ const { project, next } = Astro.props;
   .project-case-cover-empty { aspect-ratio: 16 / 9; background: var(--cover); }
   .project-case-gallery figure { align-self: center; }
   .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
-  .more-works .back-link { display: flex; }
 </style>
