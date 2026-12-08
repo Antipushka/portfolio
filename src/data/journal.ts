@@ -17,8 +17,8 @@ export const notes = [
   },
   {
     title: 'A sense of place',
-    image: projectImage('fara', 'photography'),
-    alt: 'Fara architecture and interior photography',
+    image: projectImage('fara', 'project-page'),
+    alt: 'Fara development page with architecture and location',
     summary: 'How architectural photography can give a property catalogue context.',
     text: 'Fara pairs wide views of buildings with interior details. That shift in scale helps readers understand both the architecture and what it might feel like to live there.',
   },

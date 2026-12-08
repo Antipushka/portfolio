@@ -27,7 +27,7 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       <span class="case-index" aria-hidden="true">{project.number}</span>
       <h1 id="project-title" tabindex="-1">{project.title}</h1>
     </header>
-    <Image
+    <Image quality={93} format="webp"
       class="project-case-cover"
       src={project.cover}
       alt={`${project.title} presentation cover`}
@@ -45,7 +45,7 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
           const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
           return (
             <figure class:list={{ 'gallery-wide': wide }}>
-              <Image
+              <Image quality={93} format="webp"
                 src={image}
                 alt={alt}
                 widths={[480, 800, 1200, 1920]}

@@ -1,0 +1,666 @@
+[
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/05 First screen and search.png",
+    "filename": "home-search.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Homepage and apartment search",
+    "sha256": "36394776ca091656e2623b8b5870c3025f64c4b7fef2bc00904b10b205eaa377"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/06 About and location.png",
+    "filename": "about-location.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Architecture and neighbourhood",
+    "sha256": "8f729179e9a110cfaafb36fdddcef9c96e81b0047010f70091bfbb29d5f565a9"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/08 Residences catalogue.png",
+    "filename": "residences-catalogue.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Residences catalogue",
+    "sha256": "33f7742a60befb0cc9591518b977c553864d649d079c0276dcffa14ac8ddd01d"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/09 Plan types and layouts.png",
+    "filename": "plan-types.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Apartment plan types and layouts",
+    "sha256": "aad5aa110e5f3bd512eaa0affd3f9c8f2101129169a54644f5e5711390da95dd"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/10 Logo.png",
+    "filename": "logo.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Logo and symbol",
+    "sha256": "b78629b2c1a50be4cb44b72bc596a6a59a8499c851724495cb2953982fe7de5f"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/11 Facade selection.png",
+    "filename": "facade-selection.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Building facade selection",
+    "sha256": "bd1da110605c5890e759e843753c2adfc6f519d291e0c47976e03ec04704b99b"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/12 Colour.png",
+    "filename": "colour.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Brand colour palette",
+    "sha256": "db881cd60d8bb82f3bc5a77b9c472efbf3a8e640c9a5238757f836380ae55240"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/13 Floor plan.png",
+    "filename": "floor-plan.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Interactive floor plan",
+    "sha256": "d06f8b4d6e7903b3aae2c6613c170bdf54613c40b6c52f8acfb1c266487280eb"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/14 Typography.png",
+    "filename": "typography.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Brand typography",
+    "sha256": "51e1f156f2604f4648b8a75f1c438998d920439ca48e5bbb2002fb56ab1c8037"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/15 Residence page.png",
+    "filename": "residence-page.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Residence detail page",
+    "sha256": "475f570ed841431aba828cc51cd3e30d37fb3cb33ff168702d079181ae8a77ea"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/18 Parking.png",
+    "filename": "parking.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Parking selection",
+    "sha256": "f31bca9948b995f9eb9e00bff64e38898184433d809fb8e87b14d9002d92b49a"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/19 About the project.png",
+    "filename": "about-project.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: About the residential building",
+    "sha256": "4fe920910012071108484fe1ff40f98e03e1bd0666c48dd1c2bcd055c9b6a1b7"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/21 Commercial.png",
+    "filename": "commercial.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Commercial premises",
+    "sha256": "84004bbea6686f19a4c8364446a8f8bbcc0789fa28417f4bcf07bfe3b1c5c742"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/22 Mortgage.png",
+    "filename": "mortgage.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Mortgage information",
+    "sha256": "fb5505d0780c1c04d269a7126d9c46a183419ddf508419c2f28514f5a704b02c"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/24 Documents and contacts.png",
+    "filename": "documents-contacts.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Documents and contact pages",
+    "sha256": "9bf8d34d1d1d783b3e04ab834a8dd44c575b14e11c9496892e8f75f0fc10d1ce"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/25 Tablet.png",
+    "filename": "tablet.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Tablet layouts",
+    "sha256": "20bc5059a37eea471f1b24207657388e0174b7d16019d4ef09ef1df497493ef9"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/27 Book a viewing.png",
+    "filename": "book-viewing.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Book a viewing form",
+    "sha256": "fd0ea6be8affbdfb2cf0b6ad4fd9454765d90a40ca2be38a6c844150e7cc1ba7"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/28 Menu and error page.png",
+    "filename": "menu-error.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Navigation and error page",
+    "sha256": "0e597e98a4973a613c2794e061b05e9ba722410e6d0b6b04a26726a34b60eda2"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Business card.png",
+    "filename": "business-card.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Business card mockup",
+    "sha256": "e527ec22febc7bd7f633121fd915aede9cf9d2086b2c9234a8c3683341843c68"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Laptop, home.png",
+    "filename": "laptop-home.webp",
+    "chapter": null,
+    "alt": "Kestrel Residence: Homepage on a laptop",
+    "sha256": "ce091af602aa248c1da48a1bea3609136e5a3bc2c9cd802316371ceccacd0b8b"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Laptop, residences.png",
+    "filename": "laptop-residences.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Residences catalogue on a laptop",
+    "sha256": "0758567faa3991d37cd9da6b2bcb696e6cb36e371dcc2bfdc6425c08194d2e38"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Phone, facade.png",
+    "filename": "phone-facade.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Facade selection on a phone",
+    "sha256": "35dc7018d41b928a765dd27e5cf22b4117f54e0ee355627828c6a42eca39ab9e"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Phone, residence.png",
+    "filename": "phone-residence.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Residence details on a phone",
+    "sha256": "ec38fa178576f79fac7b42f1f4265c7b95dd78e5daccf39751428bb88e1c4786"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Residence sheet.png",
+    "filename": "residence-sheet.webp",
+    "chapter": 1,
+    "alt": "Kestrel Residence: Printed residence sheet mockup",
+    "sha256": "7579810cd4cd6bf4051cf69b4743e41a9f2d274c9f8b92ea4d8f266a35dc06bb"
+  },
+  {
+    "project": "kestrel",
+    "source": "Kestrel Residence/Mockup — Tablet, floor plan.png",
+    "filename": "tablet-floor-plan.webp",
+    "chapter": 0,
+    "alt": "Kestrel Residence: Floor plan on a tablet",
+    "sha256": "7499ad59da940d455bfd431d2a747babe209dbe3ee626e1a4d11c027ce01586c"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/03 — Home.png",
+    "filename": "home.webp",
+    "chapter": 0,
+    "alt": "Alcove: Homepage",
+    "sha256": "00382f54e35c3fbe52e6fcff55945c0fd4e60e0e7e87ec703fc8f5877f17b645"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/04 — Logo.png",
+    "filename": "logo.webp",
+    "chapter": 2,
+    "alt": "Alcove: Logo",
+    "sha256": "41b881c31253d16c8b29609a6543a0bf95e805235a15da5fddf0d6ffdabe62ee"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/06 — Symbol.png",
+    "filename": "symbol.webp",
+    "chapter": 2,
+    "alt": "Alcove: Brand symbol",
+    "sha256": "73a3ed33ec0c334dd3e2f5dccf8540418caa781e302a269fe97d879b93e6f270"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/10 — Colour · primary.png",
+    "filename": "colour-primary.webp",
+    "chapter": 2,
+    "alt": "Alcove: Primary colour palette",
+    "sha256": "4971f993ec184afeb004f70da7333d53087936a5a6a0d13a95785df4906280c4"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/11 — Colour · neutrals.png",
+    "filename": "colour-neutrals.webp",
+    "chapter": 2,
+    "alt": "Alcove: Neutral colour palette",
+    "sha256": "79b1a3aae6001ec2442352a55be3d8b303b057dbadd71b65d1970a38e3f717cc"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/12 — Menu.png",
+    "filename": "menu.webp",
+    "chapter": 0,
+    "alt": "Alcove: Desktop and mobile navigation",
+    "sha256": "32d6373a41550bce0915c389c5554d8ff97c0204bc4e5d68da9282e1dfeb2898"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/13 — Typography · display.png",
+    "filename": "typography-display.webp",
+    "chapter": 2,
+    "alt": "Alcove: Display typography",
+    "sha256": "311c1a1c5a0ed30291cb0eaf5d40ca54e8c247c6a444460317c022c192e4a352"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/14 — Membership.png",
+    "filename": "membership.webp",
+    "chapter": 1,
+    "alt": "Alcove: Membership options",
+    "sha256": "651a8b39f2362b66557482dbebe9317c5c9a18c5c8a1ab15c24fe893a3509047"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/15 — Typography · text & utility.png",
+    "filename": "typography-text.webp",
+    "chapter": 2,
+    "alt": "Alcove: Text and utility typography",
+    "sha256": "53af2b790366b2cadd4e3df49b555bf176713e7bba4d876b3904b02fa43441d5"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/17 — Typography · hierarchy.png",
+    "filename": "typography-hierarchy.webp",
+    "chapter": 2,
+    "alt": "Alcove: Typography hierarchy",
+    "sha256": "be9b5131b6d31b9e7102c9512c943bc01116f35656595e06b1550474ea7ce21f"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/18 — Clubs · catalog & map.png",
+    "filename": "clubs-map.webp",
+    "chapter": 0,
+    "alt": "Alcove: Club catalogue and map",
+    "sha256": "6944b68eaacea6fa4c8f8e814c17cc9980a4ce7b62563055ed990a39611689eb"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/20 — Club page.png",
+    "filename": "club-page.webp",
+    "chapter": 0,
+    "alt": "Alcove: Club detail page",
+    "sha256": "5b60a32dc503c9299ed7497e9f427512ea840b98db4345bde197d7a98cf00589"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/23 — Arch pattern.png",
+    "filename": "arch-pattern.webp",
+    "chapter": 2,
+    "alt": "Alcove: Arch pattern",
+    "sha256": "53fd25b801269f8457a7e6bdb2a59f124ee2ee995c1eef01a6961e873a34672c"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/27 — Social media.png",
+    "filename": "social-media.webp",
+    "chapter": 2,
+    "alt": "Alcove: Social media layouts",
+    "sha256": "0dffc31e13d37d07916efe847937803b837d0e590bd186a4489a9e08c6675523"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/28 — Contact.png",
+    "filename": "contact.webp",
+    "chapter": 0,
+    "alt": "Alcove: Contact page",
+    "sha256": "d8eb9ae861165141a220db19a1127404bdf55ad5e9bfe562a94fad48358e770a"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/29 — Digital key.png",
+    "filename": "digital-key.webp",
+    "chapter": 1,
+    "alt": "Alcove: Digital membership key",
+    "sha256": "63f9804b5479f33d627de0fc99fea31e9007208dac18b8cad728d254bf7a806e"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/30 — Mobile · 375.png",
+    "filename": "mobile.webp",
+    "chapter": 1,
+    "alt": "Alcove: Mobile website layouts",
+    "sha256": "e7b89c89ce7d46d98a58fa97d40265a65e32129d3dd3e8abebfa39286dfeec31"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/32 — Mobile flows.png",
+    "filename": "mobile-flows.webp",
+    "chapter": 1,
+    "alt": "Alcove: Mobile user flows",
+    "sha256": "7ae20f51c4f5f8c230689c057d029edccc8604b94fcc49c920ae9bdbd1e800bb"
+  },
+  {
+    "project": "alcove",
+    "source": "Alcove/Studio-Display-Mockup-Void-Series.png",
+    "filename": "cover.webp",
+    "chapter": null,
+    "alt": "Alcove: Website on a Studio Display mockup",
+    "sha256": "add4a7d89dadfcd2174680ae1e04466f8298aa0992bbf79b5034d4b9e83f11a4"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/04 — Home page.png",
+    "filename": "home.webp",
+    "chapter": 0,
+    "alt": "Fara: Homepage",
+    "sha256": "91cf42e0ae726d07d155455a37da847b865d29910b996b33c8f73921f9d5e47f"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/05 — Home page · Apartment search.png",
+    "filename": "apartment-search.webp",
+    "chapter": 0,
+    "alt": "Fara: Homepage apartment search",
+    "sha256": "9875a57c37a876971f2670b334636fccfcaa610fe02cf2a26b2194ccc7f8f548"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/06 — Brand · Positioning.png",
+    "filename": "positioning.webp",
+    "chapter": 2,
+    "alt": "Fara: Brand positioning",
+    "sha256": "2afdb8d0ae488ba67ddec4a15760d2b9a572473ba952ded8b4474347bd616aa0"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/07 — Home page · Advantages.png",
+    "filename": "advantages.webp",
+    "chapter": 0,
+    "alt": "Fara: Homepage advantages",
+    "sha256": "dd847ffa50517dfecda11a887bcd86790aaecacf6a47267210040c700a1afe53"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/08 — Brand · Logo.png",
+    "filename": "logo.webp",
+    "chapter": 2,
+    "alt": "Fara: Brand logo",
+    "sha256": "580aacecbfc50e1d66091570acd8c8765af517fd17b3878cebfcec2c9d833772"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/09 — Projects.png",
+    "filename": "projects.webp",
+    "chapter": 0,
+    "alt": "Fara: Project catalogue",
+    "sha256": "a1e697df72691a1a0aa84a09217945f73144cec345e8feecb931a74e965cf702"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/10 — Brand · Colour.png",
+    "filename": "colour.webp",
+    "chapter": 2,
+    "alt": "Fara: Brand colour palette",
+    "sha256": "b0472e3b43eb2a21f40d2de9992073ea033f7ae91d8a3e0e5d02e85255534168"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/11 — Project page.png",
+    "filename": "project-page.webp",
+    "chapter": 0,
+    "alt": "Fara: Development page with architecture and location",
+    "sha256": "f381c8ad926d6494b5ea2bd364b4515956a07f6eb8279df1e8255e03982551a2"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/12 — Brand · Typography.png",
+    "filename": "typography.webp",
+    "chapter": 2,
+    "alt": "Fara: Brand typography",
+    "sha256": "4b085acb238c55c77ee6c9a629edc9a8584d71a8ef63111e4299bb7927e16363"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/13 — Apartments.png",
+    "filename": "apartments.webp",
+    "chapter": 1,
+    "alt": "Fara: Apartment catalogue",
+    "sha256": "e2d0c2cb03d07a3cbe05d856dc2992be12bc2fdd146b8cedb9ec00c10cc8dd9c"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/14 — Apartment page.png",
+    "filename": "apartment-page.webp",
+    "chapter": 1,
+    "alt": "Fara: Apartment detail page",
+    "sha256": "a41eed8837ac8ff21ea54b7ec8f3e1bb6dbad91725598137ecb0a748407b118a"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/15 — Floor selection.png",
+    "filename": "floor-selection.webp",
+    "chapter": 1,
+    "alt": "Fara: Floor selection",
+    "sha256": "65e2572dec762eefa695c9c172201aaa4125edc6435931c8bd8db2e701e11bc7"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/17 — About and mortgage.png",
+    "filename": "about-mortgage.webp",
+    "chapter": 0,
+    "alt": "Fara: About and mortgage pages",
+    "sha256": "ca7a71c0e295a96c34a61a08c6e2df761dd0d542cc4afbed67712707dec21b23"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/18 — Brand · Print and signage.png",
+    "filename": "print-signage.webp",
+    "chapter": 2,
+    "alt": "Fara: Print and signage",
+    "sha256": "b7104200a2fb33fdaf19c09bc777f896c5908ce16318b7363e87eaddde111614"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/19 — Brand · Social media.png",
+    "filename": "social-media.webp",
+    "chapter": 2,
+    "alt": "Fara: Social media layouts",
+    "sha256": "bd327c4536f371ae8f30d7dde9d4b1fc9c1a96718d25e4d1253feafe297aa43e"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/20 — Favorites.png",
+    "filename": "favorites.webp",
+    "chapter": 1,
+    "alt": "Fara: Saved apartments",
+    "sha256": "66d159de7705793541a5dbe7f738980cf319cfa508a8a03171e43f8a5ff31111"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/21 — Request a call.png",
+    "filename": "request-call.webp",
+    "chapter": 1,
+    "alt": "Fara: Request a call form",
+    "sha256": "cc98ad0f942dca2d75806c477303c059c99dae1c5d3a78972a0aa630d0d9119f"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/22 — Service pages.png",
+    "filename": "service-pages.webp",
+    "chapter": 1,
+    "alt": "Fara: Navigation, contact and error pages",
+    "sha256": "61addde3aca67f6ad4a15e654d25901cdfbb1395c43dbed4919c78322b14368b"
+  },
+  {
+    "project": "fara",
+    "source": "Fara/5.png",
+    "filename": "cover.webp",
+    "chapter": null,
+    "alt": "Fara: Apartment catalogue on a laptop mockup",
+    "sha256": "7a72102f090354b6fd887386f204ca75b081cc0ca591487ee3e1ea5dee499f4c"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/03 — Главная — первый экран.png",
+    "filename": "home-hero.webp",
+    "chapter": 0,
+    "alt": "Morant: Homepage first screen",
+    "sha256": "9e83695e13f7be4c94da902c5b9dd52b6d8a63291f4262d016aa6cfd5f7c7bf9"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/04 — Слоган.png",
+    "filename": "slogan.webp",
+    "chapter": 2,
+    "alt": "Morant: Brand slogan",
+    "sha256": "0d6ef1bced59d5f111ed8611d72d5553b66d4e7c8113fd909f8e234ae5d32a43"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/05 — Главная — преимущества.png",
+    "filename": "advantages.webp",
+    "chapter": 0,
+    "alt": "Morant: Homepage advantages",
+    "sha256": "33245827fb92d3c4df072116f79e77e2cefad73927cb76eb46883098fd61cdc1"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/07 — Главная — продукция и процесс.png",
+    "filename": "production-process.webp",
+    "chapter": 0,
+    "alt": "Morant: Products and manufacturing process",
+    "sha256": "544ec823add8e93262bbf2d8d7bb52d48d8f5761c1fb61511717fc2e218e561d"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/08 — Каталог.png",
+    "filename": "catalog.webp",
+    "chapter": 1,
+    "alt": "Morant: Product catalogue",
+    "sha256": "ce65bc49dc05d28877134a1035b713318e50eb2ebb01e9099a656e840d25ada9"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/09 — Айдентика.png",
+    "filename": "identity.webp",
+    "chapter": 2,
+    "alt": "Morant: Brand identity",
+    "sha256": "3fd29de31d88f6c10519738aa75714352f806346a458e37c9bc42fb22d241f9a"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/10 — Карточка товара.png",
+    "filename": "product-page.webp",
+    "chapter": 1,
+    "alt": "Morant: Product detail page",
+    "sha256": "75ab6db9ae0e3468e1e5f0078adb2c1eaaf131aa80e141c4067e1ef9c4eb98c2"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/11 — Карточка товара — отзывы.png",
+    "filename": "product-reviews.webp",
+    "chapter": 1,
+    "alt": "Morant: Product ratings and reviews",
+    "sha256": "e01dff2654abe793b2a1522de07602a9240455ddc03547feee96063d94202203"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/12 — Цвет.png",
+    "filename": "colour.webp",
+    "chapter": 2,
+    "alt": "Morant: Brand colour palette",
+    "sha256": "3337504914e36e3919e6f4443ae7e6d608478e9c28640d71e4eac741150cf120"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/13 — Проекты.png",
+    "filename": "projects.webp",
+    "chapter": 0,
+    "alt": "Morant: Completed projects",
+    "sha256": "af0affe80bd1e36d76931b25ff83575f597999d67730d8317605fce1a76b2a9e"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/14 — Страница проекта.png",
+    "filename": "project-page.webp",
+    "chapter": 0,
+    "alt": "Morant: Project detail page",
+    "sha256": "d286ad7bc79aaf82c6e09a51ac0b99ad3b9b8739b0bd33501c679c13eebb152f"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/15 — Типографика.png",
+    "filename": "typography.webp",
+    "chapter": 2,
+    "alt": "Morant: Brand typography",
+    "sha256": "08642e07c2a9b52118bcfb6bb8b15b9292e45a94673038c32dca21af4cb0edff"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/16 — О компании.png",
+    "filename": "about-company.webp",
+    "chapter": 0,
+    "alt": "Morant: Company information",
+    "sha256": "cd55a5ef1950d3c9e32f62e096f66a39ee6410550cc84af9c66364f71f836380"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/17 — Миссия и ценности.png",
+    "filename": "mission-values.webp",
+    "chapter": 2,
+    "alt": "Morant: Mission and values",
+    "sha256": "ef72e8ad313bb1ef8488e2fd251aa69774c00c70a6342bf7bca16168cd636d3f"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/18 — Инфоцентр.png",
+    "filename": "infocentre.webp",
+    "chapter": 0,
+    "alt": "Morant: Information centre",
+    "sha256": "a5373e7ff1733b5768fba48b4753f06ac296eb7b63d5a0067eb4a15f4be45844"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/19 — Социальные сети.png",
+    "filename": "social-media.webp",
+    "chapter": 2,
+    "alt": "Morant: Social media layouts",
+    "sha256": "596ed0ffa171654607f530bc9a56c89164d19ab6574656c6bba44c467cd2fce1"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/20 — Корзина и заказ.png",
+    "filename": "cart-checkout.webp",
+    "chapter": 1,
+    "alt": "Morant: Cart and business checkout",
+    "sha256": "3e2b52a15c5f66fc744d39b38be95d1098a9180db9c083f563da927f77b7cad1"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/21 — Документы и контакты.png",
+    "filename": "documents-contacts.webp",
+    "chapter": 1,
+    "alt": "Morant: Documents and contacts",
+    "sha256": "d694b74f89e9f89838dba2ffcb862385472bff3200bc953276261cd5adc57cd6"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/22 — Поиск и меню.png",
+    "filename": "search-menu.webp",
+    "chapter": 1,
+    "alt": "Morant: Search and navigation",
+    "sha256": "2eed18badd847fc7a5976478466b3969f5ac272b08c2924f11f9de4fcf84de53"
+  },
+  {
+    "project": "morant",
+    "source": "Морант/Morant_D02_8K 1.png",
+    "filename": "cover.webp",
+    "chapter": null,
+    "alt": "Morant: Product catalogue on a laptop beside a branded hard hat",
+    "sha256": "1b22502be8308d951ee7af7cfaa92a6ab0f3355280f9448bcddad711774ecbcf"
+  }
+]

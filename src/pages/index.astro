@@ -32,7 +32,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     <work-presentation>
       {featuredProjects.map((project, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
-          <Image class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+          <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
           <span class="work-meta">
             <span>{project.title}</span>
             <span class="work-info">
@@ -53,7 +53,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
       </div>
       <ethos-reel aria-hidden="true">
         {aboutImages.map((image, index) => (
-          <Image src={image} alt="" width={346} class:list={{ 'is-current': index === 0 }} />
+          <Image quality={93} format="webp" src={image} alt="" width={346} class:list={{ 'is-current': index === 0 }} />
         ))}
       </ethos-reel>
     </div>
@@ -72,7 +72,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
       {notes.map((note) => (
         <li>
           <article>
-            <Image src={note.image} alt={note.alt} widths={[400, 640, 960]} sizes="(max-width: 680px) 84vw, 32vw" />
+            <Image quality={93} format="webp" src={note.image} alt={note.alt} widths={[400, 640, 960]} sizes="(max-width: 680px) 84vw, 32vw" />
             <h3>{note.title}</h3>
             <p>{note.summary}</p>
             <details>

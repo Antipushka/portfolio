@@ -14,7 +14,7 @@ const { projects, catalogue = false } = Astro.props;
       <li>
         <a href={`/works/${slug}/`}>
           <div class="more-works-cover">
-            <Image src={cover} alt="" widths={[480, 800, 1200]} sizes={catalogue ? "(max-width: 680px) 100vw, 50vw" : "(max-width: 680px) 100vw, 33vw"} />
+            <Image quality={93} format="webp" src={cover} alt="" widths={[480, 800, 1200]} sizes={catalogue ? "(max-width: 680px) 100vw, 50vw" : "(max-width: 680px) 100vw, 33vw"} />
           </div>
           <div class="more-works-caption">
             <span>{title}</span>
@@ -37,7 +37,7 @@ const { projects, catalogue = false } = Astro.props;
   a { display: block; text-decoration: none; }
   a:hover .more-works-caption span:first-child { text-decoration: underline; }
   .more-works-cover { aspect-ratio: 453 / 262; }
-  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .more-works-caption {
     display: flex;
     justify-content: space-between;
