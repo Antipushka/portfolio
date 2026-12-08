@@ -47,7 +47,14 @@ const themeStyle = theme && {
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
     <script is:inline>
-      if ('IntersectionObserver' in window) document.documentElement.setAttribute('data-divider-motion', '');
+      if ('IntersectionObserver' in window) {
+        const root = document.documentElement;
+        root.setAttribute('data-divider-motion', '');
+        root.setAttribute('data-text-motion', '');
+        window.addEventListener('load', () => {
+          if (!root.hasAttribute('data-text-ready')) root.removeAttribute('data-text-motion');
+        }, { once: true });
+      }
     </script>
     {metadata && (
       <>
@@ -105,6 +112,24 @@ const themeStyle = theme && {
     <script>
       let returningToWork = false;
       let dividerObserver: IntersectionObserver | undefined;
+      let textObserver: IntersectionObserver | undefined;
+
+      function observeText() {
+        if (!('IntersectionObserver' in window)) return;
+        textObserver?.disconnect();
+        textObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            target.setAttribute('data-text-visible', '');
+            observer.unobserve(target);
+          });
+        }, { rootMargin: '0px 0px -24px 0px' });
+        document.querySelectorAll(
+          '#content :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible])',
+        ).forEach(text => textObserver?.observe(text));
+        document.documentElement.setAttribute('data-text-motion', '');
+        document.documentElement.setAttribute('data-text-ready', '');
+      }
 
       function observeDividers() {
         if (!('IntersectionObserver' in window)) return;
@@ -155,6 +180,17 @@ const themeStyle = theme && {
       });
 
       document.addEventListener('astro:after-swap', observeDividers);
+      document.addEventListener('astro:before-swap', (event) => {
+        if (!('IntersectionObserver' in window)) return;
+        event.newDocument.documentElement.setAttribute('data-text-motion', '');
+        const nextContent = event.newDocument.getElementById('content');
+        // The incoming page is a snapshot until the route transition finishes.
+        const revealIncomingText = () => {
+          if (nextContent?.isConnected) observeText();
+        };
+        void event.viewTransition.finished.then(revealIncomingText, revealIncomingText);
+      });
+      observeText();
       document.addEventListener('astro:page-load', () => {
         if (!dividerObserver) observeDividers();
         updateProgress();

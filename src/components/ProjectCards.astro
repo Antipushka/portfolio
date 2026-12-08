@@ -16,7 +16,7 @@ const { projects, catalogue = false } = Astro.props;
           <div class="more-works-cover">
             <Image quality={93} format="webp" src={cover} alt="" widths={[480, 800, 1200]} sizes={catalogue ? "(max-width: 680px) 100vw, 50vw" : "(max-width: 680px) 100vw, 33vw"} />
           </div>
-          <div class="more-works-caption">
+          <div class="more-works-caption" data-text-reveal>
             <span>{title}</span>
             <span>{sector}</span>
           </div>
