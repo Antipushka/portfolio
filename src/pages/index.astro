@@ -71,7 +71,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
   <FloatingShots />
   <Expertise />
   <section id="journal" class="journal" aria-labelledby="journal-title" tabindex="-1">
-    <div class="journal-header">
+    <div class="journal-header" data-divider="top">
       <h2 id="journal-title" class="editorial-title">Journal</h2>
       <journal-controls hidden>
         <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
@@ -81,7 +81,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     <ul class="journal-list" aria-label="Project notes">
       {notes.map((note) => (
         <li>
-          <JournalCard {note} heading="h3" sizes="(max-width: 680px) 48vw, (max-width: 1024px) 32vw, 24vw" />
+          <JournalCard {note} heading="h3" sizes="(max-width: 680px) 51vw, (max-width: 1024px) 32vw, 24vw" />
         </li>
       ))}
     </ul>
