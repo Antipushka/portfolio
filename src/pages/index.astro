@@ -74,14 +74,14 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     <div class="journal-header">
       <h2 id="journal-title" class="editorial-title">Journal</h2>
       <journal-controls hidden>
-        <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="arrow-left" fallback="Prev" /></button>
-        <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="arrow-right" fallback="Next" /></button>
+        <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
+        <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="chevron-right" fallback="›" /></button>
       </journal-controls>
     </div>
     <ul class="journal-list" aria-label="Project notes">
       {notes.map((note) => (
         <li>
-          <JournalCard {note} heading="h3" sizes="(max-width: 680px) 84vw, 32vw" />
+          <JournalCard {note} heading="h3" sizes="(max-width: 680px) 48vw, (max-width: 1024px) 32vw, 24vw" />
         </li>
       ))}
     </ul>
