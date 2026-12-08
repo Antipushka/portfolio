@@ -37,10 +37,12 @@ const previews = await Promise.all(shots.map(({ image }) =>
     </ul>
     <dialog class="shot-preview" aria-labelledby="shot-preview-title">
       <div class="shot-preview-content">
-        <img data-detail-image alt="" />
-        <div class="shot-preview-actions">
-          <h2 id="shot-preview-title" tabindex="-1" autofocus></h2>
-          <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
+        <div class="shot-preview-frame">
+          <img data-detail-image alt="" />
+          <div class="shot-preview-actions">
+            <h2 id="shot-preview-title" tabindex="-1" autofocus></h2>
+            <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
+          </div>
         </div>
         <form method="dialog">
           <button type="submit" aria-label="Close image"><Icon name="close" fallback="Close" /></button>
@@ -102,11 +104,21 @@ const previews = await Promise.all(shots.map(({ image }) =>
     max-height: none;
   }
   :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
-  .shot-preview::backdrop { background: rgb(0 0 0 / .78); }
+  .shot-preview::backdrop {
+    background: rgb(0 0 0 / .65);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
   .shot-preview-content {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     height: 100%;
+  }
+  .shot-preview-frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
   }
   .shot-preview form {
     display: grid;
@@ -114,6 +126,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     padding-block: 8px 12px;
   }
   .shot-preview button {
+    appearance: none;
     display: grid;
     place-items: center;
     width: 44px;
@@ -135,19 +148,18 @@ const previews = await Promise.all(shots.map(({ image }) =>
   .shot-preview img {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     min-height: 0;
     object-fit: contain;
-    background: var(--cover);
   }
   .shot-preview-actions {
+    flex: none;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 6px 12px;
     padding: 15px;
-    background: var(--paper);
   }
   .shot-preview-actions h2 { font-size: inherit; }
   .shot-preview-actions h2:focus { outline: none; }
