@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import SectionPage from '../layouts/SectionPage.astro';
+import { notes } from '../data/journal';
+---
+<SectionPage title="Journal" description="Perspectives on design, technology and the process behind digital experiences.">
+  <ul class="journal-list entries">
+    {notes.map((note) => (
+      <li>
+        <article>
+          <Image src={note.image} alt={note.alt} widths={[400, 640, 960]} sizes="(max-width: 680px) 100vw, 33vw" />
+          <h2>{note.title}</h2>
+          <p>{note.summary}</p>
+          <details>
+            <summary>Read Article<span class="visually-hidden"> about {note.title}</span></summary>
+            <p>{note.text}</p>
+          </details>
+        </article>
+      </li>
+    ))}
+  </ul>
+</SectionPage>
+
+<style>
+  .entries { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; overflow: visible; margin: 0; row-gap: 36px; }
+  h2 { margin-block: .875rem .4rem; font-size: 1.35rem; letter-spacing: -.035em; }
+  @media (max-width: 680px) { .entries { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import SectionPage from '../layouts/SectionPage.astro';
+import { featuredProjects } from '../data/featured-projects';
+
+const shots = featuredProjects.flatMap(({ title, slug, chapters }) =>
+  chapters.flatMap(({ images }) => images.map((shot) => ({ ...shot, title, slug })))
+);
+---
+<SectionPage title="Shots" description="Design explorations and details from selected projects.">
+  <div class="case-gallery">
+    {shots.map(({ image, alt, title, slug }) => (
+      <a href={`/works/${slug}/`}>
+        <figure>
+          <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 50vw" />
+          <figcaption>{title}</figcaption>
+        </figure>
+      </a>
+    ))}
+  </div>
+</SectionPage>
+
+<style>
+  .case-gallery { padding-inline: 0; }
+  a { display: block; text-decoration: none; }
+  a:hover figcaption { text-decoration: underline; }
+  .case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
+</style>

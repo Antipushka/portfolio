@@ -16,6 +16,14 @@ interface Props {
 }
 
 const { title, description, theme, metadata } = Astro.props;
+const navigation = [
+  { label: 'Works', href: '/works/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Shots', href: '/shots/' },
+  { label: 'Journal', href: '/journal/' },
+  { label: 'Contact', href: '/contact/' },
+];
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const themeStyle = theme && {
   '--paper': theme.background,
   '--ink': theme.foreground,
@@ -51,12 +59,9 @@ const themeStyle = theme && {
       <details class="site-menu">
         <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
         <nav aria-label="Main navigation">
-          <a href={theme ? '/#work' : '#work'}>Works</a>
-          {metadata && <a href="/#about">About</a>}
-          <span aria-disabled="true">Shots</span>
-          {!metadata && <a href="/#about">About</a>}
-          <a href="/#journal">Journal</a>
-          <span aria-disabled="true">Contact</span>
+          {navigation.map(({ label, href }) => (
+            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+          ))}
         </nav>
       </details>
       {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
@@ -69,9 +74,9 @@ const themeStyle = theme && {
       <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
       <nav aria-label="Footer navigation">
         <p>Sitemap</p>
-        <a href="/#work">Works</a>
-        <a href="/#about">About</a>
-        <a href="/#journal">Journal</a>
+        {navigation.map(({ label, href }) => (
+          <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+        ))}
       </nav>
       <span>Dmitriy Antipin</span>
     </footer>
@@ -99,11 +104,7 @@ const themeStyle = theme && {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('.site-menu a');
         if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        closeMenu();
-        if (link.hash && link.pathname === location.pathname) {
-          const destination = link.hash === '#work' ? '#featured-project' : link.hash;
-          document.querySelector<HTMLElement>(destination)?.focus({ preventScroll: true });
-        }
+        closeMenu(link.pathname === location.pathname);
       });
 
       window.addEventListener('scroll', updateProgress, { passive: true });
@@ -111,7 +112,7 @@ const themeStyle = theme && {
 
       document.addEventListener('astro:before-preparation', (event) => {
         closeMenu();
-        returningToWork = event.from.pathname.startsWith('/works/')
+        returningToWork = /^\/works\/[^/]+/.test(event.from.pathname)
           && event.to.pathname === '/'
           && (event.navigationType === 'traverse' || event.to.hash === '#work');
       });
@@ -121,8 +122,8 @@ const themeStyle = theme && {
         if (returningToWork) {
           document.querySelector<HTMLAnchorElement>('#featured-project')?.focus({ preventScroll: true });
           returningToWork = false;
-        } else if (location.pathname.startsWith('/works/')) {
-          document.querySelector<HTMLElement>('#project-title')?.focus({ preventScroll: true });
+        } else {
+          document.querySelector<HTMLElement>('#project-title, #section-page-title')?.focus({ preventScroll: true });
         }
       });
     </script>

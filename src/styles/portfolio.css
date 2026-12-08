@@ -288,8 +288,6 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   text-decoration: none;
 }
 .ethos-text > a:hover { text-decoration: underline; }
-#about-dmitriy { display: none; scroll-margin-top: var(--header-height); }
-#about-dmitriy:target { display: block; margin-top: .75rem; color: var(--muted); }
 ethos-reel {
   display: grid;
   width: min(100%, 173px);
