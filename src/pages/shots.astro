@@ -36,6 +36,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
       ))}
     </ul>
     <dialog class="shot-preview" aria-labelledby="shot-preview-title">
+      <div class="shot-preview-backdrop" aria-hidden="true"></div>
       <div class="shot-preview-content">
         <div class="shot-preview-frame">
           <img data-detail-image alt="" />
@@ -105,13 +106,18 @@ const previews = await Promise.all(shots.map(({ image }) =>
     overflow: visible;
   }
   :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
-  .shot-preview::backdrop {
+  .shot-preview::backdrop { background: transparent; }
+  .shot-preview-backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    min-height: 100lvh;
     background: rgb(0 0 0 / .55);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .shot-preview[open]::backdrop { animation: shot-backdrop-in 420ms ease-out; }
+    .shot-preview[open] .shot-preview-backdrop { animation: shot-backdrop-in 420ms ease-out; }
   }
   @keyframes shot-backdrop-in {
     from {
@@ -121,6 +127,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     }
   }
   .shot-preview-content {
+    position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     height: 100%;
@@ -202,6 +209,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
       }
 
       const dialog = this.querySelector('dialog');
+      const backdrop = dialog?.querySelector('.shot-preview-backdrop');
       const image = dialog?.querySelector<HTMLImageElement>('[data-detail-image]');
       const title = dialog?.querySelector<HTMLHeadingElement>('#shot-preview-title');
       const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
@@ -283,7 +291,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
       }, { signal });
 
       dialog.addEventListener('click', (event) => {
-        if (event.target === dialog) dialog.close();
+        if (event.target === backdrop || event.target === dialog) dialog.close();
       }, { signal });
       projectLink.addEventListener('click', (event) => {
         if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
