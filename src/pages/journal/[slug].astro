@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { InferGetStaticPropsType } from 'astro';
 import JournalCarousel from '../../components/JournalCarousel.astro';
 import Portfolio from '../../layouts/Portfolio.astro';
-import { notes } from '../../data/journal';
+import { journalMetadata, notes } from '../../data/journal';
 
 export function getStaticPaths() {
   return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
@@ -11,11 +11,23 @@ export function getStaticPaths() {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { note } = Astro.props;
-const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
+const relatedNotes = note.relatedArticles.map((slug) => {
+  const related = notes.find((entry) => entry.slug === slug);
+  if (!related) throw new Error(`Unknown related Journal article: ${slug}`);
+  return related;
+});
+const metadata = journalMetadata(`/journal/${note.slug}/`, note.seoTitle, note.seoDescription);
+const publicationDate = note.publishedDate && new Intl.DateTimeFormat('en', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date(note.publishedDate));
+const imageMarker = /<!--\s*CONTENT_IMAGE:.*?-->/s;
+const body = await note.compiledContent();
+const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.replace(imageMarker, '')];
 ---
-<Portfolio title={`${note.title} · AD²`} description={note.summary}>
-  <article class="journal-article" aria-labelledby="section-page-title">
-    <div class="article-cover">
+<Portfolio title={note.seoTitle} description={note.seoDescription} {metadata}>
+  <article class:list={['journal-article', { 'without-cover': !note.cover }]} aria-labelledby="section-page-title">
+    {note.cover && <div class="article-cover">
       <Image
         src={note.cover.image}
         alt={note.cover.alt}
@@ -25,23 +37,29 @@ const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
         loading="eager"
         fetchpriority="high"
       />
-    </div>
+    </div>}
     <div class="article-column article-opening">
-      <h1 id="section-page-title" class="editorial-title" tabindex="-1">{note.title}</h1>
-      <p>{note.summary}</p>
-      <p class="article-pull-line">{note.pullLine}</p>
-      <p>{note.text}</p>
+      <header>
+        <h1 id="section-page-title" class="editorial-title" tabindex="-1">{note.title}</h1>
+        <p class="article-meta">
+          <span class="section-label">{note.category}</span>
+          <span>{note.author}</span>
+          <span>{note.readingTime} min read</span>
+          {publicationDate && <time datetime={note.publishedDate}>{publicationDate}</time>}
+        </p>
+      </header>
+      <div class="article-prose" set:html={opening} />
     </div>
-    <Image
+    {note.detail && <Image
       class="article-detail"
       src={note.detail.image}
       alt={note.detail.alt}
       quality={93}
       widths={[480, 800, 1024]}
       sizes="100vw"
-    />
-    <div class="article-column article-ending">
-      <p>{note.closing}</p>
+    />}
+    <div class:list={['article-column', { 'article-ending': note.detail }]}>
+      {ending && <div class="article-prose" set:html={ending} />}
       <article-share data-divider="top" data-title={note.title} hidden>
         <button type="button">Share Article</button>
         <span role="status"></span>
@@ -69,13 +87,30 @@ const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
   .article-detail { height: auto; }
   .journal-article { --reading-width: 640px; }
   .article-column { margin-inline: var(--gutter); }
-  .article-opening { padding-block: clamp(30px, 3.5vw, 54px) clamp(35px, 5vw, 72px); }
+  .article-opening { padding-block-start: clamp(30px, 3.5vw, 54px); }
+  .without-cover .article-opening { padding-block-start: clamp(48px, 10vw, 150px); }
+  .article-opening:has(+ .article-detail) { padding-block-end: clamp(35px, 5vw, 72px); }
   .article-ending { padding-block: clamp(35px, 5.5vw, 80px) 0; }
-  h1 { text-wrap: balance; margin-block-end: clamp(28px, 5vw, 56px); }
+  h1 { text-wrap: balance; }
   h1:focus { outline: none; }
-  p { font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.45; }
-  .article-pull-line {
+  .article-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem var(--gutter);
+    margin-block: 1.25rem clamp(28px, 5vw, 56px);
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .article-prose {
+    display: grid;
+    gap: 1.25em;
+    font-size: clamp(1rem, 1.35vw, 1.25rem);
+    line-height: 1.45;
+  }
+  .article-prose :global(blockquote) {
     margin-block: clamp(28px, 4vw, 58px);
+    margin-inline: 0;
     font-size: clamp(1.65rem, 2.8vw, 2.5rem);
     font-weight: 500;
     line-height: 1.11;

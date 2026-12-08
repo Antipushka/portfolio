@@ -80,7 +80,7 @@ const themeStyle = theme && {
         </nav>
       </details>
       {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
-        : <span class="site-status">{metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
+        : <span class="site-status">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
     </header>
     <main id="content" tabindex="-1">
       <slot />

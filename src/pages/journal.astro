@@ -1,9 +1,13 @@
 ---
 import JournalCard from '../components/JournalCard.astro';
 import SectionPage from '../layouts/SectionPage.astro';
-import { notes } from '../data/journal';
+import { journalMetadata, notes } from '../data/journal';
+
+const title = 'Journal';
+const description = 'Perspectives on design, technology and the process behind digital experiences.';
+const metadata = journalMetadata('/journal/', `${title} · AD²`, description);
 ---
-<SectionPage title="Journal" description="Perspectives on design, technology and the process behind digital experiences.">
+<SectionPage {title} {description} {metadata}>
   <ul class="journal-list entries">
     {notes.map((note) => (
       <li>

@@ -1,14 +1,16 @@
 ---
 import Portfolio from './Portfolio.astro';
+import type { ComponentProps } from 'astro/types';
 
 interface Props {
   title: string;
   description: string;
+  metadata?: ComponentProps<typeof Portfolio>['metadata'];
 }
 
-const { title, description } = Astro.props;
+const { title, description, metadata } = Astro.props;
 ---
-<Portfolio title={`${title} · AD²`} {description}>
+<Portfolio title={`${title} · AD²`} {description} {metadata}>
   <section class="section-page" aria-labelledby="section-page-title">
     <header data-divider="bottom">
       <h1 id="section-page-title" tabindex="-1" class="editorial-title">{title}</h1>
