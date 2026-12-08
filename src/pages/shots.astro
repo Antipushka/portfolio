@@ -165,15 +165,18 @@ const previews = await Promise.all(shots.map(({ image }) =>
   }
   .shot-preview-actions {
     flex: none;
+    align-self: center;
+    width: var(--shot-image-width, 100%);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 6px 12px;
-    padding: 15px;
+    padding-block: 15px;
   }
   .shot-preview-actions h2 { font-size: inherit; }
   .shot-preview-actions h2:focus { outline: none; }
+  .shot-preview-actions a { margin-inline-start: auto; text-align: end; }
 </style>
 
 <script>
@@ -209,6 +212,25 @@ const previews = await Promise.all(shots.map(({ image }) =>
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let opener: HTMLAnchorElement | undefined;
 
+      const alignActions = () => {
+        if (!dialog.open) return;
+        const thumbnail = opener?.querySelector('img');
+        const width = image.naturalWidth || thumbnail?.naturalWidth;
+        const height = image.naturalHeight || thumbnail?.naturalHeight;
+        if (!width || !height) return;
+
+        // The actual image can be narrower than its object-fit box.
+        const visibleWidth = Math.min(image.clientWidth, image.clientHeight * width / height);
+        dialog.style.setProperty('--shot-image-width', `${visibleWidth}px`);
+      };
+      image.addEventListener('load', alignActions, { signal });
+      window.addEventListener('resize', alignActions, { signal });
+      if ('ResizeObserver' in window) {
+        const previewObserver = new ResizeObserver(alignActions);
+        previewObserver.observe(image);
+        signal.addEventListener('abort', () => previewObserver.disconnect(), { once: true });
+      }
+
       this.addEventListener('click', (event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!(event.target instanceof Element)) return;
@@ -231,6 +253,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
         const origin = hasThumbnail ? thumbnail.getBoundingClientRect() : undefined;
         dialog.showModal();
+        alignActions();
         title.focus({ preventScroll: true });
 
         if (origin && !reducedMotion.matches) {
@@ -271,6 +294,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
         opener?.focus({ preventScroll: true });
         image.removeAttribute('src');
         image.style.removeProperty('aspect-ratio');
+        dialog.style.removeProperty('--shot-image-width');
       }, { signal });
     }
 
