@@ -9,10 +9,10 @@ readingTime: 2
 order: 3
 seoTitle: "Designing with Intelligence | AD²"
 seoDescription: "How artificial intelligence is changing the creative process, expanding possibilities, and redefining the role of the modern designer."
-coverImage: "intelligence-cover.webp"
-coverAlt: "Jade-green sculpture combining an organic curve and a geometric lattice"
-contentImage: "intelligence-detail.webp"
-contentAlt: "Detail of a geometric lattice merging with a curved green shell"
+coverImage: "designing-with-intelligence-cover.webp"
+coverAlt: "Reflective black sculptural form with sharply pointed ridges"
+contentImage: "designing-with-intelligence-detail.webp"
+contentAlt: "Close-up of the points and reflections on the black surface"
 coverArtDirection: "Abstract generative 3D sculpture combining organic and computational forms; no robots or circuit boards."
 contentArtDirection: "Detail of a generative sculptural experiment."
 relatedArticles: ["digital-spaces-real-experiences", "designing-for-the-game"]

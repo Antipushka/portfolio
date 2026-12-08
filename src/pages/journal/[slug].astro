@@ -32,7 +32,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
         src={note.cover.image}
         alt={note.cover.alt}
         quality={93}
-        widths={[480, 800, 1024]}
+        widths={[480, 800, 1024, 1440, 1920]}
         sizes="(max-width: 680px) 175vw, 100vw"
         loading="eager"
         fetchpriority="high"
@@ -55,7 +55,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
       src={note.detail.image}
       alt={note.detail.alt}
       quality={93}
-      widths={[480, 800, 1024]}
+      widths={[480, 800, 1024, 1440]}
       sizes="100vw"
     />}
     <div class:list={['article-column', { 'article-ending': note.detail }]}>

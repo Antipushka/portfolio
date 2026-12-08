@@ -9,10 +9,10 @@ readingTime: 2
 order: 5
 seoTitle: "Designing for the Game | AD²"
 seoDescription: "Exploring the relationship between emotion, information, and identity in digital experiences built for modern sports audiences."
-coverImage: "game-cover.webp"
-coverAlt: "Football stadium and pitch illuminated by floodlights at dusk"
-contentImage: "game-detail.webp"
-contentAlt: "Football beside the white corner markings on a pitch"
+coverImage: "designing-for-the-game-cover.webp"
+coverAlt: "Rows of green stadium seats with a person in yellow in the aisle"
+contentImage: "designing-for-the-game-detail.webp"
+contentAlt: "Detail of the stadium seating and a person in yellow on the steps"
 coverArtDirection: "Atmospheric football stadium, floodlights, scale and dramatic perspective."
 contentArtDirection: "Football pitch detail or dynamic sports editorial photograph."
 relatedArticles: ["systems-over-screens", "beyond-the-interface"]

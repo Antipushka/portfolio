@@ -9,10 +9,10 @@ readingTime: 2
 order: 2
 seoTitle: "The Art of Simplicity | AD²"
 seoDescription: "Exploring the balance between visual restraint, expressive typography, and intentional design in an increasingly crowded digital world."
-coverImage: "simplicity-cover.webp"
-coverAlt: "Minimal limestone sculpture in soft light against a neutral background"
-contentImage: "simplicity-detail.webp"
-contentAlt: "Close-up of a softly lit curved stone surface"
+coverImage: "the-art-of-simplicity-cover.webp"
+coverAlt: "Two pale ceramic vessels in soft light"
+contentImage: "the-art-of-simplicity-detail.webp"
+contentAlt: "Close-up of the ceramic vessels showing their curves and speckled texture"
 coverArtDirection: "Minimal sculptural still life, negative space, neutral palette, soft light."
 contentArtDirection: "Close-up of a restrained sculptural composition."
 relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences"]

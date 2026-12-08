@@ -9,10 +9,10 @@ readingTime: 2
 order: 4
 seoTitle: "Digital Spaces, Real Experiences | AD²"
 seoDescription: "Translating architecture, atmosphere, and the experience of physical spaces into meaningful digital environments."
-coverImage: "architecture.webp"
-coverAlt: "Contemporary apartment building with cream masonry in late-afternoon light"
-contentImage: "shortlist.webp"
-contentAlt: "Architectural floor plans marked with paper tabs"
+coverImage: "digital-spaces-real-experiences-cover.webp"
+coverAlt: "Modern concrete pavilion overlooking the sea"
+contentImage: "digital-spaces-real-experiences-detail.webp"
+contentAlt: "Circular opening and a slender column beneath the pavilion roof"
 coverArtDirection: "Contemporary premium residence, natural materials, architectural perspective. Existing Kestrel Residence assets may be suitable."
 contentArtDirection: "Architectural material or interior detail."
 relatedArticles: ["designing-for-the-game", "systems-over-screens"]

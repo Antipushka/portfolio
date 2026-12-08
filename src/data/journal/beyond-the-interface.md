@@ -9,10 +9,10 @@ readingTime: 2
 order: 1
 seoTitle: "Beyond the Interface | AD²"
 seoDescription: "Why meaningful digital design starts with understanding the business, not the interface — and how strategic thinking shapes better experiences."
-coverImage: "floor-plan.webp"
-coverAlt: "Architectural scale model and floor plan on a dark worktable"
-contentImage: "materials.webp"
-contentAlt: "Cutaway samples showing the layers inside ribbed metal panels"
+coverImage: "beyond-the-interface-cover.webp"
+coverAlt: "Layered concrete forms in black and white"
+contentImage: "beyond-the-interface-detail.webp"
+contentAlt: "Close-up of the curved edges and shadows between concrete layers"
 coverArtDirection: "Abstract concrete architecture, geometric forms, strong light and shadow."
 contentArtDirection: "Architectural detail emphasizing underlying structure."
 relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence"]
