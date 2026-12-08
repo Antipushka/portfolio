@@ -247,7 +247,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 }
 
 :where(.ethos, .journal) { scroll-margin-top: var(--header-height); }
-.section-label, .site-footer nav p {
+.section-label, .site-footer nav p, .footer-social p {
   text-transform: uppercase;
   font-size: .75rem;
   font-weight: 650;
@@ -355,12 +355,15 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .case-gallery figcaption { font-size: .875rem; color: var(--muted); padding-block: .65rem; }
 
 .site-footer { display: grid; grid-template-columns: var(--columns); align-items: start; gap: 1.5rem 0; padding-block: 2rem; }
-.site-footer nav { display: grid; justify-items: start; gap: .5rem; }
+.footer-links { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--gutter); }
+.site-footer nav, .footer-social, .footer-social ul { display: grid; justify-items: start; gap: .5rem; }
+.footer-social ul { list-style: none; margin: 0; padding: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
 .site-footer > span { font-size: .875rem; }
 @media (max-width: 680px) {
   .editorial-grid { grid-template-columns: 1fr; }
+  .footer-links { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journal-list { grid-auto-columns: 84%; }
   .case-gallery { grid-template-columns: minmax(0, 1fr); }
   .case-gallery figure:not(.gallery-wide) img { aspect-ratio: 4 / 5; }

@@ -23,6 +23,12 @@ const navigation = [
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
+const socialProfiles: { label: string; href?: string }[] = [
+  { label: 'Instagram' },
+  { label: 'LinkedIn' },
+  { label: 'Behance' },
+  { label: 'Dprofile' },
+];
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const themeStyle = theme && {
   '--paper': theme.background,
@@ -71,12 +77,22 @@ const themeStyle = theme && {
     </main>
     <footer class="site-footer">
       <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
-      <nav aria-label="Footer navigation">
-        <p>Sitemap</p>
-        {navigation.map(({ label, href }) => (
-          <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
+      <div class="footer-links">
+        <nav aria-label="Footer navigation">
+          <p>Sitemap</p>
+          {navigation.map(({ label, href }) => (
+            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="footer-social">
+          <p>Social</p>
+          <ul>
+            {socialProfiles.map(({ label, href }) => (
+              <li>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
       <span>Dmitriy Antipin</span>
     </footer>
     <script>
