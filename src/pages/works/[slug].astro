@@ -2,17 +2,18 @@
 import { Image } from 'astro:assets';
 import Portfolio from '../../layouts/Portfolio.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
+import MoreWorks from '../../components/MoreWorks.astro';
 import { publicationsFor } from '../../data/projects';
 import { featuredProjects } from '../../data/featured-projects';
 
 export function getStaticPaths() {
-  return featuredProjects.map((project, index) => ({
+  return featuredProjects.map((project) => ({
     params: { slug: project.slug },
-    props: { project, next: featuredProjects[index + 1] },
+    props: { project },
   }));
 }
 
-const { project, next } = Astro.props;
+const { project } = Astro.props;
 const rows: [string, string][] = [
   ['Project', project.title],
   ['Type', project.type],
@@ -36,47 +37,39 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       fetchpriority="high"
     /> : <div class="project-case-cover project-case-cover-empty" aria-hidden="true" />}
     <CaseDetails {rows} publications={publicationsFor(project)} challenge={project.challenge}>
-      <p>{project.description}</p>
       <p>{project.overview}</p>
     </CaseDetails>
-    {project.chapters.map((chapter, index) => (
-      <section aria-labelledby={`chapter-${index}`}>
-        <header class="case-credit editorial-grid">
-          <h2 id={`chapter-${index}`} class="section-label">{chapter.title}</h2>
-          <p class="editorial-copy">{chapter.text}</p>
-        </header>
-        {chapter.images.length > 0 && <div class="case-gallery project-case-gallery">
-          {chapter.images.map(({ image, alt }, imageIndex) => {
-            const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
-            return (
-              <figure class:list={{ 'gallery-wide': wide }}>
-                <Image
-                  src={image}
-                  alt={alt}
-                  widths={[480, 800, 1200, 1920]}
-                  sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'}
-                />
-              </figure>
-            );
-          })}
-        </div>}
+    {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
+      <section class="case-gallery project-case-gallery" aria-label={chapter.title}>
+        {chapter.images.map(({ image, alt }, imageIndex) => {
+          const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
+          return (
+            <figure class:list={{ 'gallery-wide': wide }}>
+              <Image
+                src={image}
+                alt={alt}
+                widths={[480, 800, 1200, 1920]}
+                sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'}
+              />
+            </figure>
+          );
+        })}
       </section>
     ))}
-    <section class="case-details case-related" aria-labelledby="more-title">
+    <section class="case-details" aria-labelledby="case-approach-title">
       <div class="case-detail-row">
-        <h2 id="more-title" class="case-detail-label">Selected work</h2>
-        <ul class="case-detail-links">
-          {next && <li><a href={`/works/${next.slug}/`}>{next.title} <span aria-hidden="true">↗</span></a></li>}
-          <li><a href="/#work">Back to selected work <span aria-hidden="true">↖</span></a></li>
-        </ul>
+        <h2 id="case-approach-title" class="case-detail-label">Design approach</h2>
+        <p>{project.closing}</p>
       </div>
     </section>
+    <MoreWorks currentSlug={project.slug} />
   </article>
 </Portfolio>
 
 <style>
   .project-case-cover { display: block; width: 100%; height: auto; }
   .project-case-cover-empty { aspect-ratio: 16 / 9; background: var(--cover); }
+  .project-case-gallery + .project-case-gallery { margin-block-start: var(--gutter); }
   .project-case-gallery figure { align-self: center; }
   .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
 </style>

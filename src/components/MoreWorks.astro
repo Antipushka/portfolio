@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { featuredProjects } from '../data/featured-projects';
+
+interface Props {
+  currentSlug: string;
+}
+
+const { currentSlug } = Astro.props;
+const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slice(0, 3);
+---
+<section class="more-works" aria-labelledby="more-works-title">
+  <h2 id="more-works-title">More works</h2>
+  <ul>
+    {related.map(({ slug, title, type, cover, theme }) => (
+      <li>
+        <a href={`/works/${slug}/`}>
+          <div class="more-works-cover" style={{ backgroundColor: theme.background }}>
+            {cover && <Image src={cover} alt="" widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 33vw" />}
+          </div>
+          <div class="more-works-caption">
+            <span>{title}</span>
+            <span>{type}</span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .more-works {
+    margin-inline: var(--gutter);
+    padding-block: 15px clamp(60px, 10vw, 140px);
+    border-block-start: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -.05em;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+  }
+  a { display: block; text-decoration: none; }
+  a:hover .more-works-caption span:first-child { text-decoration: underline; }
+  .more-works-cover { aspect-ratio: 453 / 262; }
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .more-works-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block-start: 10px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .more-works-caption span:last-child { color: var(--muted); text-align: end; }
+  @media (max-width: 680px) {
+    ul { grid-template-columns: minmax(0, 1fr); row-gap: 38px; }
+  }
+</style>

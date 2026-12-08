@@ -357,7 +357,6 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .case-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .case-gallery .gallery-wide img { aspect-ratio: 3 / 2; }
 .case-gallery figcaption { font-size: .875rem; color: var(--muted); padding-block: .65rem; }
-.case-credit { margin: 0; padding-block: clamp(3rem, 8vw, 7rem); }
 
 .site-footer { display: grid; grid-template-columns: var(--columns); align-items: start; gap: 1.5rem 0; padding-block: 2rem; }
 .site-footer nav { display: grid; justify-items: start; gap: .5rem; }

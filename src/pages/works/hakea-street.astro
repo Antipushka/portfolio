@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Portfolio from '../../layouts/Portfolio.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
+import MoreWorks from '../../components/MoreWorks.astro';
 import { hakeaStreet as project, publicationsFor } from '../../data/projects';
 import sitePlan from '../../assets/hakea-street/site-plan.webp';
 import yard from '../../assets/hakea-street/yard.webp';
@@ -48,7 +49,7 @@ const gallery = [
         </figure>
       ))}
     </section>
-    <section class="case-details case-related" aria-label="Credits and selected work">
+    <section class="case-details" aria-label="Credits and excerpt">
       <div class="case-detail-row">
         <h2 class="case-detail-label">Credits</h2>
         <p>Project material and photographs from the supplied 9 Hakea Street listing.</p>
@@ -57,12 +58,7 @@ const gallery = [
         <figcaption class="case-detail-label">From the listing</figcaption>
         <blockquote><p>One title — a running business and room to grow.</p></blockquote>
       </figure>
-      <div class="case-detail-row">
-        <h2 class="case-detail-label">Selected work</h2>
-        <ul class="case-detail-links">
-          <li><a href="/#work">Back to selected work <span aria-hidden="true">↖</span></a></li>
-        </ul>
-      </div>
     </section>
+    <MoreWorks currentSlug={project.slug} />
   </article>
 </Portfolio>
