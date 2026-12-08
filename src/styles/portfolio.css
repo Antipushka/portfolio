@@ -3,7 +3,7 @@
   --paper: #000;
   --ink: #fff;
   --muted: #b8b8b8;
-  --line: rgb(255 255 255 / 8%);
+  --line: rgb(255 255 255 / 16%);
   --focus: #fff;
   --accent: var(--ink);
   --cover: #242424;
