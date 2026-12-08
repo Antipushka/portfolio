@@ -39,11 +39,11 @@ const previews = await Promise.all(shots.map(({ image }) =>
       <div class="shot-preview-content">
         <img data-detail-image alt="" />
         <div class="shot-preview-actions">
-          <h2 id="shot-preview-title"></h2>
+          <h2 id="shot-preview-title" tabindex="-1" autofocus></h2>
           <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
         </div>
         <form method="dialog">
-          <button type="submit" autofocus aria-label="Close image"><Icon name="close" fallback="Close" /></button>
+          <button type="submit" aria-label="Close image"><Icon name="close" fallback="Close" /></button>
         </form>
       </div>
     </dialog>
@@ -111,7 +111,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
   .shot-preview form {
     display: grid;
     justify-items: center;
-    padding-block-start: 8px;
+    padding-block: 8px 12px;
   }
   .shot-preview button {
     display: grid;
@@ -124,6 +124,12 @@ const previews = await Promise.all(shots.map(({ image }) =>
     color: var(--ink);
     cursor: pointer;
     font-size: 12px;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .shot-preview button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
   }
   .shot-preview button :global(.ui-icon) { font-size: 24px; }
   .shot-preview img {
@@ -144,6 +150,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     background: var(--paper);
   }
   .shot-preview-actions h2 { font-size: inherit; }
+  .shot-preview-actions h2:focus { outline: none; }
 </style>
 
 <script>
