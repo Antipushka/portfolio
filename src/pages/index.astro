@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import Icon from '../components/Icon.astro';
-import Services from '../components/Services.astro';
+import Expertise from '../components/Expertise.astro';
 import { notes } from '../data/journal';
 import { featuredProjects } from '../data/featured-projects';
 
@@ -60,7 +60,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     </div>
   </section>
   <FloatingShots />
-  <Services />
+  <Expertise />
   <section id="journal" class="journal" aria-labelledby="journal-title" tabindex="-1">
     <div class="journal-header">
       <h2 id="journal-title" class="editorial-title">Journal</h2>

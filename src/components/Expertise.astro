@@ -1,26 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import { projectImage } from '../data/featured-projects';
-import sports from '../assets/services/sports.webp';
+import sports from '../assets/expertise/sports.webp';
 
 const sectors = [
-  { title: 'E-commerce', image: projectImage('morant', 'cart-checkout') },
   { title: 'Real Estate', image: projectImage('kestrel', 'plan-types') },
   { title: 'Sports', image: sports },
-  { title: 'Corporate', image: projectImage('morant', 'about-company') },
   { title: 'Hospitality', image: projectImage('alcove', 'club-page') },
-  { title: 'Industrial', image: projectImage('morant', 'production-process') },
+  { title: 'E-commerce', image: projectImage('morant', 'cart-checkout') },
+  { title: 'Fintech', image: projectImage('kestrel', 'mortgage') },
+  { title: 'SaaS', image: projectImage('alcove', 'mobile-flows') },
+  { title: 'Consulting', image: projectImage('morant', 'about-company') },
 ];
 ---
-<section class="services" aria-labelledby="services-title">
-  <scroll-services>
-    <h2 id="services-title">Services</h2>
+<section id="expertise" aria-labelledby="expertise-title">
+  <scroll-expertise style={{ '--expertise-count': sectors.length }}>
+    <h2 id="expertise-title">Expertise</h2>
     <ul>
       {sectors.map(({ title }, index) => (
         <li><button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
       ))}
     </ul>
-    <div class="service-media" aria-hidden="true">
+    <div class="expertise-media" aria-hidden="true">
       {sectors.map(({ image }, index) => (
         <Image
           src={image}
@@ -31,16 +32,16 @@ const sectors = [
         />
       ))}
     </div>
-  </scroll-services>
+  </scroll-expertise>
 </section>
 
 <style>
-  scroll-services {
+  scroll-expertise {
     position: relative;
     display: grid;
     grid-template-columns: var(--columns);
     grid-template-rows: auto 1fr;
-    min-block-size: 900px;
+    min-block-size: max(900px, calc(50svh + 30px + (var(--expertise-count) - 1) * 60px));
     padding: 30px var(--gutter) 0;
   }
 
@@ -72,7 +73,7 @@ const sectors = [
   }
   button[aria-pressed="true"], button:focus-visible { opacity: 1; }
 
-  .service-media {
+  .expertise-media {
     position: absolute;
     inset-block-start: var(--media-top, 90px);
     inset-inline-start: var(--gutter);
@@ -94,11 +95,11 @@ const sectors = [
   img.is-current { opacity: 1; }
 
   @media (max-width: 1199px) {
-    scroll-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .service-media { width: 180px; }
+    scroll-expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .expertise-media { width: 180px; }
   }
   @media (max-width: 809px) {
-    scroll-services {
+    scroll-expertise {
       grid-template-columns: minmax(0, 1fr) minmax(0, 29%);
       grid-template-rows: auto auto 1fr;
       min-block-size: 560px;
@@ -107,7 +108,7 @@ const sectors = [
     h2 { grid-column: 1 / -1; font-size: 30px; }
     ul { grid-row: 2; grid-column: 1; padding-inline-end: 12px; margin-block-start: 40px; }
     button { font-size: clamp(32px, 10.26vw, 40px); }
-    .service-media {
+    .expertise-media {
       grid-row: 2 / 3;
       grid-column: 2 / 3;
       inset: auto 0 0 auto;
@@ -120,13 +121,13 @@ const sectors = [
 </style>
 
 <script>
-  class ScrollServices extends HTMLElement {
+  class ScrollExpertise extends HTMLElement {
     private controller?: AbortController;
     private frame = 0;
 
     connectedCallback() {
       const buttons = Array.from(this.querySelectorAll('button'));
-      const media = this.querySelector<HTMLElement>('.service-media');
+      const media = this.querySelector<HTMLElement>('.expertise-media');
       if (!buttons.length || !media) return;
 
       const images = Array.from(media.querySelectorAll('img'));
@@ -188,5 +189,5 @@ const sectors = [
     }
   }
 
-  customElements.define('scroll-services', ScrollServices);
+  customElements.define('scroll-expertise', ScrollExpertise);
 </script>
