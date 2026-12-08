@@ -10,7 +10,7 @@ const { title, description } = Astro.props;
 ---
 <Portfolio title={`${title} · AD²`} {description}>
   <section class="section-page" aria-labelledby="section-page-title">
-    <header>
+    <header data-divider="bottom">
       <h1 id="section-page-title" tabindex="-1" class="editorial-title">{title}</h1>
     </header>
     <slot />
@@ -22,5 +22,5 @@ const { title, description } = Astro.props;
     min-block-size: 75svh;
     padding: clamp(48px, 10vw, 150px) var(--gutter) clamp(64px, 10vw, 144px);
   }
-  header { border-block-end: 1px solid var(--line); padding-block-end: 20px; margin-block-end: 36px; }
+  header { padding-block-end: 21px; margin-block-end: 36px; }
 </style>

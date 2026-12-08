@@ -12,28 +12,28 @@ const { rows, publications = [], challenge } = Astro.props;
 <section class="case-details" aria-label="Project details">
   <dl>
     {rows.map(([label, value]) => (
-      <div class="case-detail-row">
+      <div class="case-detail-row" data-divider="top">
         <dt class="case-detail-label">{label}</dt>
         <dd>{value}</dd>
       </div>
     ))}
-    <div class="case-detail-row">
+    <div class="case-detail-row" data-divider="top">
       <dt class="case-detail-label">About</dt>
       <dd><slot /></dd>
     </div>
     {challenge && (
-      <div class="case-detail-row">
+      <div class="case-detail-row" data-divider="top">
         <dt class="case-detail-label">Challenge</dt>
         <dd>{challenge}</dd>
       </div>
     )}
     {publications.length > 0 && (
-      <div class="case-detail-row">
+      <div class="case-detail-row" data-divider="top">
         <dt class="case-detail-label">Links</dt>
         <dd>
           <ul class="case-detail-links">
-            {publications.map(({ label, href }) => (
-              <li>
+            {publications.map(({ label, href }, index) => (
+              <li data-divider={index > 0 ? 'top' : undefined}>
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   {label} <Icon name="arrow-right-up" /><span class="visually-hidden"> (opens in a new tab)</span>
                 </a>

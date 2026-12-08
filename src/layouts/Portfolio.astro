@@ -46,6 +46,9 @@ const themeStyle = theme && {
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    <script is:inline>
+      if ('IntersectionObserver' in window) document.documentElement.setAttribute('data-divider-motion', '');
+    </script>
     {metadata && (
       <>
         <link rel="canonical" href={metadata.canonical} />
@@ -75,7 +78,7 @@ const themeStyle = theme && {
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer" data-divider="inset">
       <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
       <div class="footer-links">
         <nav aria-label="Footer navigation">
@@ -93,10 +96,29 @@ const themeStyle = theme && {
           </ul>
         </div>
       </div>
-      <span>Dmitriy Antipin</span>
+      <div class="footer-meta">
+        <span>© 2026 AD²</span>
+        <span>Dmitriy Antipin</span>
+        <a href="/privacy/" aria-current={currentPath === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
+      </div>
     </footer>
     <script>
       let returningToWork = false;
+      let dividerObserver: IntersectionObserver | undefined;
+
+      function observeDividers() {
+        if (!('IntersectionObserver' in window)) return;
+        dividerObserver?.disconnect();
+        dividerObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            target.setAttribute('data-divider-visible', '');
+            observer.unobserve(target);
+          });
+        }, { rootMargin: '0px 0px -24px 0px' });
+        document.documentElement.setAttribute('data-divider-motion', '');
+        document.querySelectorAll('[data-divider]:not([data-divider-visible])').forEach(line => dividerObserver?.observe(line));
+      }
 
       function updateProgress() {
         const progress = document.querySelector<HTMLElement>('[data-progress]');
@@ -132,7 +154,9 @@ const themeStyle = theme && {
           && (event.navigationType === 'traverse' || event.to.hash === '#work');
       });
 
+      document.addEventListener('astro:after-swap', observeDividers);
       document.addEventListener('astro:page-load', () => {
+        if (!dividerObserver) observeDividers();
         updateProgress();
         if (returningToWork) {
           document.querySelector<HTMLAnchorElement>('#featured-project')?.focus({ preventScroll: true });

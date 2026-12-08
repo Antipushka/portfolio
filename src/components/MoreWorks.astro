@@ -9,7 +9,7 @@ interface Props {
 const { currentSlug } = Astro.props;
 const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slice(0, 3);
 ---
-<section class="more-works" aria-labelledby="more-works-title">
+<section class="more-works" aria-labelledby="more-works-title" data-divider="top">
   <h2 id="more-works-title">More works</h2>
   <ProjectCards projects={related} />
 </section>
@@ -17,8 +17,7 @@ const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slic
 <style>
   .more-works {
     margin-inline: var(--gutter);
-    padding-block: 15px clamp(60px, 10vw, 140px);
-    border-block-start: 1px solid var(--line);
+    padding-block: 16px clamp(60px, 10vw, 140px);
   }
   h2 {
     font-size: clamp(28px, 3vw, 40px);
