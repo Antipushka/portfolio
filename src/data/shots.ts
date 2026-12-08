@@ -1,14 +1,30 @@
 import { featuredProjects } from './featured-projects';
 
-const frameNames: Record<string, string[]> = {
-  kestrel: ['phone-facade', 'tablet-floor-plan', 'residence-sheet', 'business-card'],
-  alcove: ['home', 'arch-pattern', 'digital-key', 'social-media'],
-  fara: ['logo', 'project-page', 'print-signage', 'apartments'],
-  morant: ['identity', 'home-hero', 'project-page', 'cart-checkout'],
-};
+const frameOrder = [
+  ['kestrel', 'phone-facade'],
+  ['alcove', 'home'],
+  ['fara', 'logo'],
+  ['morant', 'project-page'],
+  ['alcove', 'digital-key'],
+  ['kestrel', 'residence-sheet'],
+  ['fara', 'apartments'],
+  ['morant', 'identity'],
+  ['kestrel', 'tablet-floor-plan'],
+  ['alcove', 'social-media'],
+  ['morant', 'home-hero'],
+  ['fara', 'print-signage'],
+  ['alcove', 'arch-pattern'],
+  ['kestrel', 'business-card'],
+  ['fara', 'project-page'],
+  ['morant', 'cart-checkout'],
+] as const;
 
-export const shots = featuredProjects.flatMap(({ title, slug, assetFolder, chapters }) =>
-  chapters.flatMap(({ images }) => images
-    .filter(({ name }) => frameNames[assetFolder]?.includes(name))
-    .map(({ image, alt }) => ({ image, alt, title, slug })))
-);
+const projectsByFolder = new Map(featuredProjects.map(project => [project.assetFolder, project]));
+
+export const shots = frameOrder.map(([folder, name]) => {
+  const project = projectsByFolder.get(folder);
+  const frame = project?.chapters.flatMap(({ images }) => images).find(image => image.name === name);
+  if (!project || !frame) throw new Error(`Missing Shots frame: ${folder}/${name}`);
+
+  return { image: frame.image, alt: frame.alt, title: project.title, slug: project.slug };
+});
