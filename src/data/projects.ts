@@ -2,7 +2,6 @@ export interface ProjectTheme {
   background: string;
   foreground: string;
   muted: string;
-  border: string;
   accent: string;
 }
 
@@ -26,7 +25,6 @@ export const hakeaStreet: Project = {
     background: '#17243a',
     foreground: '#fff',
     muted: '#b8b8b8',
-    border: '#777',
     accent: '#fff',
   },
   links: {},

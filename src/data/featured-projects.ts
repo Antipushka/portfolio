@@ -37,7 +37,7 @@ const projects: FeaturedProject[] = [
     closing: 'Three arcs connect the identity to the building’s curved balconies. Forest and mist tones frame the architecture across the site and printed materials.',
     role: 'Art direction, branding, UX and UI',
     scope: 'Brand book, desktop, tablet and mobile website, and design system',
-    theme: { background: '#162821', foreground: '#FFFFFF', muted: '#DAE7DE', border: '#5E7267', accent: '#EEF3EF' },
+    theme: { background: '#162821', foreground: '#FFFFFF', muted: '#DAE7DE', accent: '#EEF3EF' },
     chapters: [
       {
         title: 'From the first screen to a shortlist',
@@ -74,7 +74,7 @@ const projects: FeaturedProject[] = [
     closing: 'Porcelain, ink and a restrained cherry accent carry the identity across club photography, stationery and the mobile key.',
     role: 'Art direction, brand identity, UX/UI, web design and motion',
     scope: 'Brand book, desktop and mobile website, and motion',
-    theme: { background: '#2A1216', foreground: '#F6F4F1', muted: '#E6E2DD', border: '#8A8580', accent: '#FFFFFF' },
+    theme: { background: '#2A1216', foreground: '#F6F4F1', muted: '#E6E2DD', accent: '#FFFFFF' },
     chapters: [
       {
         title: 'Finding the right club',
@@ -116,7 +116,7 @@ const projects: FeaturedProject[] = [
     closing: 'The floor-plan-inspired FA monogram connects the digital platform with Fara’s architectural photography, signage and social layouts.',
     role: 'Art direction, branding and UX/UI',
     scope: 'Brand book, desktop and mobile website, and design system',
-    theme: { background: '#1A1918', foreground: '#FFFFFF', muted: '#F8F8F8', border: '#75726E', accent: '#FFFFFF' },
+    theme: { background: '#1A1918', foreground: '#FFFFFF', muted: '#F8F8F8', accent: '#FFFFFF' },
     chapters: [
       {
         title: 'A single catalogue for different developments',
@@ -157,7 +157,7 @@ const projects: FeaturedProject[] = [
     closing: 'The modular mark recalls how the panels interlock. Deep pine, lime and aqua carry the identity from catalogue to checkout.',
     role: 'Art direction, identity, UX/UI and design system',
     scope: 'Desktop and mobile design for 21 screens, UI kit and brand book',
-    theme: { background: '#012420', foreground: '#FFFFFF', muted: '#A3B5B3', border: '#5A706E', accent: '#E3FDAF' },
+    theme: { background: '#012420', foreground: '#FFFFFF', muted: '#A3B5B3', accent: '#E3FDAF' },
     chapters: [
       {
         title: 'Presenting the manufacturer',

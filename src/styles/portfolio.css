@@ -3,7 +3,7 @@
   --paper: #000;
   --ink: #fff;
   --muted: #b8b8b8;
-  --line: #777;
+  --line: rgb(255 255 255 / 8%);
   --focus: #fff;
   --accent: var(--ink);
   --cover: #242424;
@@ -358,6 +358,8 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 
 .site-footer { display: grid; grid-template-columns: var(--columns); align-items: start; gap: 1.5rem 0; padding-block: 2rem; }
 .site-footer nav { display: grid; justify-items: start; gap: .5rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
 .site-footer > span { font-size: .875rem; }
 @media (max-width: 680px) {
   .editorial-grid { grid-template-columns: 1fr; }
