@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { InferGetStaticPropsType } from 'astro';
+import SectionPage from '../../layouts/SectionPage.astro';
+import { notes } from '../../data/journal';
+
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { note } = Astro.props;
+---
+<SectionPage title={note.title} description={note.summary}>
+  <article class="journal-article" aria-labelledby="section-page-title">
+    <p class="journal-article-lead">{note.summary}</p>
+    <Image
+      src={note.image}
+      alt={note.alt}
+      quality={93}
+      widths={[480, 800, 1200, 1920]}
+      sizes="(max-width: 1100px) 100vw, 1080px"
+      loading="eager"
+    />
+    <p>{note.text}</p>
+    <a href="/journal/">Back to Journal</a>
+  </article>
+</SectionPage>
+
+<style>
+  .journal-article { max-inline-size: 1080px; }
+  p { max-inline-size: 60ch; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; }
+  .journal-article-lead { color: var(--muted); }
+  img { display: block; inline-size: 100%; block-size: auto; margin-block: clamp(24px, 5vw, 64px); }
+  a { display: inline-block; margin-block-start: 32px; }
+</style>

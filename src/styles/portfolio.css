@@ -357,13 +357,12 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 }
 .journal-list li { position: relative; min-width: 0; scroll-snap-align: start; }
 .journal-list img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; display: block; }
-.journal-list h3 { margin: .875rem 0 .4rem; font-size: 1.35rem; letter-spacing: -.035em; }
+.journal-card :is(h2, h3) { margin: .875rem 0 .4rem; font-size: 1.35rem; letter-spacing: -.035em; }
 .journal-list p { color: var(--muted); line-height: 1.45; }
-.journal-list details { margin-top: .75rem; }
-.journal-list summary { display: block; cursor: pointer; width: fit-content; }
-.journal-list summary::-webkit-details-marker { display: none; }
-.journal-list details[open] summary .ui-icon { transform: rotate(90deg); }
-.journal-list details p { margin-top: .75rem; }
+.journal-card a { display: block; text-decoration: none; }
+.journal-card a:focus-visible { outline-offset: -2px; }
+.journal-card-cta { display: inline-block; margin-top: .75rem; }
+.journal-card a:is(:hover, :active, :focus-visible) .journal-card-cta { text-decoration: underline; }
 
 .case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); padding-inline: var(--gutter); }
 .case-gallery figure { margin: 0; }

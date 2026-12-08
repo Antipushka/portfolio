@@ -2,6 +2,7 @@ import { projectImage } from './featured-projects';
 
 export const notes = [
   {
+    slug: 'start-with-the-floor-plan',
     title: 'Start with the floor plan',
     image: projectImage('kestrel', 'tablet-floor-plan'),
     alt: 'Kestrel Residence floor plan displayed on a tablet',
@@ -9,6 +10,7 @@ export const notes = [
     text: 'A list makes residences easy to compare. An interactive floor plan then shows where a home sits in the building and gives buyers a clearer way to explore their shortlist.',
   },
   {
+    slug: 'give-practical-details-room',
     title: 'Give practical details room',
     image: projectImage('alcove', 'digital-key'),
     alt: 'Alcove digital key presentation on a cherry background',
@@ -16,6 +18,7 @@ export const notes = [
     text: 'Alcove’s digital key carries the club identity into a practical moment. The key stays prominent while typography, colour and the arched symbol connect it to the rest of the experience.',
   },
   {
+    slug: 'a-sense-of-place',
     title: 'A sense of place',
     image: projectImage('fara', 'project-page'),
     alt: 'Fara development page with architecture and location',

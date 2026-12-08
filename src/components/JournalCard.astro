@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { notes } from '../data/journal';
+
+interface Props {
+  note: (typeof notes)[number];
+  heading: 'h2' | 'h3';
+  sizes: string;
+}
+
+const { note, heading: Heading, sizes } = Astro.props;
+const titleId = `note-${note.slug}`;
+---
+<article class="journal-card">
+  <a href={`/journal/${note.slug}/`} aria-labelledby={titleId}>
+    <Image src={note.image} alt={note.alt} quality={93} widths={[400, 640, 960]} {sizes} />
+    <Heading id={titleId}>{note.title}</Heading>
+    <p>{note.summary}</p>
+    <span class="journal-card-cta">Read Article</span>
+  </a>
+</article>

@@ -1,13 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { projectImage } from '../data/featured-projects';
-
-const shots = [
-  projectImage('kestrel', 'phone-residence'),
-  projectImage('alcove', 'arch-pattern'),
-  projectImage('fara', 'project-page'),
-  projectImage('morant', 'identity'),
-];
+import { floatingShots } from '../data/shots';
 ---
 <section class="floating-shots" aria-labelledby="floating-shots-title">
   <h2 id="floating-shots-title" class="visually-hidden">Shots</h2>
@@ -16,8 +9,8 @@ const shots = [
       <div class="shots-track" aria-hidden="true">
         {[0, 1].map((copy) => (
           <div class="shots-run" data-copy={copy}>
-            {shots.map((shot) => (
-              <Image src={shot} alt="" widths={[400, 640]} sizes="(max-width: 680px) 58vw, 32vw" />
+            {floatingShots.map(({ image }) => (
+              <Image src={image} alt="" quality={93} widths={[480, 800, 1200]} sizes="(max-width: 680px) 70vw, (max-width: 1500px) 43vw, 720px" />
             ))}
           </div>
         ))}

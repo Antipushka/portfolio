@@ -4,6 +4,7 @@ import Portfolio from '../layouts/Portfolio.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import Icon from '../components/Icon.astro';
 import Expertise from '../components/Expertise.astro';
+import JournalCard from '../components/JournalCard.astro';
 import { notes } from '../data/journal';
 import { featuredProjects } from '../data/featured-projects';
 
@@ -54,7 +55,15 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
       </div>
       <ethos-reel aria-hidden="true">
         {aboutImages.map((image, index) => (
-          <Image quality={93} format="webp" src={image} alt="" width={346} class:list={{ 'is-current': index === 0 }} />
+          <Image
+            quality={93}
+            format="webp"
+            src={image}
+            alt=""
+            widths={[480, 800, 1280]}
+            sizes={`${Math.max(173, Math.ceil(231 * image.width / image.height))}px`}
+            class:list={{ 'is-current': index === 0 }}
+          />
         ))}
       </ethos-reel>
     </div>
@@ -72,15 +81,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     <ul class="journal-list" aria-label="Project notes">
       {notes.map((note) => (
         <li>
-          <article>
-            <Image quality={93} format="webp" src={note.image} alt={note.alt} widths={[400, 640, 960]} sizes="(max-width: 680px) 84vw, 32vw" />
-            <h3>{note.title}</h3>
-            <p>{note.summary}</p>
-            <details>
-              <summary><Icon name="chevron-right" /> Read Article<span class="visually-hidden"> about {note.title}</span></summary>
-              <p>{note.text}</p>
-            </details>
-          </article>
+          <JournalCard {note} heading="h3" sizes="(max-width: 680px) 84vw, 32vw" />
         </li>
       ))}
     </ul>
