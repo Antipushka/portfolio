@@ -102,12 +102,23 @@ const previews = await Promise.all(shots.map(({ image }) =>
     width: min(calc(100% - 2 * var(--gutter)), 1000px);
     height: calc(100dvh - var(--preview-top) - var(--preview-bottom));
     max-height: none;
+    overflow: visible;
   }
   :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
   .shot-preview::backdrop {
-    background: rgb(0 0 0 / .65);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: rgb(0 0 0 / .55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot-preview[open]::backdrop { animation: shot-backdrop-in 420ms ease-out; }
+  }
+  @keyframes shot-backdrop-in {
+    from {
+      background: transparent;
+      -webkit-backdrop-filter: blur(0);
+      backdrop-filter: blur(0);
+    }
   }
   .shot-preview-content {
     display: grid;
@@ -169,6 +180,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
   class ShotFeed extends HTMLElement {
     private controller?: AbortController;
     private resizeObserver?: ResizeObserver;
+    private openingAnimation?: Animation;
 
     connectedCallback() {
       if ('ResizeObserver' in window) {
@@ -188,12 +200,13 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
       const dialog = this.querySelector('dialog');
       const image = dialog?.querySelector<HTMLImageElement>('[data-detail-image]');
-      const title = dialog?.querySelector('#shot-preview-title');
+      const title = dialog?.querySelector<HTMLHeadingElement>('#shot-preview-title');
       const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
       if (!dialog || !image || !title || !projectLink || typeof dialog.showModal !== 'function') return;
 
       this.controller = new AbortController();
       const { signal } = this.controller;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let opener: HTMLAnchorElement | undefined;
 
       this.addEventListener('click', (event) => {
@@ -204,11 +217,46 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
         event.preventDefault();
         opener = link;
-        image.src = link.href;
-        image.alt = link.querySelector('img')?.alt ?? '';
+        this.openingAnimation?.cancel();
+        const thumbnail = link.querySelector('img');
+        const thumbnailSrc = thumbnail?.currentSrc;
+        const hasThumbnail = thumbnail?.complete && thumbnail.naturalWidth > 0 && thumbnailSrc;
+        image.src = hasThumbnail ? thumbnailSrc : link.href;
+        image.alt = thumbnail?.alt ?? '';
+        if (thumbnail?.naturalWidth && thumbnail.naturalHeight) {
+          image.style.aspectRatio = `${thumbnail.naturalWidth} / ${thumbnail.naturalHeight}`;
+        }
         title.textContent = link.dataset.shotTitle ?? '';
         projectLink.href = link.dataset.caseUrl ?? '/works/';
+
+        const origin = hasThumbnail ? thumbnail.getBoundingClientRect() : undefined;
         dialog.showModal();
+        title.focus({ preventScroll: true });
+
+        if (origin && !reducedMotion.matches) {
+          const target = image.getBoundingClientRect();
+          // Match the painted image inside object-fit: contain, including in landscape.
+          const growth = Math.min(target.width / origin.width, target.height / origin.height);
+          if (Number.isFinite(growth) && growth > 0) {
+            const x = origin.left + origin.width / 2 - target.left - target.width / 2;
+            const y = origin.top + origin.height / 2 - target.top - target.height / 2;
+            this.openingAnimation = image.animate([
+              { transform: `translate(${x}px, ${y}px) scale(${1 / growth})` },
+              { transform: 'none' },
+            ], { duration: 420, easing: 'cubic-bezier(.2, .75, .25, 1)' });
+          }
+        }
+
+        if (hasThumbnail && thumbnailSrc !== link.href) {
+          // Keep the thumbnail visible until the larger image is decoded.
+          const preview = new Image();
+          preview.src = link.href;
+          void preview.decode().then(() => {
+            if (dialog.open && opener === link) image.src = preview.src;
+          }).catch(() => {
+            // The decoded thumbnail remains visible if the full-size image is unavailable.
+          });
+        }
       }, { signal });
 
       dialog.addEventListener('click', (event) => {
@@ -218,14 +266,18 @@ const previews = await Promise.all(shots.map(({ image }) =>
         if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
       }, { signal });
       dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        this.openingAnimation?.cancel();
         opener?.focus({ preventScroll: true });
         image.removeAttribute('src');
+        image.style.removeProperty('aspect-ratio');
       }, { signal });
     }
 
     disconnectedCallback() {
       this.controller?.abort();
       this.resizeObserver?.disconnect();
+      this.openingAnimation?.cancel();
       const dialog = this.querySelector('dialog');
       if (dialog?.open) dialog.close();
     }
