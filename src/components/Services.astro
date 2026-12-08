@@ -4,80 +4,118 @@ import { projectImage } from '../data/featured-projects';
 import sports from '../assets/services/sports.webp';
 
 const sectors = [
-  { title: 'B2B E-commerce', image: projectImage('morant', 'cart-checkout') },
-  { title: 'Sports', image: sports },
+  { title: 'E-commerce', image: projectImage('morant', 'cart-checkout') },
   { title: 'Real Estate', image: projectImage('kestrel', 'plan-types') },
+  { title: 'Sports', image: sports },
   { title: 'Corporate', image: projectImage('morant', 'about-company') },
   { title: 'Hospitality', image: projectImage('alcove', 'club-page') },
-  { title: 'Manufacturing', image: projectImage('morant', 'production-process') },
+  { title: 'Industrial', image: projectImage('morant', 'production-process') },
 ];
 ---
 <section class="services" aria-labelledby="services-title">
-  <scroll-services style={{ '--sector-count': sectors.length }}>
-    <div class="service-stage">
-      <h2 id="services-title">Services</h2>
-      <ul>
-        {sectors.map(({ title, image }, index) => (
-          <li class:list={{ 'is-current': index === 0 }}>
-            <span>{title}</span>
-            <Image src={image} alt="" widths={[320, 480, 640]} sizes="(max-width: 680px) 29vw, 24vw" />
-          </li>
-        ))}
-      </ul>
+  <scroll-services>
+    <h2 id="services-title">Services</h2>
+    <ul>
+      {sectors.map(({ title }, index) => (
+        <li><button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
+      ))}
+    </ul>
+    <div class="service-media" aria-hidden="true">
+      {sectors.map(({ image }, index) => (
+        <Image
+          src={image}
+          alt=""
+          widths={[220, 440, 660]}
+          sizes="(max-width: 809px) 29vw, (max-width: 1199px) 180px, 220px"
+          class:list={{ 'is-current': index === 0 }}
+        />
+      ))}
     </div>
   </scroll-services>
 </section>
 
 <style>
-  .services { margin-inline: var(--gutter); border-block-start: 1px solid var(--line); }
-  scroll-services { display: block; }
-  .service-stage { padding-block: clamp(28px, 5vw, 64px); }
-  h2 { font-size: clamp(19px, 2.5vw, 32px); font-weight: 500; letter-spacing: -.04em; }
-  ul { list-style: none; margin: clamp(24px, 5vw, 64px) 0 0; padding: 0; }
-  li {
+  scroll-services {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) min(29%, 300px);
-    align-items: center;
-    gap: 12px;
-    font-size: clamp(34px, 6.2vw, 94px);
-    font-weight: 650;
-    letter-spacing: -.065em;
-    line-height: .98;
-  }
-  li + li { margin-block-start: var(--gutter); }
-  img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
-
-  @media (max-width: 390px) {
-    li { font-size: clamp(26px, 8.72vw, 34px); }
+    grid-template-columns: var(--columns);
+    grid-template-rows: auto 1fr;
+    min-block-size: 900px;
+    padding: 30px var(--gutter) 0;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-services[data-ready] { min-block-size: calc(88svh + var(--sector-count) * 40.5svh); }
-    scroll-services[data-ready] .service-stage {
-      position: sticky;
-      top: var(--header-height);
-      min-block-size: calc(88svh - var(--header-height));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+  h2 {
+    align-self: start;
+    margin: 0;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 60px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1;
+    opacity: .4;
+    text-align: start;
+    transition: opacity 200ms ease;
+  }
+  button[aria-pressed="true"], button:focus-visible { opacity: 1; }
+
+  .service-media {
+    position: absolute;
+    inset-block-start: var(--media-top, 90px);
+    inset-inline-start: var(--gutter);
+    display: grid;
+    width: 220px;
+    aspect-ratio: 11 / 15;
+    pointer-events: none;
+  }
+  img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+  img.is-current { opacity: 1; }
+
+  @media (max-width: 1199px) {
+    scroll-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-media { width: 180px; }
+  }
+  @media (max-width: 809px) {
+    scroll-services {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 29%);
+      grid-template-rows: auto auto 1fr;
+      min-block-size: 560px;
+      padding-block-start: 20px;
     }
-    scroll-services[data-ready] ul { position: relative; }
-    scroll-services[data-ready] li {
-      color: #888;
-      transition: color 220ms ease;
+    h2 { grid-column: 1 / -1; font-size: 30px; }
+    ul { grid-row: 2; grid-column: 1; padding-inline-end: 12px; margin-block-start: 40px; }
+    button { font-size: clamp(32px, 10.26vw, 40px); }
+    .service-media {
+      grid-row: 2 / 3;
+      grid-column: 2 / 3;
+      inset: auto 0 0 auto;
+      width: 100%;
     }
-    scroll-services[data-ready] li + li { margin-block-start: 0; }
-    scroll-services[data-ready] li.is-current { color: var(--ink); }
-    scroll-services[data-ready] img {
-      position: absolute;
-      inset-inline-end: 0;
-      top: 50%;
-      width: min(29%, 300px);
-      opacity: 0;
-      transform: translateY(calc(-50% + 8px));
-      transition: opacity 260ms ease, transform 260ms ease;
-    }
-    scroll-services[data-ready] .is-current img { opacity: 1; transform: translateY(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, img { transition: none; }
   }
 </style>
 
@@ -87,27 +125,59 @@ const sectors = [
     private frame = 0;
 
     connectedCallback() {
-      const stage = this.querySelector<HTMLElement>('.service-stage');
-      const items = Array.from(this.querySelectorAll('li'));
-      if (!stage || !items.length) return;
+      const buttons = Array.from(this.querySelectorAll('button'));
+      const media = this.querySelector<HTMLElement>('.service-media');
+      if (!buttons.length || !media) return;
 
+      const images = Array.from(media.querySelectorAll('img'));
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const wideLayout = matchMedia('(min-width: 810px)');
       this.controller = new AbortController();
       const { signal } = this.controller;
+      let current = buttons.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+
+      const select = (index: number) => {
+        if (index === current) return;
+        buttons[current]?.setAttribute('aria-pressed', 'false');
+        images[current]?.classList.remove('is-current');
+        buttons[index].setAttribute('aria-pressed', 'true');
+        images[index].classList.add('is-current');
+        current = index;
+      };
+
       const update = () => {
         this.frame = 0;
-        const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
-        const distance = this.offsetHeight - stage.offsetHeight;
-        const progress = Math.max(0, (stickyTop - this.getBoundingClientRect().top) / Math.max(1, distance));
-        const active = Math.min(items.length - 1, Math.floor(progress * items.length));
-        items.forEach((item, index) => item.classList.toggle('is-current', index === active));
+        const { top, height } = this.getBoundingClientRect();
+        const midpoint = window.innerHeight / 2;
+        const index = buttons.findIndex(button => button.getBoundingClientRect().bottom > midpoint);
+        select(index === -1 ? buttons.length - 1 : index);
+
+        if (motion.matches && wideLayout.matches) {
+          const anchor = window.innerHeight - media.offsetHeight - 20;
+          const lastTop = buttons[buttons.length - 1].getBoundingClientRect().top - top;
+          // Release when the final row reaches the same line that selects each sector.
+          const limit = Math.min(anchor + lastTop - midpoint, height - media.offsetHeight - 20);
+          const offset = Math.max(90, Math.min(limit, anchor - top));
+          this.style.setProperty('--media-top', `${offset}px`);
+        } else {
+          this.style.removeProperty('--media-top');
+        }
       };
+
       const schedule = () => {
         if (!this.frame) this.frame = requestAnimationFrame(update);
       };
 
-      this.dataset.ready = '';
+      for (const [index, button] of buttons.entries()) {
+        button.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') select(index);
+        }, { signal });
+        button.addEventListener('focus', () => select(index), { signal });
+        button.addEventListener('click', () => select(index), { signal });
+      }
       window.addEventListener('scroll', schedule, { passive: true, signal });
       window.addEventListener('resize', schedule, { signal });
+      motion.addEventListener('change', schedule, { signal });
       update();
     }
 
