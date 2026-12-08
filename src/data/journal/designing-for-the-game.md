@@ -4,13 +4,15 @@ slug: "designing-for-the-game"
 excerpt: "Exploring the relationship between emotion, information, and identity in digital experiences built for modern sports audiences."
 category: "Design & Sports"
 author: "Dmitriy Antipin"
-publishedDate: null
+publishedDate: "2026-10-15"
 readingTime: 2
 order: 5
 seoTitle: "Designing for the Game | AD²"
 seoDescription: "Exploring the relationship between emotion, information, and identity in digital experiences built for modern sports audiences."
-coverImage: null
-contentImage: null
+coverImage: "game-cover.webp"
+coverAlt: "Football stadium and pitch illuminated by floodlights at dusk"
+contentImage: "game-detail.webp"
+contentAlt: "Football beside the white corner markings on a pitch"
 coverArtDirection: "Atmospheric football stadium, floodlights, scale and dramatic perspective."
 contentArtDirection: "Football pitch detail or dynamic sports editorial photograph."
 relatedArticles: ["systems-over-screens", "beyond-the-interface"]

@@ -4,13 +4,15 @@ slug: "systems-over-screens"
 excerpt: "Why designing connected systems rather than isolated interfaces creates more consistent, adaptable, and sustainable digital products."
 category: "Design & Systems"
 author: "Dmitriy Antipin"
-publishedDate: null
+publishedDate: "2026-09-29"
 readingTime: 2
 order: 6
 seoTitle: "Systems Over Screens | AD²"
 seoDescription: "Why designing connected systems rather than isolated interfaces creates more consistent, adaptable, and sustainable digital products."
-coverImage: null
-contentImage: null
+coverImage: "systems-cover.webp"
+coverAlt: "Modular geometric composition in black and red on cream paper"
+contentImage: "systems-detail.webp"
+contentAlt: "Close-up of repeated black and red graphic modules on a grid"
 coverArtDirection: "Modular graphic composition, Swiss modernist typography, geometric grids."
 contentArtDirection: "Close-up of a modular grid or systematic graphic pattern."
 relatedArticles: ["beyond-the-interface", "the-art-of-simplicity"]

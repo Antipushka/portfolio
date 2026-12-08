@@ -4,13 +4,15 @@ slug: "the-art-of-simplicity"
 excerpt: "Exploring the balance between visual restraint, expressive typography, and intentional design in an increasingly crowded digital world."
 category: "Design & Aesthetics"
 author: "Dmitriy Antipin"
-publishedDate: null
+publishedDate: "2026-11-25"
 readingTime: 2
 order: 2
 seoTitle: "The Art of Simplicity | AD²"
 seoDescription: "Exploring the balance between visual restraint, expressive typography, and intentional design in an increasingly crowded digital world."
-coverImage: null
-contentImage: null
+coverImage: "simplicity-cover.webp"
+coverAlt: "Minimal limestone sculpture in soft light against a neutral background"
+contentImage: "simplicity-detail.webp"
+contentAlt: "Close-up of a softly lit curved stone surface"
 coverArtDirection: "Minimal sculptural still life, negative space, neutral palette, soft light."
 contentArtDirection: "Close-up of a restrained sculptural composition."
 relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences"]

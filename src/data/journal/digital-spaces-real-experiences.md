@@ -4,13 +4,15 @@ slug: "digital-spaces-real-experiences"
 excerpt: "Translating architecture, atmosphere, and the experience of physical spaces into meaningful digital environments."
 category: "Design & Real Estate"
 author: "Dmitriy Antipin"
-publishedDate: null
+publishedDate: "2026-10-29"
 readingTime: 2
 order: 4
 seoTitle: "Digital Spaces, Real Experiences | AD²"
 seoDescription: "Translating architecture, atmosphere, and the experience of physical spaces into meaningful digital environments."
-coverImage: null
-contentImage: null
+coverImage: "architecture.webp"
+coverAlt: "Contemporary apartment building with cream masonry in late-afternoon light"
+contentImage: "shortlist.webp"
+contentAlt: "Architectural floor plans marked with paper tabs"
 coverArtDirection: "Contemporary premium residence, natural materials, architectural perspective. Existing Kestrel Residence assets may be suitable."
 contentArtDirection: "Architectural material or interior detail."
 relatedArticles: ["designing-for-the-game", "systems-over-screens"]

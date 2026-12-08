@@ -4,13 +4,15 @@ slug: "beyond-the-interface"
 excerpt: "Why meaningful digital design starts with understanding the business, not the interface — and how strategic thinking shapes better experiences."
 category: "Design & Strategy"
 author: "Dmitriy Antipin"
-publishedDate: null
+publishedDate: "2026-12-07"
 readingTime: 2
 order: 1
 seoTitle: "Beyond the Interface | AD²"
 seoDescription: "Why meaningful digital design starts with understanding the business, not the interface — and how strategic thinking shapes better experiences."
-coverImage: null
-contentImage: null
+coverImage: "floor-plan.webp"
+coverAlt: "Architectural scale model and floor plan on a dark worktable"
+contentImage: "materials.webp"
+contentAlt: "Cutaway samples showing the layers inside ribbed metal panels"
 coverArtDirection: "Abstract concrete architecture, geometric forms, strong light and shadow."
 contentArtDirection: "Architectural detail emphasizing underlying structure."
 relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence"]
