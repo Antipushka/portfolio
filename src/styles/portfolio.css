@@ -110,7 +110,7 @@ work-presentation { display: block; --work-pin: 400px; }
   display: block;
   position: relative;
   isolation: isolate;
-  height: 780px;
+  height: 100dvh;
   text-decoration: none;
   background: var(--paper);
 }
@@ -136,7 +136,6 @@ work-presentation { display: block; --work-pin: 400px; }
   font-weight: 650;
   line-height: 1;
   letter-spacing: -.045em;
-  text-shadow: 0 1px 8px #000;
   transition: opacity 320ms ease;
 }
 .work-info { display: flex; justify-content: space-between; gap: .75rem; }
@@ -300,7 +299,6 @@ ethos-reel img.is-current { opacity: 1; }
 
 @media (max-width: 1199px) {
   work-presentation { --work-pin: 322px; }
-  .work .project-link { height: auto; aspect-ratio: 390 / 590; }
   .work-meta { grid-template-columns: minmax(0, 1fr) auto; font-size: 20px; }
   .work-year { display: none; }
   .work-type { text-align: right; }
