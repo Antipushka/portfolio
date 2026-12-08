@@ -37,14 +37,14 @@ const previews = await Promise.all(shots.map(({ image }) =>
     </ul>
     <dialog class="shot-preview" aria-labelledby="shot-preview-title">
       <div class="shot-preview-content">
+        <img data-detail-image alt="" />
+        <div class="shot-preview-actions">
+          <h2 id="shot-preview-title"></h2>
+          <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
+        </div>
         <form method="dialog">
           <button type="submit" autofocus aria-label="Close image"><Icon name="close" fallback="Close" /></button>
         </form>
-        <img data-detail-image alt="" />
-        <h2 id="shot-preview-title" class="visually-hidden"></h2>
-        <div class="shot-preview-actions">
-          <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
-        </div>
       </div>
     </dialog>
   </shot-feed>
@@ -88,25 +88,38 @@ const previews = await Promise.all(shots.map(({ image }) =>
   @media (max-width: 680px) { .shot-masonry { --shot-columns: 2; --shot-gap: 10px; } }
 
   .shot-preview {
+    --preview-top: max(var(--gutter), env(safe-area-inset-top));
+    --preview-bottom: max(var(--gutter), env(safe-area-inset-bottom));
     position: fixed;
+    inset: var(--preview-top) 0 auto;
+    margin: 0 auto;
     padding: 0;
     border: 0;
     color: var(--ink);
-    background: var(--paper);
+    background: transparent;
     width: min(calc(100% - 2 * var(--gutter)), 1000px);
-    max-height: calc(100dvh - 2 * var(--gutter));
-    overflow: auto;
+    height: calc(100dvh - var(--preview-top) - var(--preview-bottom));
+    max-height: none;
   }
   :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
   .shot-preview::backdrop { background: rgb(0 0 0 / .78); }
-  .shot-preview-content { position: relative; }
-  .shot-preview form { position: absolute; z-index: 1; inset: 8px 8px auto auto; }
+  .shot-preview-content {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    height: 100%;
+  }
+  .shot-preview form {
+    display: grid;
+    justify-items: center;
+    padding-block-start: 8px;
+  }
   .shot-preview button {
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     border: 1px solid var(--line);
+    border-radius: 50%;
     background: var(--paper);
     color: var(--ink);
     cursor: pointer;
@@ -116,15 +129,21 @@ const previews = await Promise.all(shots.map(({ image }) =>
   .shot-preview img {
     display: block;
     width: 100%;
-    height: min(76dvh, 780px);
+    height: 100%;
+    min-height: 0;
     object-fit: contain;
     background: var(--cover);
   }
   .shot-preview-actions {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 12px;
     padding: 15px;
+    background: var(--paper);
   }
+  .shot-preview-actions h2 { font-size: inherit; }
 </style>
 
 <script>
