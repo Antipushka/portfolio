@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
+import FloatingShots from '../components/FloatingShots.astro';
+import Services from '../components/Services.astro';
 import { notes } from '../data/journal';
 import { featuredProjects } from '../data/featured-projects';
 import yard from '../assets/hakea-street/yard.webp';
@@ -52,9 +54,9 @@ const ethosImages = covers.length === featuredProjects.length
       ))}
     </work-presentation>
   </section>
-  <section id="about" class="ethos" aria-labelledby="ethos-title" tabindex="-1">
+  <section id="about" class="ethos" aria-labelledby="about-title" tabindex="-1">
     <div class="ethos-content">
-      <h2 id="ethos-title">Ethos</h2>
+      <h2 id="about-title">About</h2>
       <div class="ethos-text">
         <p>I design digital products and websites, bringing interface, identity and system together.</p>
         <a href="/about/">More About Me <span aria-hidden="true">→</span></a>
@@ -66,6 +68,8 @@ const ethosImages = covers.length === featuredProjects.length
       </ethos-reel>
     </div>
   </section>
+  <FloatingShots />
+  <Services />
   <section id="journal" class="journal" aria-labelledby="journal-title" tabindex="-1">
     <div class="journal-header">
       <h2 id="journal-title" class="editorial-title">Journal</h2>

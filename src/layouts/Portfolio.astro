@@ -18,9 +18,9 @@ interface Props {
 const { title, description, theme, metadata } = Astro.props;
 const navigation = [
   { label: 'Works', href: '/works/' },
-  { label: 'About', href: '/about/' },
   { label: 'Shots', href: '/shots/' },
   { label: 'Journal', href: '/journal/' },
+  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');

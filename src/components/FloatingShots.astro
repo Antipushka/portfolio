@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import laptop from '../assets/projects/kestrel/laptop-home.webp';
+import plan from '../assets/hakea-street/site-plan.webp';
+import yard from '../assets/hakea-street/yard.webp';
+import galahs from '../assets/hakea-street/galahs.webp';
+
+const shots = [laptop, yard, plan, galahs];
+---
+<section class="floating-shots" aria-labelledby="floating-shots-title">
+  <h2 id="floating-shots-title" class="visually-hidden">Shots</h2>
+  <shot-strip>
+    <a class="shots-window" href="/shots/" aria-label="Explore Shots">
+      <div class="shots-track" aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <div class="shots-run" data-copy={copy}>
+            {shots.map((shot) => (
+              <Image src={shot} alt="" widths={[400, 640]} sizes="(max-width: 680px) 58vw, 32vw" />
+            ))}
+          </div>
+        ))}
+      </div>
+    </a>
+    <button type="button" class="shots-toggle" aria-label="Pause image movement" hidden>Pause</button>
+  </shot-strip>
+</section>
+
+<style>
+  .floating-shots { position: relative; padding-block: clamp(90px, 20vw, 230px); }
+  shot-strip, .shots-window { display: block; }
+  .shots-window { overflow: clip; }
+  .shots-window:focus-visible { outline-offset: -3px; }
+  .shots-track { display: flex; width: max-content; }
+  .shots-run { display: flex; flex: none; align-items: center; gap: var(--gutter); padding-inline-end: var(--gutter); }
+  .shots-run img { display: block; object-fit: cover; width: clamp(180px, 34vw, 500px); height: auto; aspect-ratio: 5 / 4; }
+  .shots-run img:nth-child(2n) { width: clamp(170px, 27vw, 400px); aspect-ratio: 3 / 4; }
+  .shots-run img:nth-child(3n) { aspect-ratio: 6 / 5; }
+  .shots-toggle {
+    position: absolute;
+    right: var(--gutter);
+    bottom: clamp(40px, 10vw, 100px);
+    color: var(--muted);
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    padding: 8px 0 8px 8px;
+  }
+  .shots-toggle:hover { text-decoration: underline; }
+  @media (max-width: 680px) {
+    .shots-run img { width: 58vw; }
+    .shots-run img:nth-child(2n) { width: 47vw; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    shot-strip[data-ready] .shots-track { animation: float-shots 32s linear infinite; }
+    shot-strip[data-ready]:is([data-paused], :not([data-visible])) .shots-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shots-window { overflow-x: auto; }
+    .shots-run[data-copy="1"], .shots-toggle { display: none; }
+  }
+  @keyframes float-shots { to { transform: translateX(-50%); } }
+</style>
+
+<script>
+  class ShotStrip extends HTMLElement {
+    private observer?: IntersectionObserver;
+    private controller?: AbortController;
+
+    connectedCallback() {
+      const toggle = this.querySelector<HTMLButtonElement>('button');
+      if (!toggle) return;
+      this.controller = new AbortController();
+      this.dataset.ready = '';
+      toggle.hidden = false;
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.toggleAttribute('data-visible', entry.isIntersecting);
+      });
+      this.observer.observe(this);
+      toggle.addEventListener('click', () => {
+        const paused = this.toggleAttribute('data-paused');
+        toggle.textContent = paused ? 'Play' : 'Pause';
+        toggle.setAttribute('aria-label', paused ? 'Resume image movement' : 'Pause image movement');
+      }, { signal: this.controller.signal });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.controller?.abort();
+    }
+  }
+
+  customElements.define('shot-strip', ShotStrip);
+</script>

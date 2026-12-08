@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import plan from '../assets/hakea-street/site-plan.webp';
+import office from '../assets/hakea-street/office.webp';
+import laptop from '../assets/projects/kestrel/laptop-home.webp';
+import yard from '../assets/hakea-street/yard.webp';
+
+const services = [
+  { title: 'Strategy', image: plan },
+  { title: 'Branding', image: office },
+  { title: 'Web Design', image: laptop },
+  { title: 'Launch', image: yard },
+];
+---
+<section class="services" aria-labelledby="services-title">
+  <scroll-services>
+    <div class="service-stage">
+      <h2 id="services-title">Services</h2>
+      <ul>
+        {services.map(({ title, image }, index) => (
+          <li class:list={{ 'is-current': index === 0 }}>
+            <span>{title}</span>
+            <Image src={image} alt="" widths={[320, 480, 640]} sizes="(max-width: 680px) 29vw, 24vw" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </scroll-services>
+</section>
+
+<style>
+  .services { margin-inline: var(--gutter); border-block-start: 1px solid var(--line); }
+  scroll-services { display: block; }
+  .service-stage { padding-block: clamp(28px, 5vw, 64px); }
+  h2 { font-size: clamp(19px, 2.5vw, 32px); font-weight: 500; letter-spacing: -.04em; }
+  ul { list-style: none; margin: clamp(24px, 5vw, 64px) 0 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(29%, 300px);
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(34px, 6.2vw, 94px);
+    font-weight: 650;
+    letter-spacing: -.065em;
+    line-height: .98;
+  }
+  li + li { margin-block-start: var(--gutter); }
+  img { display: block; width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-services[data-ready] { min-block-size: 250svh; }
+    scroll-services[data-ready] .service-stage {
+      position: sticky;
+      top: var(--header-height);
+      min-block-size: calc(88svh - var(--header-height));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    scroll-services[data-ready] ul { position: relative; }
+    scroll-services[data-ready] li {
+      color: #888;
+      transition: color 220ms ease;
+    }
+    scroll-services[data-ready] li + li { margin-block-start: 0; }
+    scroll-services[data-ready] li.is-current { color: var(--ink); }
+    scroll-services[data-ready] img {
+      position: absolute;
+      inset-inline-end: 0;
+      top: 50%;
+      width: min(29%, 300px);
+      opacity: 0;
+      transform: translateY(calc(-50% + 8px));
+      transition: opacity 260ms ease, transform 260ms ease;
+    }
+    scroll-services[data-ready] .is-current img { opacity: 1; transform: translateY(-50%); }
+  }
+</style>
+
+<script>
+  class ScrollServices extends HTMLElement {
+    private controller?: AbortController;
+    private frame = 0;
+
+    connectedCallback() {
+      const stage = this.querySelector<HTMLElement>('.service-stage');
+      const items = Array.from(this.querySelectorAll('li'));
+      if (!stage || !items.length) return;
+
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const update = () => {
+        this.frame = 0;
+        const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
+        const distance = this.offsetHeight - stage.offsetHeight;
+        const progress = Math.max(0, (stickyTop - this.getBoundingClientRect().top) / Math.max(1, distance));
+        const active = Math.min(items.length - 1, Math.floor(progress * items.length));
+        items.forEach((item, index) => item.classList.toggle('is-current', index === active));
+      };
+      const schedule = () => {
+        if (!this.frame) this.frame = requestAnimationFrame(update);
+      };
+
+      this.dataset.ready = '';
+      window.addEventListener('scroll', schedule, { passive: true, signal });
+      window.addEventListener('resize', schedule, { signal });
+      update();
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+  }
+
+  customElements.define('scroll-services', ScrollServices);
+</script>
