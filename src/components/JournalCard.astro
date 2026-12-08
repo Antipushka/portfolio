@@ -14,7 +14,7 @@ const titleId = `note-${note.slug}`;
 ---
 <article class="journal-card">
   <a href={`/journal/${note.slug}/`} aria-labelledby={titleId}>
-    <Image src={note.image} alt={note.alt} quality={93} widths={[400, 640, 960]} {sizes} />
+    <Image src={note.cover.image} alt={note.cover.alt} quality={93} widths={[400, 640, 960]} {sizes} />
     <Heading id={titleId}>{note.title}</Heading>
     <p>{note.summary}</p>
     <span class="journal-card-cta">{actionLabel}</span>

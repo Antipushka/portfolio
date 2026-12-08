@@ -3,33 +3,24 @@ import { Image } from 'astro:assets';
 import type { InferGetStaticPropsType } from 'astro';
 import JournalCarousel from '../../components/JournalCarousel.astro';
 import Portfolio from '../../layouts/Portfolio.astro';
-import { featuredProjects } from '../../data/featured-projects';
 import { notes } from '../../data/journal';
 
 export function getStaticPaths() {
-  return notes.map((note) => {
-    const project = featuredProjects.find(({ slug }) => slug === note.projectSlug);
-    const detail = project?.chapters.flatMap(({ images }) => images).find(({ name }) => name === note.detailFrame);
-    if (!project || !detail) throw new Error(`Missing project or detail image for ${note.slug}`);
-    return {
-      params: { slug: note.slug },
-      props: { note, projectTitle: project.title, detail },
-    };
-  });
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { note, projectTitle, detail } = Astro.props;
+const { note } = Astro.props;
 const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
 ---
 <Portfolio title={`${note.title} · AD²`} description={note.summary}>
   <article class="journal-article" aria-labelledby="section-page-title">
     <div class="article-cover">
       <Image
-        src={note.image}
-        alt={note.alt}
+        src={note.cover.image}
+        alt={note.cover.alt}
         quality={93}
-        widths={[480, 800, 1200, 1600, 1920]}
+        widths={[480, 800, 1024]}
         sizes="(max-width: 680px) 175vw, 100vw"
         loading="eager"
         fetchpriority="high"
@@ -40,17 +31,13 @@ const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
       <p>{note.summary}</p>
       <p class="article-pull-line">{note.pullLine}</p>
       <p>{note.text}</p>
-      <dl class="article-credits" data-divider="top">
-        <dt>Project</dt>
-        <dd><a href={`/works/${note.projectSlug}/`}>{projectTitle}</a></dd>
-      </dl>
     </div>
     <Image
       class="article-detail"
-      src={detail.image}
-      alt={detail.alt}
+      src={note.detail.image}
+      alt={note.detail.alt}
       quality={93}
-      widths={[480, 800, 1200, 1920]}
+      widths={[480, 800, 1024]}
       sizes="100vw"
     />
     <div class="article-column article-ending">
@@ -61,7 +48,7 @@ const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
       </article-share>
     </div>
   </article>
-  <JournalCarousel id="more-to-read" title="More to read" entries={relatedNotes} actionLabel="Read More" />
+  <JournalCarousel id="more-to-read" title="Read more" entries={relatedNotes} actionLabel="Read More" />
 </Portfolio>
 
 <style>
@@ -95,18 +82,6 @@ const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
     letter-spacing: -.043em;
     text-wrap: balance;
   }
-  .article-credits {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--gutter);
-    margin: clamp(56px, 9vw, 115px) 0 0;
-    padding-block-start: 14px;
-    font-size: .875rem;
-  }
-  .article-credits dt { color: var(--muted); text-transform: uppercase; }
-  .article-credits dd { margin: 0; }
-  .article-credits a { text-decoration: none; }
-  .article-credits a:is(:hover, :focus-visible) { text-decoration: underline; }
   article-share {
     display: flex;
     align-items: baseline;

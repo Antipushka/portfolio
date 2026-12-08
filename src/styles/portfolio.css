@@ -433,7 +433,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   .editorial-grid { grid-template-columns: 1fr; }
   .footer-links { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journal .journal-list {
-    grid-auto-columns: calc((100% - var(--gutter)) / 2 + clamp(13px, 4vw, 21px));
+    grid-auto-columns: calc((100% - var(--gutter)) / 2 + clamp(19px, 6vw, 30px));
     margin-inline-end: calc(-1 * var(--gutter));
     padding-inline-end: var(--gutter);
     scroll-padding-inline-end: var(--gutter);
