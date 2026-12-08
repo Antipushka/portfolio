@@ -1,28 +1,183 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import SectionPage from '../layouts/SectionPage.astro';
 import { featuredProjects } from '../data/featured-projects';
+import { hakeaGallery } from '../data/hakea-gallery';
 
-const shots = featuredProjects.flatMap(({ title, slug, chapters }) =>
-  chapters.flatMap(({ images }) => images.map((shot) => ({ ...shot, title, slug })))
-);
+const shots = [
+  ...featuredProjects.flatMap(({ title, slug, chapters }) =>
+    chapters.flatMap(({ images }) => images.map(({ image, alt }) => ({ image, alt, title, slug })))
+  ),
+  ...hakeaGallery.map(({ image, alt, caption }) => ({ image, alt, title: caption, slug: 'hakea-street' })),
+];
+const previews = await Promise.all(shots.map(({ image }) =>
+  getImage({ src: image, width: Math.min(image.width, image.width >= 1200 ? 1200 : 800) })
+));
+
 ---
 <SectionPage title="Shots" description="Design explorations and details from selected projects.">
-  <div class="case-gallery">
-    {shots.map(({ image, alt, title, slug }) => (
-      <a href={`/works/${slug}/`}>
-        <figure>
-          <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 680px) 100vw, 50vw" />
-          <figcaption>{title}</figcaption>
-        </figure>
-      </a>
-    ))}
-  </div>
+  <shot-feed>
+    <ul class="shot-masonry" aria-label="Project images">
+      {shots.map(({ image, alt, title, slug }, index) => (
+        <li class="shot">
+          <figure>
+            <a
+              class="shot-link"
+              href={previews[index].src}
+              data-astro-reload
+              data-case-url={`/works/${slug}/`}
+              data-shot-title={title}
+              aria-label={`View image: ${alt}`}
+            >
+              <Image
+                src={image}
+                alt={alt}
+                widths={[320, 480, 640, 960]}
+                sizes="(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                loading={index < 2 ? 'eager' : 'lazy'}
+              />
+            </a>
+            <figcaption>{title}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <dialog class="shot-preview" aria-labelledby="shot-preview-title">
+      <div class="shot-preview-content">
+        <form method="dialog">
+          <button type="submit" autofocus aria-label="Close image">×</button>
+        </form>
+        <img data-detail-image alt="" />
+        <div class="shot-preview-caption">
+          <h2 id="shot-preview-title"></h2>
+          <a data-case-link href="/works/">View project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
+  </shot-feed>
 </SectionPage>
 
 <style>
-  .case-gallery { padding-inline: 0; }
-  a { display: block; text-decoration: none; }
-  a:hover figcaption { text-decoration: underline; }
-  .case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
+  shot-feed { display: block; }
+  .shot-masonry {
+    columns: 4;
+    column-gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shot { break-inside: avoid; margin-block-end: var(--gutter); }
+  .shot figure { margin: 0; }
+  .shot-link { display: block; }
+  .shot-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--cover);
+  }
+  figcaption {
+    padding-block: 7px 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1100px) { .shot-masonry { columns: 3; } }
+  @media (max-width: 680px) { .shot-masonry { columns: 2; column-gap: 10px; } }
+
+  .shot-preview {
+    position: fixed;
+    padding: 0;
+    border: 0;
+    color: var(--ink);
+    background: var(--paper);
+    width: min(calc(100% - 2 * var(--gutter)), 1000px);
+    max-height: calc(100dvh - 2 * var(--gutter));
+    overflow: auto;
+  }
+  :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
+  .shot-preview::backdrop { background: rgb(0 0 0 / .78); }
+  .shot-preview-content { position: relative; }
+  .shot-preview form { position: absolute; z-index: 1; inset: 8px 8px auto auto; }
+  .shot-preview button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 24px;
+  }
+  .shot-preview img {
+    display: block;
+    width: 100%;
+    height: min(76dvh, 780px);
+    object-fit: contain;
+    background: var(--cover);
+  }
+  .shot-preview-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 15px;
+  }
+  .shot-preview-caption h2 { font-size: inherit; }
 </style>
+
+<script>
+  class ShotFeed extends HTMLElement {
+    private controller?: AbortController;
+
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      const image = dialog?.querySelector<HTMLImageElement>('[data-detail-image]');
+      const title = dialog?.querySelector('#shot-preview-title');
+      const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
+      if (!dialog || !image || !title || !projectLink || typeof dialog.showModal !== 'function') return;
+
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      let opener: HTMLAnchorElement | undefined;
+
+      this.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest<HTMLAnchorElement>('.shot-link');
+        if (!link || dialog.open) return;
+
+        event.preventDefault();
+        opener = link;
+        image.src = link.href;
+        image.alt = link.querySelector('img')?.alt ?? '';
+        title.textContent = link.dataset.shotTitle ?? '';
+        projectLink.href = link.dataset.caseUrl ?? '/works/';
+        dialog.showModal();
+      }, { signal });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      }, { signal });
+      projectLink.addEventListener('click', (event) => {
+        if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
+      }, { signal });
+      dialog.addEventListener('close', () => {
+        opener?.focus({ preventScroll: true });
+        image.removeAttribute('src');
+      }, { signal });
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      const dialog = this.querySelector('dialog');
+      if (dialog?.open) dialog.close();
+    }
+  }
+
+  customElements.define('shot-feed', ShotFeed);
+</script>
