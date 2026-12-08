@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Portfolio from '../layouts/Portfolio.astro';
-import { hakeaStreet } from '../data/projects';
 import { featuredProjects } from '../data/featured-projects';
 import yard from '../assets/hakea-street/yard.webp';
 import laundromat from '../assets/hakea-street/laundromat.webp';
@@ -16,16 +14,9 @@ const metadata = {
   siteName: 'AD²',
 };
 
-// Keep the established showcase until its full replacement is ready.
-const works: Array<{
-  project: { slug: string; title: string; type: string; year?: number };
-  image: ImageMetadata;
-}> = featuredProjects.length === 4
-  ? featuredProjects.map((project) => ({ project, image: project.cover }))
-  : [{ project: hakeaStreet, image: yard }];
-
-const ethosImages = featuredProjects.length === 4
-  ? featuredProjects.map((project) => project.cover)
+const covers = featuredProjects.flatMap(({ cover }) => cover ? [cover] : []);
+const ethosImages = covers.length === featuredProjects.length
+  ? covers
   : [laundromat, shed, yard, galahs];
 
 const notes = [
@@ -65,9 +56,12 @@ const notes = [
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected Works</h2>
     <work-presentation>
-      {works.map(({ project, image }, index) => (
+      {featuredProjects.map((project, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
-          <Image class="work-image" src={image} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+          {project.cover
+            ? <Image class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
+            : <span class="work-image" style={{ backgroundColor: project.theme.background }} aria-hidden="true" />
+          }
           <span class="work-meta">
             <span>{project.title}</span>
             <span class="work-info">

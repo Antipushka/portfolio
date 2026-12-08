@@ -18,7 +18,7 @@ const { project, next } = Astro.props;
       <span class="case-index" aria-hidden="true">{project.number}</span>
       <h1 id="project-title" tabindex="-1">{project.title}</h1>
     </header>
-    <Image
+    {project.cover ? <Image
       class="project-case-cover"
       src={project.cover}
       alt={`${project.title} presentation cover`}
@@ -26,7 +26,7 @@ const { project, next } = Astro.props;
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
-    />
+    /> : <div class="project-case-cover project-case-cover-empty" aria-hidden="true" />}
     <section class="case-summary editorial-grid" aria-labelledby="summary-title">
       <dl class="project-meta">
         <div><dt>Project</dt><dd>{project.title}</dd></div>
@@ -51,7 +51,7 @@ const { project, next } = Astro.props;
           <h2 id={`chapter-${index}`} class="section-label">{chapter.title}</h2>
           <p class="editorial-copy">{chapter.text}</p>
         </header>
-        <div class="case-gallery project-case-gallery">
+        {chapter.images.length > 0 && <div class="case-gallery project-case-gallery">
           {chapter.images.map(({ image, alt }, imageIndex) => {
             const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
             return (
@@ -65,7 +65,7 @@ const { project, next } = Astro.props;
               </figure>
             );
           })}
-        </div>
+        </div>}
       </section>
     ))}
     <section class="more-works" aria-labelledby="more-title">
@@ -78,6 +78,7 @@ const { project, next } = Astro.props;
 
 <style>
   .project-case-cover { display: block; width: 100%; height: auto; }
+  .project-case-cover-empty { aspect-ratio: 16 / 9; background: var(--cover); }
   .project-case-gallery figure { align-self: center; }
   .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
   .more-works .back-link { display: flex; }

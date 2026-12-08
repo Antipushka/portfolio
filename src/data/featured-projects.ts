@@ -200,7 +200,7 @@ const assets = import.meta.glob<ImageMetadata>('../assets/projects/*/*.webp', {
   import: 'default',
 });
 
-export const featuredProjects = projects.flatMap((project, index) => {
+export const featuredProjects = projects.map((project, index) => {
   const expected = frames.filter((frame) => frame.project === project.assetFolder);
   const images = new Map(expected.flatMap(({ filename }) => {
     const image = assets[`../assets/projects/${project.assetFolder}/${filename}`];
@@ -208,19 +208,16 @@ export const featuredProjects = projects.flatMap((project, index) => {
   }));
   const cover = images.get('cover.webp');
 
-  if (!cover || images.size !== expected.length) return [];
-
-  return [{
+  return {
     ...project,
     number: String(index + 1).padStart(2, '0'),
     cover,
     chapters: project.chapters.map((chapter) => ({
       ...chapter,
-      images: chapter.images.map(([name, alt]) => {
+      images: chapter.images.flatMap(([name, alt]) => {
         const image = images.get(`${name}.webp`);
-        if (!image) throw new Error(`Missing presentation frame: ${project.slug}/${name}.webp`);
-        return { image, alt };
+        return image ? [{ image, alt }] : [];
       }),
     })),
-  }];
+  };
 });
