@@ -6,9 +6,10 @@ interface Props {
   note: (typeof notes)[number];
   heading: 'h2' | 'h3';
   sizes: string;
+  actionLabel?: string;
 }
 
-const { note, heading: Heading, sizes } = Astro.props;
+const { note, heading: Heading, sizes, actionLabel = 'Read Article' } = Astro.props;
 const titleId = `note-${note.slug}`;
 ---
 <article class="journal-card">
@@ -16,6 +17,6 @@ const titleId = `note-${note.slug}`;
     <Image src={note.image} alt={note.alt} quality={93} widths={[400, 640, 960]} {sizes} />
     <Heading id={titleId}>{note.title}</Heading>
     <p>{note.summary}</p>
-    <span class="journal-card-cta">Read Article</span>
+    <span class="journal-card-cta">{actionLabel}</span>
   </a>
 </article>

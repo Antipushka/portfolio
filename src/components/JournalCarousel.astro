@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import JournalCard from './JournalCard.astro';
+import type { notes } from '../data/journal';
+
+interface Props {
+  id: string;
+  title: string;
+  entries: typeof notes;
+  actionLabel?: string;
+}
+
+const { id, title, entries, actionLabel } = Astro.props;
+const titleId = `${id}-title`;
+---
+<section id={id} class="journal" aria-labelledby={titleId} tabindex="-1">
+  <div class="journal-header" data-divider="top">
+    <h2 id={titleId} class="editorial-title">{title}</h2>
+    <journal-controls hidden>
+      <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
+      <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="chevron-right" fallback="›" /></button>
+    </journal-controls>
+  </div>
+  <ul class="journal-list" aria-labelledby={titleId}>
+    {entries.map((note) => (
+      <li>
+        <JournalCard {note} {actionLabel} heading="h3" sizes="(max-width: 680px) 51vw, (max-width: 1024px) 32vw, 24vw" />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  class JournalControls extends HTMLElement {
+    connectedCallback() {
+      const list = this.closest('.journal')?.querySelector<HTMLUListElement>('.journal-list');
+      const card = list?.firstElementChild;
+      if (!list || !card) return;
+
+      const previous = this.querySelector<HTMLButtonElement>('[data-direction="-1"]');
+      const next = this.querySelector<HTMLButtonElement>('[data-direction="1"]');
+      if (!previous || !next) return;
+      this.abort?.abort();
+      this.abort = new AbortController();
+      const { signal } = this.abort;
+
+      const update = () => {
+        const max = list.scrollWidth - list.clientWidth;
+        this.hidden = max < 2;
+        previous.disabled = list.scrollLeft < 2;
+        next.disabled = list.scrollLeft > max - 2;
+      };
+      const move = (direction: number) => {
+        const gap = parseFloat(getComputedStyle(list).columnGap);
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+        list.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior });
+      };
+
+      previous.addEventListener('click', () => move(-1), { signal });
+      next.addEventListener('click', () => move(1), { signal });
+      list.addEventListener('scroll', update, { signal, passive: true });
+      window.addEventListener('resize', update, { signal });
+      update();
+    }
+
+    private abort?: AbortController;
+
+    disconnectedCallback() {
+      this.abort?.abort();
+    }
+  }
+  customElements.define('journal-controls', JournalControls);
+</script>

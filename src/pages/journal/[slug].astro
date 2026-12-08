@@ -1,36 +1,173 @@
 ---
 import { Image } from 'astro:assets';
 import type { InferGetStaticPropsType } from 'astro';
-import SectionPage from '../../layouts/SectionPage.astro';
+import JournalCarousel from '../../components/JournalCarousel.astro';
+import Portfolio from '../../layouts/Portfolio.astro';
+import { featuredProjects } from '../../data/featured-projects';
 import { notes } from '../../data/journal';
 
 export function getStaticPaths() {
-  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+  return notes.map((note) => {
+    const project = featuredProjects.find(({ slug }) => slug === note.projectSlug);
+    const detail = project?.chapters.flatMap(({ images }) => images).find(({ name }) => name === note.detailFrame);
+    if (!project || !detail) throw new Error(`Missing project or detail image for ${note.slug}`);
+    return {
+      params: { slug: note.slug },
+      props: { note, projectTitle: project.title, detail },
+    };
+  });
 }
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { note } = Astro.props;
+const { note, projectTitle, detail } = Astro.props;
+const relatedNotes = notes.filter(({ slug }) => slug !== note.slug);
 ---
-<SectionPage title={note.title} description={note.summary}>
+<Portfolio title={`${note.title} · AD²`} description={note.summary}>
   <article class="journal-article" aria-labelledby="section-page-title">
-    <p class="journal-article-lead">{note.summary}</p>
+    <div class="article-cover">
+      <Image
+        src={note.image}
+        alt={note.alt}
+        quality={93}
+        widths={[480, 800, 1200, 1600, 1920]}
+        sizes="(max-width: 680px) 175vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="article-column article-opening">
+      <h1 id="section-page-title" class="editorial-title" tabindex="-1">{note.title}</h1>
+      <p>{note.summary}</p>
+      <p class="article-pull-line">{note.pullLine}</p>
+      <p>{note.text}</p>
+      <dl class="article-credits" data-divider="top">
+        <dt>Project</dt>
+        <dd><a href={`/works/${note.projectSlug}/`}>{projectTitle}</a></dd>
+      </dl>
+    </div>
     <Image
-      src={note.image}
-      alt={note.alt}
+      class="article-detail"
+      src={detail.image}
+      alt={detail.alt}
       quality={93}
       widths={[480, 800, 1200, 1920]}
-      sizes="(max-width: 1100px) 100vw, 1080px"
-      loading="eager"
+      sizes="100vw"
     />
-    <p>{note.text}</p>
-    <a href="/journal/">Back to Journal</a>
+    <div class="article-column article-ending">
+      <p>{note.closing}</p>
+      <article-share data-divider="top" data-title={note.title} hidden>
+        <button type="button">Share Article</button>
+        <span role="status"></span>
+      </article-share>
+    </div>
   </article>
-</SectionPage>
+  <JournalCarousel id="more-to-read" title="More to read" entries={relatedNotes} actionLabel="Read More" />
+</Portfolio>
 
 <style>
-  .journal-article { max-inline-size: 1080px; }
-  p { max-inline-size: 60ch; font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.45; }
-  .journal-article-lead { color: var(--muted); }
-  img { display: block; inline-size: 100%; block-size: auto; margin-block: clamp(24px, 5vw, 64px); }
-  a { display: inline-block; margin-block-start: 32px; }
+  .article-cover img, .article-detail { display: block; width: 100%; }
+  .article-cover {
+    position: relative;
+    margin-block-start: calc(-1 * var(--header-height));
+  }
+  .article-cover img { height: min(clamp(360px, 126vw, 650px), 82svh); object-fit: cover; }
+  .article-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(2 * var(--header-height));
+    background: linear-gradient(rgb(0 0 0 / 65%) 35%, transparent);
+    pointer-events: none;
+  }
+  .article-detail { height: auto; }
+  .journal-article { --reading-width: 640px; }
+  .article-column { margin-inline: var(--gutter); }
+  .article-opening { padding-block: clamp(30px, 3.5vw, 54px) clamp(35px, 5vw, 72px); }
+  .article-ending { padding-block: clamp(35px, 5.5vw, 80px) 0; }
+  h1 { text-wrap: balance; margin-block-end: clamp(28px, 5vw, 56px); }
+  h1:focus { outline: none; }
+  p { font-size: clamp(1rem, 1.35vw, 1.25rem); line-height: 1.45; }
+  .article-pull-line {
+    margin-block: clamp(28px, 4vw, 58px);
+    font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.11;
+    letter-spacing: -.043em;
+    text-wrap: balance;
+  }
+  .article-credits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gutter);
+    margin: clamp(56px, 9vw, 115px) 0 0;
+    padding-block-start: 14px;
+    font-size: .875rem;
+  }
+  .article-credits dt { color: var(--muted); text-transform: uppercase; }
+  .article-credits dd { margin: 0; }
+  .article-credits a { text-decoration: none; }
+  .article-credits a:is(:hover, :focus-visible) { text-decoration: underline; }
+  article-share {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin-block-start: clamp(26px, 4vw, 56px);
+  }
+  article-share[hidden] { display: none; }
+  article-share button {
+    min-block-size: 44px;
+    padding: 0 6px 0 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  article-share button:hover { text-decoration: underline; }
+  article-share [role="status"] { color: var(--muted); font-size: .875rem; }
+  @media (min-width: 1025px) {
+    .article-column {
+      width: min(45%, var(--reading-width));
+      margin-inline-start: auto;
+      margin-inline-end: max(var(--gutter), 4vw);
+    }
+  }
+  @media (min-width: 681px) and (max-width: 1024px) {
+    .article-column { max-inline-size: var(--reading-width); }
+  }
 </style>
+
+<script>
+  class ArticleShare extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const status = this.querySelector('[role="status"]');
+      if (!button || !status) return;
+
+      this.hidden = false;
+      button.onclick = async () => {
+        const url = location.href;
+        status.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: this.dataset.title, url });
+            return;
+          } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Link copied.';
+        } catch {
+          status.textContent = 'Copy the link from your address bar.';
+        }
+      };
+    }
+  }
+
+  customElements.define('article-share', ArticleShare);
+</script>
