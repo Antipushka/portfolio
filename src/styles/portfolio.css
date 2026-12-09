@@ -416,6 +416,8 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .case-gallery figcaption { font-size: .875rem; color: var(--muted); padding-block: .65rem; }
 
 .site-footer {
+  display: flex;
+  flex-direction: column;
   min-block-size: 100dvh;
   padding-inline: var(--gutter);
   color: var(--muted);
@@ -433,11 +435,13 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .footer-contact p { margin-block: 34px 8px; }
 .footer-contact a { color: var(--ink); }
 .footer-navigation {
+  flex: 1;
   display: grid;
   grid-template-columns: var(--columns);
+  grid-template-rows: auto 1fr auto;
   align-items: start;
-  row-gap: clamp(2.25rem, 6dvh, 5rem);
-  padding-block: clamp(2rem, 5dvh, 4rem);
+  row-gap: clamp(2.5rem, 7.5dvh, 6rem);
+  padding-block: clamp(2rem, 5dvh, 4rem) max(2rem, env(safe-area-inset-bottom));
 }
 .footer-navigation > .wordmark { grid-column: 1 / -1; }
 .footer-links { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--gutter); }
