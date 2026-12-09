@@ -3,28 +3,35 @@ import AboutReel from '../components/AboutReel.astro';
 import Expertise from '../components/Expertise.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import JournalCarousel from '../components/JournalCarousel.astro';
+import ServicesShowcase from '../components/ServicesShowcase.astro';
+import { projectImage } from '../data/featured-projects';
 import { notes } from '../data/journal';
 import Portfolio from '../layouts/Portfolio.astro';
 
 const services = [
   {
     title: 'Strategy',
+    image: projectImage('kestrel', 'plan-types'),
     description: 'Defining a clear direction through research, business understanding, and user insights. Building a solid foundation for meaningful digital experiences.',
   },
   {
     title: 'Art Direction',
+    image: projectImage('alcove', 'cover'),
     description: 'Shaping a distinctive visual language through creative concepts, typography, imagery, and a cohesive aesthetic vision.',
   },
   {
     title: 'Web Design',
+    image: projectImage('fara', 'home'),
     description: 'Designing expressive, responsive websites that balance visual identity, usability, and business objectives.',
   },
   {
     title: 'Product Design',
+    image: projectImage('morant', 'cart-checkout'),
     description: 'Creating intuitive digital products and scalable design systems built around user needs, consistency, and long-term growth.',
   },
   {
     title: 'Development',
+    image: projectImage('platoon', '03'),
     description: 'Bringing design to life through responsive, high-performing websites with attention to every detail, from implementation to launch.',
   },
 ];
@@ -56,7 +63,7 @@ const figures = [
   </section>
   <section class="about-services" aria-labelledby="about-services-title">
     <h2 id="about-services-title" class="type-label">Services</h2>
-    <ul>
+    <ul class="service-list">
       {services.map(({ title, description }) => (
         <li data-divider="top">
           <h3 class="type-h2">{title}</h3>
@@ -64,6 +71,7 @@ const figures = [
         </li>
       ))}
     </ul>
+    <ServicesShowcase {services} />
   </section>
   <Expertise />
   <section class="about-figures" aria-labelledby="about-figures-title" data-divider="inset">
@@ -120,6 +128,9 @@ const figures = [
   }
   .about-figures li:first-child { padding-block-start: 0; }
   .about-figures li:last-child { padding-block-end: 0; }
+  @media (min-width: 1200px) {
+    .about-services:has(services-showcase[data-ready]) .service-list { display: none; }
+  }
   @media (max-width: 809px) {
     .about-services li, .about-figures { grid-template-columns: minmax(0, 1fr); }
   }

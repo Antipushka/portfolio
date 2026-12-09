@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  services: { title: string; description: string; image: ImageMetadata }[];
+}
+
+const { services } = Astro.props;
+---
+<services-showcase>
+  <div class="service-track" role="tablist" aria-labelledby="about-services-title">
+    {services.map(({ title }, index) => (
+      <button class="type-h1" type="button" role="tab" id={`service-tab-${index}`}
+        aria-controls={`service-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+        {title}
+      </button>
+    ))}
+  </div>
+  {services.map(({ image, description }, index) => (
+    <div class="service-panel" role="tabpanel" id={`service-panel-${index}`} aria-labelledby={`service-tab-${index}`} tabindex="0" hidden={index !== 0}>
+      <Image src={image} alt="" widths={[360, 600, 900]} sizes="23vw" />
+      <div class="type-body editorial-copy">{description}</div>
+    </div>
+  ))}
+</services-showcase>
+
+<style>
+  services-showcase { display: none; }
+
+  @media (min-width: 1200px) {
+    services-showcase[data-ready] { display: block; }
+    .service-track {
+      --tab-width: clamp(16rem, 27vw, 27rem);
+      position: relative;
+      display: flex;
+      overflow-x: auto;
+      padding: .5rem max(var(--gutter), calc((100% - var(--tab-width)) / 2));
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .service-track::-webkit-scrollbar { display: none; }
+    .service-track button {
+      flex: 0 0 var(--tab-width);
+      min-width: 0;
+      border: 0;
+      padding: .25em 0;
+      background: transparent;
+      color: color-mix(in srgb, var(--muted) 68%, var(--paper));
+      cursor: pointer;
+      scroll-snap-align: center;
+    }
+    .service-track button:is([aria-selected="true"], :hover, :focus-visible) { color: var(--ink); }
+    .service-track button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    .service-panel {
+      display: grid;
+      grid-template-columns: 23% minmax(0, 1fr);
+      gap: clamp(2rem, 8vw, 7rem);
+      align-items: start;
+      padding-block-start: clamp(2rem, 6vw, 5rem);
+    }
+    .service-panel[hidden] { display: none; }
+    .service-panel img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  }
+  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    .service-track button { transition: color 320ms var(--text-reveal-ease); }
+    .service-panel:not([hidden]) { animation: service-panel-in 480ms var(--text-reveal-ease) both; }
+    @keyframes service-panel-in { from { opacity: 0; transform: translateY(8px); } }
+  }
+</style>
+
+<script>
+  class ServicesShowcase extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('.service-track');
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      if (!track || tabs.length < 2) return;
+
+      this.controller?.abort();
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const desktop = matchMedia('(min-width: 1200px)');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const step = () => tabs[1].offsetLeft - tabs[0].offsetLeft;
+      let active = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+
+      const select = (index: number) => {
+        if (index === active) return;
+        tabs[active].setAttribute('aria-selected', 'false');
+        tabs[active].tabIndex = -1;
+        panels[active].hidden = true;
+        tabs[index].setAttribute('aria-selected', 'true');
+        tabs[index].tabIndex = 0;
+        panels[index].hidden = false;
+        active = index;
+      };
+      const move = (index: number, focus = false) => {
+        const behavior = reducedMotion.matches || focus ? 'instant' : 'smooth';
+        track.scrollTo({ left: index * step(), behavior });
+        if (focus) {
+          select(index);
+          tabs[index].focus({ preventScroll: true });
+        }
+      };
+
+      this.dataset.ready = '';
+      track.addEventListener('scroll', () => {
+        const distance = step();
+        if (distance > 0) select(Math.min(tabs.length - 1, Math.max(0, Math.round(track.scrollLeft / distance))));
+      }, { signal, passive: true });
+      for (const [index, tab] of tabs.entries()) {
+        tab.addEventListener('click', () => move(index), { signal });
+        tab.addEventListener('keydown', (event) => {
+          const destinations: Partial<Record<string, number>> = {
+            ArrowLeft: (index + tabs.length - 1) % tabs.length,
+            ArrowRight: (index + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1,
+          };
+          const destination = destinations[event.key];
+          if (destination === undefined) return;
+          event.preventDefault();
+          move(destination, true);
+        }, { signal });
+      }
+      const align = () => {
+        if (desktop.matches) track.scrollTo({ left: active * step(), behavior: 'instant' });
+      };
+      window.addEventListener('resize', align, { signal });
+      desktop.addEventListener('change', align, { signal });
+      align();
+    }
+
+    private controller?: AbortController;
+
+    disconnectedCallback() { this.controller?.abort(); }
+  }
+
+  customElements.define('services-showcase', ServicesShowcase);
+</script>
