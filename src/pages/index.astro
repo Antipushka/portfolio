@@ -67,17 +67,23 @@ const metadata = {
 
     connectedCallback() {
       const slides = Array.from(this.querySelectorAll('.project-link'));
+      if (!slides.length) return;
       this.controller?.abort();
       this.controller = new AbortController();
       const { signal } = this.controller;
+      let current = slides.find(slide => slide.classList.contains('is-current'));
 
       const update = () => {
         this.frame = 0;
-        const viewportMiddle = window.innerHeight / 2;
-        for (const slide of slides) {
+        const midpoint = slides[0].getBoundingClientRect().height / 2;
+        const next = slides.find(slide => {
           const { top, bottom } = slide.getBoundingClientRect();
-          slide.classList.toggle('is-current', top <= viewportMiddle && bottom > viewportMiddle);
-        }
+          return top <= midpoint && bottom > midpoint;
+        });
+        if (next === current) return;
+        current?.classList.remove('is-current');
+        next?.classList.add('is-current');
+        current = next;
       };
       const schedule = () => {
         if (!this.frame) this.frame = requestAnimationFrame(update);
