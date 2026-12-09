@@ -27,10 +27,7 @@ const { inHero = false } = Astro.props;
 
 <style>
   .floating-shots { padding-block: clamp(90px, 20vw, 230px); }
-  .floating-shots.in-hero {
-    --shots-visible-height: min(34svh, 24vw, 380px);
-    padding-block: max(0px, calc(100svh - var(--hero-title-region) - var(--shots-visible-height))) 0;
-  }
+  .floating-shots.in-hero { padding-block: 0; }
   shot-strip, .shots-window { display: block; }
   .shots-window { overflow: clip; }
   .shots-window:focus-visible { outline-offset: -3px; }
@@ -40,7 +37,6 @@ const { inHero = false } = Astro.props;
   .shots-run img:nth-child(2n) { width: clamp(170px, 27vw, 400px); aspect-ratio: 3 / 4; }
   .shots-run img:nth-child(3n) { aspect-ratio: 6 / 5; }
   @media (max-width: 680px) {
-    .floating-shots.in-hero { --shots-visible-height: min(34svh, 42vw); }
     .shots-run img { width: 58vw; }
     .shots-run img:nth-child(2n) { width: 47vw; }
   }
