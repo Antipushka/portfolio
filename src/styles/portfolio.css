@@ -336,7 +336,12 @@ h2.section-label { font-weight: var(--heading-weight); }
   column-gap: var(--gutter);
   padding-top: 21px;
 }
-.ethos h2 { font-size: 14px; font-weight: var(--section-heading-weight); line-height: 1; }
+.block-heading {
+  font-size: 14px;
+  font-weight: var(--section-heading-weight);
+  line-height: 1;
+  letter-spacing: normal;
+}
 .ethos-text { grid-column: 2 / 4; }
 .ethos-text > p:first-child {
   max-width: 600px;
