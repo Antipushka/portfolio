@@ -5,31 +5,6 @@ export interface ProjectTheme {
   accent: string;
 }
 
-interface Project {
-  slug: string;
-  title: string;
-  number: string;
-  location: string;
-  sector: string;
-  theme: ProjectTheme;
-  links: ProjectLinks;
-}
-
-export const hakeaStreet: Project = {
-  slug: 'hakea-street',
-  title: '9 Hakea Street',
-  number: '01',
-  location: 'Lucindale, South Australia',
-  sector: 'Real Estate',
-  theme: {
-    background: '#17243a',
-    foreground: '#fff',
-    muted: '#b8b8b8',
-    accent: '#fff',
-  },
-  links: {},
-};
-
 export type ProjectLinks = Partial<Record<'behance' | 'dprofile' | 'live', string>>;
 
 const publicationLabels = {
