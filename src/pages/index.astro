@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
+import AboutReel from '../components/AboutReel.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import Icon from '../components/Icon.astro';
 import Expertise from '../components/Expertise.astro';
@@ -15,8 +16,6 @@ const metadata = {
   openGraphDescription: 'Independent designer portfolio featuring selected work in digital design, art direction and design systems.',
   siteName: 'AD²',
 };
-
-const aboutImages = featuredProjects.map(({ cover }) => cover);
 
 ---
 <Portfolio
@@ -53,19 +52,7 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
         <p>I design digital products and websites, bringing interface, identity and system together.</p>
         <a href="/about/">More About Me <Icon name="arrow-right" /></a>
       </div>
-      <ethos-reel aria-hidden="true">
-        {aboutImages.map((image, index) => (
-          <Image
-            quality={93}
-            format="webp"
-            src={image}
-            alt=""
-            widths={[480, 800, 1280]}
-            sizes={`${Math.max(173, Math.ceil(231 * image.width / image.height))}px`}
-            class:list={{ 'is-current': index === 0 }}
-          />
-        ))}
-      </ethos-reel>
+      <AboutReel />
     </div>
   </section>
   <FloatingShots />
@@ -109,45 +96,5 @@ const aboutImages = featuredProjects.map(({ cover }) => cover);
     }
   }
 
-  class EthosReel extends HTMLElement {
-    private observer?: IntersectionObserver;
-    private timer?: number;
-    private controller?: AbortController;
-
-    connectedCallback() {
-      this.disconnectedCallback();
-      const frames = Array.from(this.querySelectorAll('img'));
-      if (frames.length < 2) return;
-
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      let current = Math.max(0, frames.findIndex((frame) => frame.classList.contains('is-current')));
-      let visible = false;
-      this.controller = new AbortController();
-
-      const resetTimer = () => {
-        window.clearInterval(this.timer);
-        if (!visible || motion.matches) return;
-        this.timer = window.setInterval(() => {
-          frames[current].classList.remove('is-current');
-          current = (current + 1) % frames.length;
-          frames[current].classList.add('is-current');
-        }, 2000);
-      };
-      this.observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        resetTimer();
-      });
-      this.observer.observe(this);
-      motion.addEventListener('change', resetTimer, { signal: this.controller.signal });
-    }
-
-    disconnectedCallback() {
-      this.observer?.disconnect();
-      this.controller?.abort();
-      window.clearInterval(this.timer);
-    }
-  }
-
   customElements.define('work-presentation', WorkPresentation);
-  customElements.define('ethos-reel', EthosReel);
 </script>

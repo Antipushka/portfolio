@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/contact/dmitriy-antipin.webp';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+<section class="portrait-hero" aria-labelledby="section-page-title">
+  <header>
+    <h1 id="section-page-title" tabindex="-1" class="editorial-title">{title}</h1>
+  </header>
+  <Image
+    class="portrait-image"
+    src={portrait}
+    alt="Black-and-white portrait of Dmitriy Antipin"
+    widths={[480, 720, 960]}
+    sizes="100vw"
+    quality={90}
+    loading="eager"
+    fetchpriority="high"
+  />
+</section>
+
+<style>
+  .portrait-hero header {
+    display: grid;
+    align-content: end;
+    min-block-size: calc(clamp(320px, 51svh, 460px) - var(--header-height));
+    padding: 24px var(--gutter) 20px;
+  }
+  .portrait-hero h1:focus { outline: none; }
+  .portrait-image {
+    display: block;
+    width: 100%;
+    height: min(86.67svh, 780px);
+    object-fit: cover;
+    object-position: center 32%;
+  }
+
+  @media (max-width: 809px) {
+    .portrait-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
+    .portrait-hero h1 { font-size: clamp(2rem, 9.5vw, 2.5rem); text-wrap: balance; }
+    .portrait-image { height: 75svh; }
+  }
+</style>

@@ -1,14 +1,80 @@
 ---
-import Icon from '../components/Icon.astro';
-import SectionPage from '../layouts/SectionPage.astro';
+import AboutReel from '../components/AboutReel.astro';
+import Expertise from '../components/Expertise.astro';
+import FloatingShots from '../components/FloatingShots.astro';
+import PortraitHero from '../components/PortraitHero.astro';
+import Portfolio from '../layouts/Portfolio.astro';
+import { sectors } from '../data/expertise';
+import { featuredProjects } from '../data/featured-projects';
+import { notes } from '../data/journal';
+import { shots } from '../data/shots';
+
+const figures = [
+  { value: featuredProjects.length, caption: 'Selected case studies in Works.' },
+  { value: sectors.length, caption: 'Sectors in my design practice.' },
+  { value: shots.length, caption: 'Interface studies and design details in Shots.' },
+  { value: notes.length, caption: 'Essays on design and the creative process in Journal.' },
+];
 ---
-<SectionPage title="About" description="Dmitriy Antipin, an independent Senior UI/UX Designer.">
-  <p class="case-intro">I’m Dmitriy Antipin, an independent Senior UI/UX Designer.</p>
-  <p class="editorial-copy">My work spans digital products, web design and development, and visual systems. I bring art direction and interface design together from the initial concept through implementation.</p>
-  <a href="/contact/">Get in Touch <Icon name="arrow-right-up" /></a>
-</SectionPage>
+<Portfolio title="About · AD²" description="Dmitriy Antipin, independent Senior UI/UX Designer and Art Director.">
+  <PortraitHero title="About" />
+  <section class="ethos about-approach" aria-labelledby="about-approach-title">
+    <div class="ethos-content" data-divider="top">
+      <h2 id="about-approach-title">Approach</h2>
+      <div class="ethos-text">
+        <p>I design digital products and websites, bringing interface, identity and system together.</p>
+        <p class="editorial-copy">I’m Dmitriy Antipin, an independent Senior UI/UX Designer and Art Director. My work spans digital products, websites and visual systems, from the initial concept through implementation.</p>
+        <p class="editorial-copy">I start by understanding what people need to find, decide or do. That shapes the structure and the interactions before I bring in typography, imagery and motion.</p>
+        <p class="editorial-copy">I use design systems to carry those decisions across pages and devices. A shared set of components gives a product room to grow and keeps the experience consistent as new features are added.</p>
+      </div>
+      <AboutReel />
+    </div>
+  </section>
+  <Expertise />
+  <FloatingShots />
+  <section class="about-figures" aria-labelledby="about-figures-title">
+    <h2 id="about-figures-title" class="visually-hidden">The portfolio in numbers</h2>
+    <ul>
+      {figures.map(({ value, caption }) => (
+        <li data-divider="top">
+          <p class="figure-value">{value}</p>
+          <p class="editorial-copy">{caption}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Portfolio>
 
 <style>
-  .case-intro { font-size: clamp(1.4rem, 3vw, 2rem); max-width: 27ch; line-height: 1.15; }
-  p + p, a { display: block; margin-block-start: 20px; }
+  .about-approach .editorial-copy {
+    max-width: 52ch;
+    margin-block-start: 1.25rem;
+  }
+  .about-figures { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
+  .about-figures ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .about-figures li {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding-block: clamp(1.25rem, 4vw, 2rem) clamp(2rem, 8vw, 4rem);
+  }
+  .figure-value {
+    font-size: clamp(3.25rem, 7vw, 6.5rem);
+    font-weight: 500;
+    line-height: .95;
+    letter-spacing: -.065em;
+  }
+  @media (max-width: 1024px) {
+    .about-figures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .about-figures ul { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

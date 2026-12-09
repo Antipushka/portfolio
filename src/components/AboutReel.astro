@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { featuredProjects } from '../data/featured-projects';
+
+const aboutImages = featuredProjects.map(({ cover }) => cover);
+---
+<ethos-reel aria-hidden="true">
+  {aboutImages.map((image, index) => (
+    <Image
+      quality={93}
+      format="webp"
+      src={image}
+      alt=""
+      widths={[480, 800, 1280]}
+      sizes={`${Math.max(173, Math.ceil(231 * image.width / image.height))}px`}
+      class:list={{ 'is-current': index === 0 }}
+    />
+  ))}
+</ethos-reel>
+
+<script>
+  class EthosReel extends HTMLElement {
+    private observer?: IntersectionObserver;
+    private timer?: number;
+    private controller?: AbortController;
+
+    connectedCallback() {
+      this.disconnectedCallback();
+      const frames = Array.from(this.querySelectorAll('img'));
+      if (frames.length < 2) return;
+
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = Math.max(0, frames.findIndex((frame) => frame.classList.contains('is-current')));
+      let visible = false;
+      this.controller = new AbortController();
+
+      const resetTimer = () => {
+        window.clearInterval(this.timer);
+        if (!visible || motion.matches) return;
+        this.timer = window.setInterval(() => {
+          frames[current].classList.remove('is-current');
+          current = (current + 1) % frames.length;
+          frames[current].classList.add('is-current');
+        }, 2000);
+      };
+      this.observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        resetTimer();
+      });
+      this.observer.observe(this);
+      motion.addEventListener('change', resetTimer, { signal: this.controller.signal });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.controller?.abort();
+      window.clearInterval(this.timer);
+    }
+  }
+
+  customElements.define('ethos-reel', EthosReel);
+</script>
