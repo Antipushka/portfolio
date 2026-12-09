@@ -38,7 +38,7 @@ const figures = [
   <section class="about-hero" aria-labelledby="section-page-title">
     <header class="about-intro">
       <h1 id="section-page-title" class="type-h1" tabindex="-1">
-        I’m Dmitriy Antipin, an independent designer and art director. I design websites and digital products, bringing interface, identity and design systems together.
+        I’m Dmitriy Antipin, an independent designer and art director. I design websites and digital products, bringing <span>interface, identity and design systems</span> together.
       </h1>
     </header>
     <FloatingShots inHero />
@@ -83,7 +83,8 @@ const figures = [
     min-block-size: calc(100svh - var(--header-height) - var(--shots-visible-height));
     padding: clamp(1.5rem, calc(26svh - 6rem), 8rem) var(--gutter) clamp(1.5rem, 6svh, 3.5rem);
   }
-  .about-intro h1 { max-inline-size: 65rem; text-wrap: balance; }
+  .about-intro h1 { max-inline-size: clamp(65rem, 74vw, 82rem); text-wrap: balance; }
+  .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
   .about-services, .about-figures { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
   .about-services h2 { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
