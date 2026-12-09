@@ -120,8 +120,8 @@ a { color: inherit; text-underline-offset: .25em; }
 .site-menu { display: flex; align-items: center; gap: 12px; }
 .site-menu summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .site-menu summary::-webkit-details-marker { display: none; }
-.menu-close, .site-menu[open] .menu-open { display: none; }
-.site-menu[open] .menu-close { display: inline; }
+.menu-close, .site-menu[open]:not([data-closing]) .menu-open { display: none; }
+.site-menu[open]:not([data-closing]) .menu-close { display: inline; }
 .site-menu-panel {
   position: fixed;
   inset: 0;
@@ -148,9 +148,9 @@ a { color: inherit; text-underline-offset: .25em; }
 .site-menu nav a { display: inline-flex; min-block-size: max(2.5rem, 1.1em); align-items: center; }
 .site-menu-panel a { text-decoration: none; }
 .site-menu-panel a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
-:is(.site-menu nav, .footer-links):has(a:focus-visible) a:not(:focus-visible, :hover) { opacity: .5; }
+:is(.site-menu nav, .footer-links nav, .footer-social):has(a:focus-visible) a:not(:focus-visible, :hover) { opacity: .5; }
 @media (hover: hover) {
-  :is(.site-menu nav, .footer-links):has(a:hover) a:not(:hover, :focus-visible) { opacity: .5; }
+  :is(.site-menu nav, .footer-links nav, .footer-social):has(a:hover) a:not(:hover, :focus-visible) { opacity: .5; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.site-menu nav, .footer-links) a { transition: opacity 180ms ease-out; }
@@ -200,12 +200,6 @@ a { color: inherit; text-underline-offset: .25em; }
   .site-menu nav a[aria-current="page"] { text-decoration: underline; }
 }
 
-@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-  .site-menu[open] nav a > span {
-    animation: nav-link-reveal 380ms var(--text-reveal-ease) calc(var(--link-order) * 90ms) backwards;
-  }
-}
-
 @keyframes nav-link-reveal { from { opacity: 0; } }
 
 .intro {
@@ -223,7 +217,7 @@ a { color: inherit; text-underline-offset: .25em; }
   position: absolute;
   bottom: 20px;
   right: var(--gutter);
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
 }
 .explore:hover { text-decoration: underline; }

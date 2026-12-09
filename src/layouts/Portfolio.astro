@@ -76,8 +76,8 @@ const themeStyle = theme && {
           <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
           <div class="site-menu-panel">
             <nav class="type-h1" aria-label="Main navigation">
-              {navigation.map(({ label, href }, index) => (
-                <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
+              {navigation.map(({ label, href }) => (
+                <a href={href} aria-current={currentPath === href ? 'page' : undefined}><span>{label}</span></a>
               ))}
             </nav>
             <section class="menu-social type-body" aria-labelledby="menu-social-title" data-divider="top">
@@ -103,7 +103,7 @@ const themeStyle = theme && {
       <div class="footer-navigation" data-divider="top">
         <div class="footer-links">
           <nav aria-label="Footer navigation">
-            <p class="type-overline">Sitemap</p>
+            <p class="type-overline">Menu</p>
             {navigation.map(({ label, href }, index) => (
               <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
             ))}
@@ -118,6 +118,8 @@ const themeStyle = theme && {
     </footer>
     <script>
       const mobileMenu = matchMedia('(max-width: 1199px)');
+      const desktopMenuMotion = matchMedia('(min-width: 1200px) and (prefers-reduced-motion: no-preference)');
+      let menuAnimations: Animation[] = [];
       let returningToWork = false;
       let dividerObserver: IntersectionObserver | undefined;
       let textObserver: IntersectionObserver | undefined;
@@ -170,15 +172,61 @@ const themeStyle = theme && {
         panel.style.setProperty('--menu-social-gap', `${Math.max(0, gap)}px`);
       }
 
+      function clearMenuAnimations() {
+        menuAnimations.forEach(animation => animation.cancel());
+        menuAnimations = [];
+      }
+
       function closeMenu(restoreFocus = false) {
         const menu = document.querySelector<HTMLDetailsElement>('.site-menu[open]');
         if (!menu) return;
         menu.open = false;
-        if (restoreFocus) menu.querySelector('summary')?.focus();
+        clearMenuAnimations();
+        menu.removeAttribute('data-closing');
+        menu.querySelector('nav')?.removeAttribute('inert');
+        const summary = menu.querySelector('summary');
+        summary?.removeAttribute('aria-expanded');
+        if (restoreFocus) summary?.focus();
+      }
+
+      function animateDesktopMenu(menu: HTMLDetailsElement, opening: boolean) {
+        const labels = [...menu.querySelectorAll('nav a > span')];
+        const opacity = labels.map(label => menu.open ? getComputedStyle(label).opacity : '0');
+        const easing = getComputedStyle(menu).getPropertyValue('--text-reveal-ease').trim();
+        clearMenuAnimations();
+
+        // Keep the details panel mounted until the reverse stagger finishes.
+        menu.open = true;
+        menu.toggleAttribute('data-closing', !opening);
+        menu.querySelector('nav')?.toggleAttribute('inert', !opening);
+        menu.querySelector('summary')?.setAttribute('aria-expanded', String(opening));
+
+        const animations = labels.map((label, index) => label.animate(
+          [{ opacity: opacity[index] }, { opacity: opening ? 1 : 0 }],
+          {
+            duration: opening ? 380 : 260,
+            delay: opening ? index * 90 : (labels.length - 1 - index) * 65,
+            easing,
+            fill: 'both',
+          },
+        ));
+        menuAnimations = animations;
+        void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+          if (menuAnimations !== animations) return;
+          if (opening) clearMenuAnimations();
+          else closeMenu();
+        });
       }
 
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenu(true);
+        if (event.key !== 'Escape') return;
+        const menu = document.querySelector<HTMLDetailsElement>('.site-menu[open]');
+        if (menu && desktopMenuMotion.matches) {
+          menu.querySelector('summary')?.focus();
+          if (!menu.hasAttribute('data-closing')) animateDesktopMenu(menu, false);
+        } else {
+          closeMenu(true);
+        }
       });
       document.addEventListener('toggle', (event) => {
         const menu = event.target;
@@ -192,6 +240,13 @@ const themeStyle = theme && {
       });
       document.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
+        const summary = event.target.closest('.site-menu summary');
+        const menu = summary?.closest<HTMLDetailsElement>('.site-menu');
+        if (menu && desktopMenuMotion.matches) {
+          event.preventDefault();
+          animateDesktopMenu(menu, !menu.open || menu.hasAttribute('data-closing'));
+          return;
+        }
         const link = event.target.closest<HTMLAnchorElement>('.site-menu a');
         if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         closeMenu(link.pathname === location.pathname);
