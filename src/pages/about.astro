@@ -2,6 +2,8 @@
 import AboutReel from '../components/AboutReel.astro';
 import Expertise from '../components/Expertise.astro';
 import FloatingShots from '../components/FloatingShots.astro';
+import JournalCarousel from '../components/JournalCarousel.astro';
+import { notes } from '../data/journal';
 import Portfolio from '../layouts/Portfolio.astro';
 
 const services = [
@@ -75,6 +77,7 @@ const figures = [
       ))}
     </ul>
   </section>
+  <JournalCarousel id="journal" title="Journal" entries={notes} />
 </Portfolio>
 
 <style>
@@ -86,7 +89,7 @@ const figures = [
   .about-intro h1 { max-inline-size: clamp(65rem, 74vw, 82rem); text-wrap: balance; }
   .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
-  .about-services, .about-figures { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
+  .about-services { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
   .about-services h2 { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
   .about-services ul, .about-figures ul {
     margin: 0;
@@ -108,7 +111,7 @@ const figures = [
     align-items: start;
     gap: clamp(2rem, 5vw, 4rem) 0;
     margin-block-start: clamp(4rem, 7vw, 7rem);
-    padding-block-start: clamp(1.25rem, 3vw, 1.5rem);
+    padding: clamp(1.25rem, 3vw, 1.5rem) var(--gutter) 0;
   }
   .about-figures li {
     display: grid;
