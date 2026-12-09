@@ -13,7 +13,9 @@ const figures = [
 ];
 ---
 <Portfolio title="About · AD²" description="Dmitriy Antipin, independent Senior UI/UX Designer and Art Director.">
-  <PortraitHero title="About" />
+  <PortraitHero title="About">
+    <FloatingShots slot="media" inHero />
+  </PortraitHero>
   <section class="ethos about-approach" aria-labelledby="about-approach-title">
     <div class="ethos-content" data-divider="top">
       <h2 id="about-approach-title" class="type-label">Approach</h2>
@@ -24,7 +26,6 @@ const figures = [
       <AboutReel />
     </div>
   </section>
-  <FloatingShots />
   <section class="about-figures" aria-labelledby="about-figures-title">
     <h2 id="about-figures-title" class="visually-hidden">My experience in numbers</h2>
     <ul>

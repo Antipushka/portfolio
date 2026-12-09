@@ -1,8 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import { floatingShots } from '../data/shots';
+
+interface Props {
+  inHero?: boolean;
+}
+
+const { inHero = false } = Astro.props;
 ---
-<section class="floating-shots" aria-labelledby="floating-shots-title">
+<section class:list={['floating-shots', { 'in-hero': inHero }]} aria-labelledby="floating-shots-title">
   <h2 id="floating-shots-title" class="visually-hidden">Shots</h2>
   <shot-strip>
     <a class="shots-window" href="/shots/" aria-label="Explore Shots">
@@ -21,6 +27,7 @@ import { floatingShots } from '../data/shots';
 
 <style>
   .floating-shots { padding-block: clamp(90px, 20vw, 230px); }
+  .floating-shots.in-hero { padding-block: 0; }
   shot-strip, .shots-window { display: block; }
   .shots-window { overflow: clip; }
   .shots-window:focus-visible { outline-offset: -3px; }
