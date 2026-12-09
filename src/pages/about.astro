@@ -16,9 +16,9 @@ const figures = [
   <PortraitHero title="About" />
   <section class="ethos about-approach" aria-labelledby="about-approach-title">
     <div class="ethos-content" data-divider="top">
-      <h2 id="about-approach-title" class="block-heading">Approach</h2>
+      <h2 id="about-approach-title" class="type-label">Approach</h2>
       <div class="ethos-text">
-        <p>I design digital products and websites, bringing interface, identity and system together.</p>
+        <p class="type-h2">I design digital products and websites, bringing interface, identity and system together.</p>
         <p class="editorial-copy">I’m Dmitriy Antipin, an independent Senior UI/UX Designer and Art Director. I start with what people need to do and carry those decisions from concept through implementation.</p>
       </div>
       <AboutReel />
@@ -30,7 +30,7 @@ const figures = [
     <ul>
       {figures.map(({ value, caption }) => (
         <li data-divider="top">
-          <p class="figure-value">{value}</p>
+          <p class="type-display-hero">{value}</p>
           <p class="editorial-copy">{caption}</p>
         </li>
       ))}
@@ -58,12 +58,6 @@ const figures = [
     align-content: start;
     gap: 1rem;
     padding-block: clamp(1.25rem, 4vw, 2rem) clamp(2rem, 8vw, 4rem);
-  }
-  .figure-value {
-    font-size: clamp(3.25rem, 7vw, 6.5rem);
-    font-weight: 500;
-    line-height: .95;
-    letter-spacing: -.065em;
   }
   @media (max-width: 1024px) {
     .about-figures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }

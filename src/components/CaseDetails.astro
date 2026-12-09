@@ -9,27 +9,27 @@ interface Props {
 
 const { rows, publications = [], challenge } = Astro.props;
 ---
-<section class="case-details" aria-label="Project details">
+<section class="case-details type-label" aria-label="Project details">
   <dl>
     {rows.map(([label, value]) => (
       <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label">{label}</dt>
+        <dt class="case-detail-label type-overline">{label}</dt>
         <dd>{value}</dd>
       </div>
     ))}
     <div class="case-detail-row" data-divider="top">
-      <dt class="case-detail-label">About</dt>
+      <dt class="case-detail-label type-overline">About</dt>
       <dd><slot /></dd>
     </div>
     {challenge && (
       <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label">Challenge</dt>
+        <dt class="case-detail-label type-overline">Challenge</dt>
         <dd>{challenge}</dd>
       </div>
     )}
     {publications.length > 0 && (
       <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label">Links</dt>
+        <dt class="case-detail-label type-overline">Links</dt>
         <dd>
           <ul class="case-detail-links">
             {publications.map(({ label, href }, index) => (

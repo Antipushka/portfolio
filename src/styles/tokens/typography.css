@@ -1,0 +1,19 @@
+:root {
+  /* Interpolate from 390 to 768px, then from 768 to 1440px. */
+  --type-display-hero-size: clamp(48px, calc(48px + (100vw - 390px) * 16 / 378), 64px);
+  --type-heading-h1-size: clamp(40px, calc(40px + (100vw - 390px) * 8 / 378), 48px);
+  --type-heading-h2-size: clamp(32px, calc(32px + (100vw - 390px) * 4 / 378), 36px);
+  --type-heading-h3-size: 20px;
+  --type-body-regular-size: 16px;
+  --type-label-regular-size: 12px;
+  --type-label-overline-size: 12px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --type-display-hero-size: clamp(64px, calc(64px + (100vw - 768px) * 20 / 672), 84px);
+    --type-heading-h1-size: clamp(48px, calc(48px + (100vw - 768px) * 12 / 672), 60px);
+    --type-heading-h2-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 672), 40px);
+    --type-heading-h3-size: clamp(20px, calc(20px + (100vw - 768px) * 4 / 672), 24px);
+  }
+}

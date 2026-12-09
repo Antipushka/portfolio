@@ -16,7 +16,7 @@ const { projects, catalogue = false } = Astro.props;
           <div class="more-works-cover">
             <Image quality={93} format="webp" src={cover} alt="" widths={[480, 800, 1200]} sizes={catalogue ? "(max-width: 680px) 100vw, 50vw" : "(max-width: 680px) 100vw, 33vw"} />
           </div>
-          <div class="more-works-caption" data-text-reveal>
+          <div class="more-works-caption type-label" data-text-reveal>
             <span>{title}</span>
             <span>{sector}</span>
           </div>
@@ -43,8 +43,6 @@ const { projects, catalogue = false } = Astro.props;
     justify-content: space-between;
     gap: 12px;
     padding-block-start: 10px;
-    font-size: 14px;
-    line-height: 1.3;
   }
   .more-works-caption span:last-child { color: var(--muted); text-align: end; }
   @media (max-width: 680px) {

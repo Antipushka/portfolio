@@ -10,7 +10,7 @@ const { currentSlug } = Astro.props;
 const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slice(0, 3);
 ---
 <section class="more-works" aria-labelledby="more-works-title" data-divider="top">
-  <h2 id="more-works-title">More works</h2>
+  <h2 id="more-works-title" class="type-h2">More works</h2>
   <ProjectCards projects={related} />
 </section>
 
@@ -18,11 +18,5 @@ const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slic
   .more-works {
     margin-inline: var(--gutter);
     padding-block: 16px clamp(60px, 10vw, 140px);
-  }
-  h2 {
-    font-size: clamp(28px, 3vw, 40px);
-    line-height: 1.1;
-    font-weight: 400;
-    letter-spacing: -.05em;
   }
 </style>

@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "5.3.1",
     "astro": "5.18.2"
   },
   "devDependencies": {

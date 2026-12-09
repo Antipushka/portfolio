@@ -4,10 +4,10 @@ import { sectors } from '../data/expertise';
 ---
 <section id="expertise" aria-labelledby="expertise-title">
   <scroll-expertise style={{ '--expertise-count': sectors.length }}>
-    <h2 id="expertise-title" class="block-heading">Expertise</h2>
+    <h2 id="expertise-title" class="type-label">Expertise</h2>
     <ul>
       {sectors.map(({ title }, index) => (
-        <li><button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
+        <li><button class="type-h1" type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
       ))}
     </ul>
     <div class="expertise-media" aria-hidden="true">
@@ -30,7 +30,7 @@ import { sectors } from '../data/expertise';
     display: grid;
     grid-template-columns: var(--columns);
     grid-template-rows: auto 1fr;
-    min-block-size: max(900px, calc(50svh + 30px + (var(--expertise-count) - 1) * 60px));
+    min-block-size: max(900px, calc(50svh + 30px + (var(--expertise-count) - 1) * var(--type-heading-h1-size)));
     padding: 30px var(--gutter) 0;
   }
 
@@ -44,11 +44,6 @@ import { sectors } from '../data/expertise';
     background: transparent;
     color: var(--ink);
     cursor: pointer;
-    font: inherit;
-    font-size: 60px;
-    font-weight: var(--display-heading-weight);
-    letter-spacing: -.03em;
-    line-height: 1;
     opacity: .4;
     text-align: start;
     transition: opacity 200ms ease;
@@ -89,7 +84,6 @@ import { sectors } from '../data/expertise';
     }
     h2 { grid-column: 1 / -1; }
     ul { grid-row: 2; grid-column: 1; padding-inline-end: 12px; margin-block-start: 40px; }
-    button { font-size: clamp(32px, 10.26vw, 40px); }
     .expertise-media {
       grid-row: 2 / 3;
       grid-column: 2 / 3;

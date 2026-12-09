@@ -15,8 +15,8 @@ const titleId = `note-${note.slug}`;
 <article class="journal-card" data-divider={note.cover ? undefined : 'top'}>
   <a href={`/journal/${note.slug}/`} aria-labelledby={titleId}>
     {note.cover && <Image src={note.cover.image} alt={note.cover.alt} quality={93} widths={[400, 640, 960]} {sizes} />}
-    <span class="section-label journal-card-category">{note.category}</span>
-    <Heading id={titleId}>{note.title}</Heading>
+    <span class="section-label journal-card-category type-overline">{note.category}</span>
+    <Heading id={titleId} class="type-h3">{note.title}</Heading>
     <p>{note.excerpt}</p>
     <span class="journal-card-cta">{actionLabel}</span>
   </a>

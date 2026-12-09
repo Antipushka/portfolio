@@ -11,12 +11,12 @@ const publications = publicationsFor(project);
 <Portfolio title={`${project.title} · AD²`} description="A property listing case study for 9 Hakea Street, Lucindale." theme={project.theme}>
   <article class="case">
     <header class="case-header">
-      <span class="case-index" aria-hidden="true">{project.number}</span>
-      <h1 id="project-title" tabindex="-1">{project.title}</h1>
+      <span class="case-index type-h1" aria-hidden="true">{project.number}</span>
+      <h1 class="type-h1" id="project-title" tabindex="-1">{project.title}</h1>
     </header>
     <div class="cover case-cover" aria-hidden="true">
-      <span class="cover-address">9 Hakea<br />Street.</span>
-      <span class="cover-location">Lucindale, SA</span>
+      <span class="cover-address type-display-hero">9 Hakea<br />Street.</span>
+      <span class="cover-location type-label">Lucindale, SA</span>
     </div>
     <CaseDetails
       rows={[['Project', project.title], ['Sector', project.sector], ['Location', project.location]]}
@@ -30,17 +30,17 @@ const publications = publicationsFor(project);
       {gallery.map(({ image, alt, caption, wide, diagram }) => (
         <figure class:list={{ 'gallery-wide': wide, 'gallery-diagram': diagram }}>
           <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'} />
-          <figcaption>{caption}</figcaption>
+          <figcaption class="type-label">{caption}</figcaption>
         </figure>
       ))}
     </section>
-    <section class="case-details" aria-label="Credits and excerpt">
+    <section class="case-details type-label" aria-label="Credits and excerpt">
       <div class="case-detail-row">
-        <h2 class="case-detail-label">Credits</h2>
+        <h2 class="case-detail-label type-overline">Credits</h2>
         <p>Project material and photographs from the supplied 9 Hakea Street listing.</p>
       </div>
       <figure class="case-detail-row">
-        <figcaption class="case-detail-label">From the listing</figcaption>
+        <figcaption class="case-detail-label type-overline">From the listing</figcaption>
         <blockquote><p>One title — a running business and room to grow.</p></blockquote>
       </figure>
     </section>

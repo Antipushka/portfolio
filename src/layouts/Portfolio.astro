@@ -1,6 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import '../styles/typography.css';
 import '../styles/portfolio.css';
+import interTightLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import type { ProjectTheme } from '../data/projects';
 import { projectEmail } from '../data/contact';
 import SiteCredits from '../components/SiteCredits.astro';
@@ -43,6 +45,7 @@ const themeStyle = theme && {
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    <link rel="preload" href={interTightLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline>
       if ('IntersectionObserver' in window) {
         const root = document.documentElement;
@@ -64,48 +67,48 @@ const themeStyle = theme && {
     )}
     <ClientRouter fallback="swap" />
   </head>
-  <body>
+  <body class="type-body">
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+      <a class="wordmark type-overline" href="/" aria-label="AD squared, home">AD²</a>
       <details class="site-menu">
-        <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
+        <summary class="type-label"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
         <div class="site-menu-panel">
-          <nav aria-label="Main navigation">
+          <nav class="type-h1" aria-label="Main navigation">
             {navigation.map(({ label, href }) => (
               <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
             ))}
           </nav>
           <section class="menu-social" aria-labelledby="menu-social-title" data-divider="top">
-            <h2 class="section-label" id="menu-social-title">Social</h2>
+            <h2 class="section-label type-overline" id="menu-social-title">Social</h2>
             <SocialLinks />
           </section>
           <SiteCredits {currentPath} />
         </div>
       </details>
-      {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
-        : <span class="site-status">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
+      {theme ? <span class="site-status type-label" data-progress aria-hidden="true">0%</span>
+        : <span class="site-status type-label">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
     </header>
     <main id="content" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">
       <section class="footer-contact" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title">Get in touch</h2>
+        <h2 id="footer-contact-title" class="type-h3">Get in touch</h2>
         <p>Project Inquiries</p>
         <a href={`mailto:${projectEmail}`}>{projectEmail}</a>
       </section>
       <div class="footer-navigation" data-divider="top">
-        <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+        <a class="wordmark type-overline" href="/" aria-label="AD squared, home">AD²</a>
         <div class="footer-links">
           <nav aria-label="Footer navigation">
-            <p>Sitemap</p>
+            <p class="type-overline">Sitemap</p>
             {navigation.map(({ label, href }) => (
               <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
             ))}
           </nav>
           <div class="footer-social">
-            <p>Social</p>
+            <p class="type-overline">Social</p>
             <SocialLinks />
           </div>
         </div>

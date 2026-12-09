@@ -24,8 +24,8 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
 <Portfolio title={`${project.title} — ${project.sector} · AD²`} description={project.description} theme={project.theme}>
   <article class="case">
     <header class="case-header">
-      <span class="case-index" aria-hidden="true">{project.number}</span>
-      <h1 id="project-title" tabindex="-1">{project.title}</h1>
+      <span class="case-index type-h1" aria-hidden="true">{project.number}</span>
+      <h1 class="type-h1" id="project-title" tabindex="-1">{project.title}</h1>
     </header>
     <Image quality={93} format="webp"
       class="project-case-cover"
@@ -56,9 +56,9 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
         })}
       </section>
     ))}
-    <section class="case-details" aria-labelledby="case-approach-title">
+    <section class="case-details type-label" aria-labelledby="case-approach-title">
       <div class="case-detail-row" data-divider="top">
-        <h2 id="case-approach-title" class="case-detail-label">Design approach</h2>
+        <h2 id="case-approach-title" class="case-detail-label type-overline">Design approach</h2>
         <p>{project.closing}</p>
       </div>
     </section>

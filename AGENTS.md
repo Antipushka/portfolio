@@ -4,6 +4,12 @@
 
 Read docs/PROJECT_BRIEF.md, docs/TECHNICAL_SPEC.md, docs/ROADMAP.md and docs/REFERENCE_AUDIT.md before changing code. Dmitriy is product owner and art director. Confirm material visual, structural or stack changes through review; do not invent approved decisions. User-facing site is English only; documentation may be English or Russian.
 
+## Typography
+- AD² Typography v1.0 is the approved design system. [Figma](https://www.figma.com/design/esfyN76ZzY52xo8oshWCYl/AD%C2%B2-Typography?node-id=0-1) is the source of truth. The implementation is documented in [Typography v1.0](docs/design-system/typography.md).
+- Use Inter Tight Variable, the seven semantic text styles and the centralized adaptive size tokens.
+- Any component-specific typographic setting requires an agreed and documented exception.
+- Keep Figma, code and documentation in sync. Get approval before changing the approved scale or styles.
+
 ## Workflow
 - Start by inventorying the existing repository and checking environment, branch and git status. Preserve unrelated legacy files; never delete or overwrite them without approval.
 - Before implementation, verify reference measurements and current deviations. Inspect https://monica-ellis.framer.website/ using a browser at desktop and mobile sizes; document observed behavior and unknowns. Do not claim unavailable observations.

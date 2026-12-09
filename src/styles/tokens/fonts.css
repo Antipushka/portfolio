@@ -1,0 +1,6 @@
+@import '@fontsource-variable/inter-tight';
+
+:root {
+  --font-family: 'Inter Tight Variable', sans-serif;
+  font-synthesis: none;
+}

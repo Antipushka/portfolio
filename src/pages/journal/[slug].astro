@@ -40,9 +40,9 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     </div>}
     <div class="article-column article-opening">
       <header>
-        <h1 id="section-page-title" class="editorial-title" tabindex="-1">{note.title}</h1>
-        <p class="article-meta">
-          <span class="section-label">{note.category}</span>
+        <h1 id="section-page-title" class="type-h1" tabindex="-1">{note.title}</h1>
+        <p class="article-meta type-label">
+          <span class="section-label type-overline">{note.category}</span>
           <span>{note.author}</span>
           <span>{note.readingTime} min read</span>
           {publicationDate && <time datetime={note.publishedDate}>{publicationDate}</time>}
@@ -61,8 +61,8 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     <div class:list={['article-column', { 'article-ending': note.detail }]}>
       {ending && <div class="article-prose" set:html={ending} />}
       <article-share data-divider="top" data-title={note.title} hidden>
-        <button type="button">Share Article</button>
-        <span role="status"></span>
+        <button class="type-label" type="button">Share Article</button>
+        <span class="type-label" role="status"></span>
       </article-share>
     </div>
   </article>
@@ -100,21 +100,14 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     gap: .5rem var(--gutter);
     margin-block: 1.25rem clamp(28px, 5vw, 56px);
     color: var(--muted);
-    font-size: .875rem;
   }
   .article-prose {
     display: grid;
     gap: 1.25em;
-    font-size: clamp(1rem, 1.35vw, 1.25rem);
-    line-height: 1.45;
   }
   .article-prose :global(blockquote) {
     margin-block: clamp(28px, 4vw, 58px);
     margin-inline: 0;
-    font-size: clamp(1.65rem, 2.8vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.11;
-    letter-spacing: -.043em;
     text-wrap: balance;
   }
   article-share {
@@ -131,13 +124,10 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     border: 0;
     background: transparent;
     color: inherit;
-    font: inherit;
-    font-size: .875rem;
-    font-weight: 600;
     cursor: pointer;
   }
   article-share button:hover { text-decoration: underline; }
-  article-share [role="status"] { color: var(--muted); font-size: .875rem; }
+  article-share [role="status"] { color: var(--muted); }
   @media (min-width: 1025px) {
     .article-column {
       width: min(45%, var(--reading-width));
