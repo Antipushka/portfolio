@@ -436,9 +436,6 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .footer-contact {
   padding-block: calc(var(--header-height) + clamp(1rem, 4svh, 2rem)) clamp(2.75rem, 12svh, 6rem);
 }
-.footer-contact h2 { color: var(--ink); }
-.footer-contact p { margin-block: 34px 8px; }
-.footer-contact a { color: var(--ink); }
 .footer-navigation {
   flex: 1;
   display: grid;
@@ -461,6 +458,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 }
 .footer-meta a { margin-inline-start: auto; }
 @media (min-width: 1200px) {
+  .footer-contact-inline { display: none; }
   .site-footer .footer-meta {
     display: grid;
     grid-template-columns: var(--columns);

@@ -1,9 +1,10 @@
 ---
 import PortraitHero from '../components/PortraitHero.astro';
+import ContactInfo from '../components/ContactInfo.astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { projectEmail } from '../data/contact';
 ---
-<Portfolio title="Contact · AD²" description="Project inquiries, freelance work and creative collaborations.">
+<Portfolio title="Contact · AD²" description="Project inquiries, freelance work and creative collaborations." inlineContactOnDesktop>
   <PortraitHero title="Let’s create something meaningful." />
   <div class="contact-details">
     <section aria-labelledby="message-title">
@@ -27,6 +28,7 @@ import { projectEmail } from '../data/contact';
         </div>
       </form>
     </section>
+    <ContactInfo id="contact-inquiries-title" class="contact-inquiries" />
   </div>
 </Portfolio>
 
@@ -34,8 +36,7 @@ import { projectEmail } from '../data/contact';
   .contact-details {
     padding: clamp(56px, 6.5vw, 94px) var(--gutter) clamp(72px, 8vw, 88px);
   }
-  .contact-details h2 {
-  }
+  .contact-details :global(.contact-inquiries) { display: none; }
   .contact-details form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -68,6 +69,14 @@ import { projectEmail } from '../data/contact';
 
   @media (max-width: 809px) {
     .contact-details form { width: 100%; }
+  }
+  @media (min-width: 1200px) {
+    .contact-details {
+      display: grid;
+      grid-template-columns: var(--columns);
+      align-items: start;
+    }
+    .contact-details :global(.contact-inquiries) { display: block; }
   }
 </style>
 

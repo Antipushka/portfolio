@@ -42,14 +42,14 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     <div class="article-column article-opening">
       <header>
         <h1 id="section-page-title" class="type-h1" tabindex="-1">{note.title}</h1>
-        <dl class="article-meta type-label">
-          <DetailsRow label="Category">{note.category}</DetailsRow>
-          {publicationDate && (
-            <DetailsRow label="Date"><time datetime={note.publishedDate}>{publicationDate}</time></DetailsRow>
-          )}
-          <DetailsRow label="Read Time">{note.readingTime} min</DetailsRow>
-        </dl>
       </header>
+      <dl class="article-meta type-label">
+        <DetailsRow label="Category">{note.category}</DetailsRow>
+        {publicationDate && (
+          <DetailsRow label="Date"><time datetime={note.publishedDate}>{publicationDate}</time></DetailsRow>
+        )}
+        <DetailsRow label="Read Time">{note.readingTime} min</DetailsRow>
+      </dl>
       <div class="article-prose" set:html={opening} />
     </div>
     {note.detail && <Image
@@ -125,7 +125,27 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
   }
   article-share button:hover { text-decoration: underline; }
   article-share [role="status"] { color: var(--muted); }
-  @media (min-width: 1025px) {
+  @media (min-width: 1200px) {
+    .article-column {
+      display: grid;
+      grid-template-columns: var(--columns);
+      row-gap: clamp(1.75rem, 2.2vw, 2.25rem);
+      align-items: start;
+    }
+    .article-column > :is(header, .article-prose, article-share) {
+      grid-column: 2;
+      width: min(100%, 33rem);
+    }
+    .article-meta {
+      grid-area: 1 / 1 / span 2;
+      width: min(100%, 22.5rem);
+      margin: 0;
+    }
+    .article-meta :global(.detail-row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-meta :global(dd) { margin-inline-start: 0; }
+    article-share { margin-block-start: 0; }
+  }
+  @media (min-width: 1025px) and (max-width: 1199px) {
     .article-column {
       width: min(45%, var(--reading-width));
       margin-inline-start: auto;

@@ -4,7 +4,7 @@ import '../styles/typography.css';
 import '../styles/portfolio.css';
 import interTightLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import type { ProjectTheme } from '../data/projects';
-import { projectEmail } from '../data/contact';
+import ContactInfo from '../components/ContactInfo.astro';
 import SiteCredits from '../components/SiteCredits.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 
@@ -12,6 +12,7 @@ interface Props {
   title: string;
   description: string;
   theme?: ProjectTheme;
+  inlineContactOnDesktop?: boolean;
   metadata?: {
     canonical: string;
     openGraphTitle: string;
@@ -20,7 +21,7 @@ interface Props {
   };
 }
 
-const { title, description, theme, metadata } = Astro.props;
+const { title, description, theme, metadata, inlineContactOnDesktop } = Astro.props;
 const navigation = [
   { label: 'Works', href: '/works/' },
   { label: 'Shots', href: '/shots/' },
@@ -95,11 +96,7 @@ const themeStyle = theme && {
       <slot />
     </main>
     <footer class="site-footer">
-      <section class="footer-contact" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title" class="type-h3">Get in touch</h2>
-        <p>Project Inquiries</p>
-        <a href={`mailto:${projectEmail}`}>{projectEmail}</a>
-      </section>
+      <ContactInfo id="footer-contact-title" class={inlineContactOnDesktop ? 'footer-contact footer-contact-inline' : 'footer-contact'} />
       <div class="footer-navigation" data-divider="top">
         <div class="footer-links">
           <nav aria-label="Footer navigation">

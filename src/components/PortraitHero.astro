@@ -40,6 +40,10 @@ const { title } = Astro.props;
     object-position: center 32%;
   }
 
+  @media (min-width: 1200px) {
+    .portrait-hero h1 { max-inline-size: 11em; text-wrap: balance; }
+  }
+
   @media (max-width: 809px) {
     .portrait-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
     .portrait-hero h1 { text-wrap: balance; }
