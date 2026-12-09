@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/portfolio.css';
 import type { ProjectTheme } from '../data/projects';
+import { projectEmail } from '../data/contact';
 
 interface Props {
   title: string;
@@ -85,28 +86,35 @@ const themeStyle = theme && {
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer" data-divider="inset">
-      <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
-      <div class="footer-links">
-        <nav aria-label="Footer navigation">
-          <p>Sitemap</p>
-          {navigation.map(({ label, href }) => (
-            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
-        <div class="footer-social">
-          <p>Social</p>
-          <ul>
-            {socialProfiles.map(({ label, href }) => (
-              <li>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>
+    <footer class="site-footer">
+      <section class="footer-contact" aria-labelledby="footer-contact-title">
+        <h2 id="footer-contact-title">Get in touch</h2>
+        <p>Project Inquiries</p>
+        <a href={`mailto:${projectEmail}`}>{projectEmail}</a>
+      </section>
+      <div class="footer-navigation" data-divider="top">
+        <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
+        <div class="footer-links">
+          <nav aria-label="Footer navigation">
+            <p>Sitemap</p>
+            {navigation.map(({ label, href }) => (
+              <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
             ))}
-          </ul>
+          </nav>
+          <div class="footer-social">
+            <p>Social</p>
+            <ul>
+              {socialProfiles.map(({ label, href }) => (
+                <li>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="footer-meta">
-        <span>© 2026 AD²</span>
-        <span>Dmitriy Antipin</span>
-        <a href="/privacy/" aria-current={currentPath === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
+        <div class="footer-meta">
+          <span>© 2026 AD²</span>
+          <span>Dmitriy Antipin</span>
+          <a href="/privacy/" aria-current={currentPath === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
+        </div>
       </div>
     </footer>
     <script>
@@ -125,7 +133,7 @@ const themeStyle = theme && {
           });
         }, { rootMargin: '0px 0px -24px 0px' });
         document.querySelectorAll(
-          '#content :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible])',
+          ':is(#content, .footer-contact) :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible])',
         ).forEach(text => textObserver?.observe(text));
         document.documentElement.setAttribute('data-text-motion', '');
         document.documentElement.setAttribute('data-text-ready', '');

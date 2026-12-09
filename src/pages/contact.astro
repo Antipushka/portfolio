@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
 import portrait from '../assets/contact/dmitriy-antipin.webp';
-
-const email = 'hello@ad2.design';
+import { projectEmail } from '../data/contact';
 ---
 <Portfolio title="Contact · AD²" description="Project inquiries, freelance work and creative collaborations.">
   <section class="contact-hero" aria-labelledby="section-page-title">
@@ -24,7 +23,7 @@ const email = 'hello@ad2.design';
   <div class="contact-details">
     <section aria-labelledby="message-title">
       <h2 id="message-title">Send a message</h2>
-      <form action={`mailto:${email}`} method="post" enctype="text/plain" data-contact-form>
+      <form action={`mailto:${projectEmail}`} method="post" enctype="text/plain" data-contact-form>
         <label data-divider="bottom">
           <span class="visually-hidden">Name</span>
           <input name="name" autocomplete="name" placeholder="Name" maxlength="120" required />
@@ -42,11 +41,6 @@ const email = 'hello@ad2.design';
           <p id="contact-submit-hint">Opens your email app.</p>
         </div>
       </form>
-    </section>
-    <section class="contact-enquiries" aria-labelledby="enquiries-title">
-      <h2 id="enquiries-title">Get in touch</h2>
-      <p>Project Inquiries</p>
-      <a href={`mailto:${email}`}>{email}</a>
     </section>
   </div>
 </Portfolio>
@@ -67,9 +61,6 @@ const email = 'hello@ad2.design';
     object-position: center 32%;
   }
   .contact-details {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    row-gap: clamp(88px, 10dvh, 120px);
     padding: clamp(56px, 6.5vw, 94px) var(--gutter) clamp(72px, 8vw, 88px);
   }
   .contact-details h2 {
@@ -108,17 +99,11 @@ const email = 'hello@ad2.design';
   .contact-submit button { padding: 0; cursor: pointer; }
   .contact-submit button:hover { text-decoration: underline; }
   .contact-submit p { margin-block-start: 8px; font-size: .875rem; color: var(--muted); }
-  .contact-enquiries { grid-area: 2 / 2; }
-  .contact-enquiries p { margin-block: 34px 8px; color: var(--muted); }
-  .contact-enquiries a { text-decoration: none; }
-  .contact-enquiries a:hover { text-decoration: underline; }
 
   @media (max-width: 809px) {
     .contact-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
     .contact-hero h1 { font-size: clamp(2rem, 9.5vw, 2.5rem); text-wrap: balance; }
     .contact-portrait { height: 75svh; }
-    .contact-details { grid-template-columns: minmax(0, 1fr); }
-    .contact-enquiries { grid-column: 1; }
     .contact-details form { width: 100%; }
   }
 </style>
