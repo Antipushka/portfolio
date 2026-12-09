@@ -3,6 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/portfolio.css';
 import type { ProjectTheme } from '../data/projects';
 import { projectEmail } from '../data/contact';
+import SiteCredits from '../components/SiteCredits.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props {
   title: string;
@@ -23,12 +25,6 @@ const navigation = [
   { label: 'Journal', href: '/journal/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
-];
-const socialProfiles: { label: string; href?: string }[] = [
-  { label: 'Instagram' },
-  { label: 'LinkedIn' },
-  { label: 'Behance' },
-  { label: 'Dprofile' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const themeStyle = theme && {
@@ -74,11 +70,18 @@ const themeStyle = theme && {
       <a class="wordmark" href="/" aria-label="AD squared, home">AD²</a>
       <details class="site-menu">
         <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
-        <nav aria-label="Main navigation">
-          {navigation.map(({ label, href }) => (
-            <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
+        <div class="site-menu-panel">
+          <nav aria-label="Main navigation">
+            {navigation.map(({ label, href }) => (
+              <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+            ))}
+          </nav>
+          <section class="menu-social" aria-labelledby="menu-social-title">
+            <h2 class="section-label" id="menu-social-title">Social</h2>
+            <div data-divider="top"><SocialLinks /></div>
+          </section>
+          <SiteCredits {currentPath} />
+        </div>
       </details>
       {theme ? <span class="site-status" data-progress aria-hidden="true">0%</span>
         : <span class="site-status">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
@@ -103,18 +106,10 @@ const themeStyle = theme && {
           </nav>
           <div class="footer-social">
             <p>Social</p>
-            <ul>
-              {socialProfiles.map(({ label, href }) => (
-                <li>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>
-              ))}
-            </ul>
+            <SocialLinks />
           </div>
         </div>
-        <div class="footer-meta">
-          <span>© 2026 AD²</span>
-          <span>Made by Dmitriy Antipin</span>
-          <a href="/privacy/" aria-current={currentPath === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
-        </div>
+        <SiteCredits {currentPath} />
       </div>
     </footer>
     <script>
@@ -170,10 +165,17 @@ const themeStyle = theme && {
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeMenu(true);
       });
+      document.addEventListener('toggle', (event) => {
+        const menu = event.target;
+        if (!(menu instanceof HTMLDetailsElement) || !menu.matches('.site-menu')) return;
+        document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link').forEach((element) => {
+          element.inert = menu.open;
+        });
+      }, true);
       document.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('.site-menu a');
-        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!link || link.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         closeMenu(link.pathname === location.pathname);
       });
 

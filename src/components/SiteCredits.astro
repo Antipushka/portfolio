@@ -1,0 +1,12 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+<div class="footer-meta">
+  <span>© 2026 AD²</span>
+  <span>Made by Dmitriy Antipin</span>
+  <a href="/privacy/" aria-current={currentPath === '/privacy/' ? 'page' : undefined}>Privacy Policy</a>
+</div>

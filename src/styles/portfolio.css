@@ -109,18 +109,52 @@ a { color: inherit; text-underline-offset: .25em; }
   view-transition-name: portfolio-header;
 }
 
-.site-header :is(.wordmark, summary, nav) { pointer-events: auto; }
+.site-header :is(.wordmark, summary, .site-menu-panel) { pointer-events: auto; }
 .wordmark { width: fit-content; text-decoration: none; font-weight: 700; }
 .site-menu { grid-area: 1 / 2; display: flex; align-items: center; gap: 12px; font-weight: 600; }
 .site-menu summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .site-menu summary::-webkit-details-marker { display: none; }
 .menu-close, .site-menu[open] .menu-open { display: none; }
 .site-menu[open] .menu-close { display: inline; }
-.site-menu nav { display: flex; gap: 12px; align-items: center; }
-.site-menu:not([open]) > nav { display: none; }
-.site-menu nav a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
-.site-menu nav a:hover { text-decoration: underline; }
-.site-menu [aria-disabled] { color: var(--muted); }
+.site-menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  flex-direction: column;
+  gap: clamp(1.25rem, 5dvh, 2.75rem);
+  block-size: 100dvh;
+  padding: calc(var(--header-height) + clamp(1rem, 5dvh, 3rem)) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.site-menu[open] .site-menu-panel { display: flex; animation: menu-reveal 420ms var(--ease) both; }
+.site-menu nav {
+  display: grid;
+  justify-items: start;
+  font-size: clamp(1.75rem, 6dvh, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+.site-menu nav a { display: inline-flex; min-block-size: max(2.5rem, 1.1em); align-items: center; }
+.site-menu-panel a { text-decoration: none; }
+.site-menu-panel a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
+.menu-social { max-inline-size: 32rem; }
+.menu-social h2 { margin-block-end: .75rem; }
+.menu-social ul {
+  display: grid;
+  gap: .375rem;
+  margin: 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  font-size: 1rem;
+}
+.site-menu-panel .footer-meta { margin-block-start: auto; color: var(--muted); }
+html:has(.site-menu[open]) { overflow: hidden; }
+html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
 
 .site-status {
   grid-area: 1 / 2;
@@ -237,22 +271,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   :root { --gutter: 15px; }
   .site-header { display: flex; justify-content: space-between; }
   .site-status, .explore { display: none; }
-  .site-menu nav { position: fixed; inset: 0; z-index: -1; background: var(--paper); }
-  .site-menu[open] nav {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: start;
-    gap: 0;
-    padding: var(--header-height) var(--gutter);
-    font-size: 2.5rem;
-    line-height: 1.1;
-    letter-spacing: -.055em;
-    animation: menu-reveal 420ms var(--ease) both;
-  }
-  .site-menu nav a { min-height: 1.1em; }
-  html:has(.site-menu[open]) { overflow: hidden; }
-  html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
+  .site-menu nav { font-size: clamp(1.75rem, 6dvh, 2.5rem); }
   .intro { grid-template-columns: 1fr; gap: 12px; }
   .intro h1 { font-size: 3.125rem; }
   .intro p { max-inline-size: 36ch; }
@@ -276,7 +295,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*), .site-menu[open] nav {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*), .site-menu[open] .site-menu-panel {
     animation-duration: 0s !important;
   }
 }

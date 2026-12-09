@@ -1,0 +1,8 @@
+---
+import { socialProfiles } from '../data/contact';
+---
+<ul>
+  {socialProfiles.map(({ label, href }) => (
+    <li>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}</li>
+  ))}
+</ul>
