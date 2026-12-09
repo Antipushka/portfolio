@@ -4,6 +4,29 @@ import Expertise from '../components/Expertise.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import Portfolio from '../layouts/Portfolio.astro';
 
+const services = [
+  {
+    title: 'Strategy',
+    description: 'Defining a clear direction through research, business understanding, and user insights. Building a solid foundation for meaningful digital experiences.',
+  },
+  {
+    title: 'Art Direction',
+    description: 'Shaping a distinctive visual language through creative concepts, typography, imagery, and a cohesive aesthetic vision.',
+  },
+  {
+    title: 'Web Design',
+    description: 'Designing expressive, responsive websites that balance visual identity, usability, and business objectives.',
+  },
+  {
+    title: 'Product Design',
+    description: 'Creating intuitive digital products and scalable design systems built around user needs, consistency, and long-term growth.',
+  },
+  {
+    title: 'Development',
+    description: 'Bringing design to life through responsive, high-performing websites with attention to every detail, from implementation to launch.',
+  },
+];
+
 const figures = [
   { value: '5+', caption: 'Years of experience in digital design.' },
   { value: '50+', caption: 'Projects across websites, digital products and visual identities.' },
@@ -29,6 +52,18 @@ const figures = [
       <AboutReel />
     </div>
   </section>
+  <section class="about-services" aria-labelledby="about-services-title">
+    <h2 id="about-services-title" class="type-label">Services</h2>
+    <ul>
+      {services.map(({ title, description }) => (
+        <li data-divider="top">
+          <h3 class="type-h2">{title}</h3>
+          <p class="type-body editorial-copy">{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Expertise />
   <section class="about-figures" aria-labelledby="about-figures-title">
     <h2 id="about-figures-title" class="visually-hidden">My experience in numbers</h2>
     <ul>
@@ -40,7 +75,6 @@ const figures = [
       ))}
     </ul>
   </section>
-  <Expertise />
 </Portfolio>
 
 <style>
@@ -51,14 +85,26 @@ const figures = [
   }
   .about-intro h1 { max-inline-size: 65rem; text-wrap: balance; }
   .about-intro h1:focus { outline: none; }
-  .about-figures { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
+  .about-services, .about-figures { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
+  .about-services h2 { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
+  .about-services ul, .about-figures ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .about-services li {
+    display: grid;
+    grid-template-columns: var(--columns);
+    align-items: baseline;
+    gap: .75rem var(--gutter);
+    padding-block: clamp(1.25rem, 4vw, 2rem) clamp(3rem, 7vw, 6rem);
+  }
+  .about-services h3 { margin: 0; }
+  .about-services li:last-child { padding-block-end: 0; }
   .about-figures ul {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gutter);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
   .about-figures li {
     display: grid;
@@ -68,6 +114,9 @@ const figures = [
   }
   @media (max-width: 1024px) {
     .about-figures ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 809px) {
+    .about-services li { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 680px) {
     .about-intro { --shots-visible-height: min(26svh, 42vw); }
