@@ -436,6 +436,8 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .footer-contact {
   padding-block: calc(var(--header-height) + clamp(1rem, 4svh, 2rem)) clamp(2.75rem, 12svh, 6rem);
 }
+.contact-email { color: var(--muted); }
+.contact-email:is(:hover, :focus-visible) { color: #fff; text-decoration: underline; }
 .footer-navigation {
   flex: 1;
   display: grid;

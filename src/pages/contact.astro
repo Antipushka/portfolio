@@ -16,7 +16,7 @@ import { projectEmail } from '../data/contact';
         </label>
         <label data-divider="bottom">
           <span class="visually-hidden">Email</span>
-          <input type="email" name="email" autocomplete="email" placeholder="Email" maxlength="254" required />
+          <input class="contact-email type-h1" type="email" name="email" autocomplete="email" placeholder="Email" maxlength="254" required />
         </label>
         <label class="message-field" data-divider="bottom">
           <span class="visually-hidden">Message</span>
@@ -45,18 +45,21 @@ import { projectEmail } from '../data/contact';
     margin-block-start: 35px;
   }
   .contact-details label { display: block; }
+  .contact-details label:has(input) { align-content: end; }
   .contact-details :is(input, textarea, button) {
-    color: inherit;
     background: transparent;
     border: 0;
   }
+  .contact-details :is(input, textarea, button):not(.contact-email) { color: inherit; }
   .contact-details :is(input, textarea) {
     display: block;
     width: 100%;
     padding: 10px 0 12px;
     border-radius: 0;
   }
-  .contact-details :is(input, textarea)::placeholder { color: var(--muted); }
+  .contact-details :is(input, textarea):not(.contact-email)::placeholder { color: var(--muted); }
+  .contact-email::placeholder { color: inherit; opacity: 1; }
+  .contact-email:is(:hover, :focus-visible)::placeholder { text-decoration: underline; }
   .contact-details :is(input, textarea, button):focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;

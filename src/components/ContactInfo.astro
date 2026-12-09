@@ -11,12 +11,11 @@ const { id, class: className } = Astro.props;
 <section class:list={['contact-info', className]} aria-labelledby={id}>
   <h2 id={id} class="type-h3">Get in touch</h2>
   <p>Project Inquiries</p>
-  <a href={`mailto:${projectEmail}`}>{projectEmail}</a>
+  <a class="contact-email type-h1" href={`mailto:${projectEmail}`}>{projectEmail}</a>
 </section>
 
 <style>
-  h2, a { color: var(--ink); }
+  h2 { color: var(--ink); }
   p { margin-block: 34px 8px; color: var(--muted); }
-  a { text-decoration: none; }
-  a:is(:hover, :focus-visible) { text-decoration: underline; }
+  a { overflow-wrap: anywhere; text-decoration: none; }
 </style>
