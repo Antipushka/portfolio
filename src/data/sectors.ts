@@ -6,6 +6,8 @@ export const sectorNames = {
   fintech: 'Fintech',
   saas: 'SaaS',
   consulting: 'Consulting',
+  aviation: 'Aviation',
+  culture: 'Culture',
 } as const;
 
 export type SectorName = (typeof sectorNames)[keyof typeof sectorNames];

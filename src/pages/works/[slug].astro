@@ -4,10 +4,10 @@ import Portfolio from '../../layouts/Portfolio.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import MoreWorks from '../../components/MoreWorks.astro';
 import { publicationsFor } from '../../data/projects';
-import { featuredProjects } from '../../data/featured-projects';
+import { portfolioProjects } from '../../data/featured-projects';
 
 export function getStaticPaths() {
-  return featuredProjects.map((project) => ({
+  return portfolioProjects.map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));
@@ -41,16 +41,20 @@ rows.push(['Role', project.role]);
     </CaseDetails>
     {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
       <section class="case-gallery project-case-gallery" aria-label={chapter.title}>
-        {chapter.images.map(({ image, alt }, imageIndex) => {
+        {chapter.images.map(({ image, alt, video }, imageIndex) => {
           const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
           return (
             <figure class:list={{ 'gallery-wide': wide }}>
-              <Image quality={93} format="webp"
+              {video ? (
+                <video controls playsinline preload="none" poster={image.src} width={image.width} height={image.height} aria-label={alt}>
+                  <source src={video} type="video/mp4" />
+                </video>
+              ) : <Image quality={93} format="webp"
                 src={image}
                 alt={alt}
                 widths={[480, 800, 1200, 1920]}
                 sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'}
-              />
+              />}
             </figure>
           );
         })}
@@ -71,4 +75,5 @@ rows.push(['Role', project.role]);
   .project-case-gallery + .project-case-gallery { margin-block-start: var(--gutter); }
   .project-case-gallery figure { align-self: center; }
   .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
+  .project-case-gallery video { display: block; width: 100%; height: auto; }
 </style>

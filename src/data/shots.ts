@@ -1,4 +1,4 @@
-import { featuredProjects } from './featured-projects';
+import { portfolioProjects } from './featured-projects';
 
 const frameOrder = [
   ['kestrel', 'phone-facade'],
@@ -17,10 +17,23 @@ const frameOrder = [
   ['kestrel', 'phone-residence'],
   ['fara', 'project-page'],
   ['morant', 'cart-checkout'],
+  ['platoon', '03'],
+  ['platoon', '07'],
+  ['platoon', '10'],
+  ['platoon', '11'],
+  ['platoon', '14'],
+  ['toy-museum', '04'],
+  ['toy-museum', '07'],
+  ['toy-museum', '08'],
+  ['toy-museum', '10'],
+  ['toy-museum', '13'],
+  ['toy-museum', '14'],
+  ['toy-museum', '18'],
+  ['toy-museum', '19'],
 ] as const;
 
-const projectsByFolder = new Map(featuredProjects.map(project => [project.assetFolder, project]));
-const floatingFrameNames = {
+const projectsByFolder = new Map(portfolioProjects.map(project => [project.assetFolder, project]));
+const floatingFrameNames: Partial<Record<(typeof frameOrder)[number][0], string>> = {
   kestrel: 'phone-residence',
   alcove: 'mobile-flows',
   fara: 'project-page',

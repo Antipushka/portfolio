@@ -4,7 +4,7 @@ import { sectorNames, type SectorName } from './sectors';
 
 interface CaseChapter {
   title: string;
-  images: [filename: string, alt: string][];
+  images: [filename: string, alt: string, kind?: 'video'][];
 }
 
 interface FeaturedProject {
@@ -16,10 +16,10 @@ interface FeaturedProject {
   year?: number;
   description: string;
   overview: string;
-  challenge: string;
+  challenge?: string;
   closing: string;
   role: string;
-  scope: string;
+  scope?: string;
   theme: ProjectTheme;
   links?: ProjectLinks;
   chapters: CaseChapter[];
@@ -226,9 +226,87 @@ const projects: FeaturedProject[] = [
   },
 ];
 
+const catalogueProjects: FeaturedProject[] = [
+  {
+    slug: 'platoon',
+    assetFolder: 'platoon',
+    title: 'Platoon',
+    sector: sectorNames.aviation,
+    description: 'A visual identity and website for a private aviation brand.',
+    overview: 'Platoon brings its private aviation offer into one website, with aircraft details, route information and an introduction to the onboard experience.',
+    closing: 'A monochrome identity gives aircraft imagery and motion room to carry the story. The website pairs that imagery with flight details and route information.',
+    role: 'Art direction, visual identity and web design',
+    theme: { background: '#171717', foreground: '#FFFFFF', muted: '#C7C7C7', accent: '#FFFFFF' },
+    chapters: [
+      {
+        title: 'Platoon website and visual identity',
+        images: [
+          ['02', 'Platoon website in motion on a laptop', 'video'],
+          ['03', 'Platoon homepage and website layouts'],
+          ['04', 'Platoon wordmark and printed applications'],
+          ['05', 'Platoon typography and colour palette', 'video'],
+          ['06', 'Animated Platoon website on a laptop', 'video'],
+          ['07', 'Platoon aircraft and cabin pages'],
+          ['08', 'Platoon poster series'],
+          ['09', 'Platoon website interaction notes'],
+          ['10', 'Platoon web experience with aircraft information and a route map', 'video'],
+          ['11', 'Platoon flight information on desktop and mobile'],
+          ['12', 'Platoon aircraft photography and branded lanyard'],
+          ['13', 'Platoon form layouts and wordmark'],
+          ['14', 'Platoon 404 page in motion', 'video'],
+          ['15', 'Platoon wordmark'],
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'toy-museum',
+    assetFolder: 'toy-museum',
+    title: 'Toy Museum',
+    sector: sectorNames.culture,
+    description: 'A website and visual identity for the St. Petersburg Toy Museum.',
+    overview: 'The site introduces the museum, its collection and events. Visitors can browse the gallery, read museum stories and find practical information for a visit.',
+    closing: 'Playful shapes and colour carry the museum’s identity from desktop and mobile screens to event posters, tickets and visitor materials.',
+    role: 'Art direction, visual identity and web design',
+    theme: { background: '#252236', foreground: '#FFFFFF', muted: '#DEDAEF', accent: '#E5DFFF' },
+    chapters: [
+      {
+        title: 'Toy Museum website and visual identity',
+        images: [
+          ['02', 'Toy Museum exhibition poster'],
+          ['03', 'Animated introduction to the Toy Museum homepage', 'video'],
+          ['04', 'Toy Museum introduction and team pages'],
+          ['05', 'Toy Museum logo animation', 'video'],
+          ['06', 'Toy Museum app icon on a phone'],
+          ['07', 'Toy Museum event page and programme in motion', 'video'],
+          ['08', 'Museum events listing and event details'],
+          ['09', 'Toy Museum visitor wristbands'],
+          ['10', 'Toy Museum gallery page'],
+          ['11', 'Toy Museum colour palette and characters in motion', 'video'],
+          ['12', 'Toy Museum printed material on colourful shapes'],
+          ['13', 'Toy Museum Infocenter page'],
+          ['14', 'Toy Museum Infocenter and article layouts'],
+          ['15', 'Toy Museum pictogram stickers'],
+          ['16', 'Toy Museum’s on-site game in motion', 'video'],
+          ['17', 'Printed museum admission ticket and mobile ticket screen'],
+          ['18', 'Interactive map for visiting the Toy Museum', 'video'],
+          ['19', 'Toy Museum error page and mobile navigation'],
+          ['20', 'Toy Museum pass and lanyard'],
+        ],
+      },
+    ],
+  },
+];
+
 const assets = import.meta.glob<ImageMetadata>('../assets/projects/*/*.webp', {
   eager: true,
   import: 'default',
+});
+
+const videos = import.meta.glob<string>('../assets/projects/*/*.mp4', {
+  eager: true,
+  import: 'default',
+  query: '?url',
 });
 
 export function projectImage(project: string, filename: string): ImageMetadata {
@@ -237,16 +315,25 @@ export function projectImage(project: string, filename: string): ImageMetadata {
   return image;
 }
 
-export const featuredProjects = projects.map((project, index) => ({
+function projectVideo(project: string, filename: string): string {
+  const video = videos[`../assets/projects/${project}/${filename}.mp4`];
+  if (!video) throw new Error(`Missing project video: ${project}/${filename}.mp4`);
+  return video;
+}
+
+export const portfolioProjects = [...projects, ...catalogueProjects].map((project, index) => ({
   ...project,
   number: String(index + 1).padStart(2, '0'),
   cover: projectImage(project.assetFolder, project.coverFrame ?? 'cover'),
   chapters: project.chapters.map((chapter) => ({
     ...chapter,
-    images: chapter.images.map(([name, alt]) => ({
+    images: chapter.images.map(([name, alt, kind]) => ({
       name,
       image: projectImage(project.assetFolder, name),
       alt,
+      video: kind === 'video' ? projectVideo(project.assetFolder, name) : undefined,
     })),
   })),
 }));
+
+export const featuredProjects = portfolioProjects.slice(0, projects.length);
