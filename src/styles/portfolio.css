@@ -219,14 +219,6 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 
 .intro p { inline-size: fit-content; color: var(--muted); }
-.explore {
-  position: absolute;
-  bottom: 20px;
-  right: var(--gutter);
-  color: var(--ink);
-  text-decoration: none;
-}
-.explore:hover { text-decoration: underline; }
 
 .work { scroll-margin-top: var(--header-height); }
 work-presentation {
@@ -299,7 +291,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 @media (max-width: 1199px) {
   :root { --gutter: 15px; }
   .site-header { display: flex; justify-content: space-between; }
-  .site-status, .explore { display: none; }
+  .site-status { display: none; }
   html:has(.site-menu[open]) { overflow: hidden; }
   html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
   .intro { grid-template-columns: 1fr; gap: 12px; }

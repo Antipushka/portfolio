@@ -78,8 +78,8 @@ const figures = [
   <section class="about-figures" aria-labelledby="about-figures-title" data-divider="inset">
     <h2 id="about-figures-title" class="type-h2">In Numbers</h2>
     <ul>
-      {figures.map(({ value, caption }, index) => (
-        <li data-divider={index > 0 ? 'top' : undefined}>
+      {figures.map(({ value, caption }) => (
+        <li data-divider="top">
           <p class="type-h1">{value}</p>
           <p class="type-body editorial-copy">{caption}</p>
         </li>
@@ -127,8 +127,11 @@ const figures = [
     gap: .75rem;
     padding-block: clamp(1.25rem, 3vw, 1.5rem) clamp(2.5rem, 5vw, 3.5rem);
   }
-  .about-figures li:first-child { padding-block-start: 0; }
   .about-figures li:last-child { padding-block-end: 0; }
+  @media (min-width: 810px) {
+    .about-figures li:first-child { padding-block-start: 0; }
+    .about-figures li:first-child::before { display: none; }
+  }
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
     .about-services:has(services-showcase[data-ready]) .service-list {
       position: absolute;
@@ -141,6 +144,8 @@ const figures = [
   }
   @media (max-width: 809px) {
     .about-services li, .about-figures { grid-template-columns: minmax(0, 1fr); }
+    .about-figures { padding-block-start: 0; }
+    .about-figures::before { display: none; }
   }
   @media (max-width: 680px) {
     .about-intro { --shots-visible-height: min(26svh, 42vw); }
