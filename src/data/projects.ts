@@ -1,7 +1,6 @@
 export interface ProjectTheme {
   background: string;
   foreground: string;
-  muted: string;
   accent: string;
 }
 

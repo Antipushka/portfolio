@@ -2,11 +2,11 @@
   color-scheme: dark;
   --paper: #000;
   --ink: #fff;
-  --muted: #7a7a7a;
+  --muted: rgb(255 255 255 / 48%);
   --line: rgb(255 255 255 / 16%);
-  --focus: #fff;
+  --focus: var(--ink);
   --accent: var(--ink);
-  --cover: #242424;
+  --cover: rgb(255 255 255 / 14%);
   --gutter: 20px;
   --columns: 7fr 5fr;
   --header-height: 48px;

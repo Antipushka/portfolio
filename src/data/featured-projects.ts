@@ -39,7 +39,7 @@ const projects: FeaturedProject[] = [
     closing: 'Three arcs connect the identity to the building’s curved balconies. Forest and mist tones frame the architecture across the site and printed materials.',
     role: 'Art direction, branding, UX and UI',
     scope: 'Brand book, desktop, tablet and mobile website, and design system',
-    theme: { background: '#162821', foreground: '#FFFFFF', muted: '#DAE7DE', accent: '#EEF3EF' },
+    theme: { background: '#162821', foreground: '#FFFFFF', accent: '#EEF3EF' },
     chapters: [
       {
         title: 'From the first screen to a shortlist',
@@ -89,7 +89,7 @@ const projects: FeaturedProject[] = [
     closing: 'Porcelain, ink and a restrained cherry accent carry the identity across club photography, stationery and the mobile key.',
     role: 'Art direction, brand identity, UX/UI, web design and motion',
     scope: 'Brand book, desktop and mobile website, and motion',
-    theme: { background: '#2A1216', foreground: '#F6F4F1', muted: '#E6E2DD', accent: '#FFFFFF' },
+    theme: { background: '#2A1216', foreground: '#F6F4F1', accent: '#FFFFFF' },
     chapters: [
       {
         title: 'Finding the right club',
@@ -138,7 +138,7 @@ const projects: FeaturedProject[] = [
     closing: 'The floor-plan-inspired FA monogram connects the digital platform with Fara’s architectural photography, signage and social layouts.',
     role: 'Art direction, branding and UX/UI',
     scope: 'Brand book, desktop and mobile website, and design system',
-    theme: { background: '#1A1918', foreground: '#FFFFFF', muted: '#F8F8F8', accent: '#FFFFFF' },
+    theme: { background: '#1A1918', foreground: '#FFFFFF', accent: '#FFFFFF' },
     chapters: [
       {
         title: 'A single catalogue for different developments',
@@ -186,7 +186,7 @@ const projects: FeaturedProject[] = [
     closing: 'The modular mark recalls how the panels interlock. Deep pine, lime and aqua carry the identity from catalogue to checkout.',
     role: 'Art direction, identity, UX/UI and design system',
     scope: 'Desktop and mobile design for 21 screens, UI kit and brand book',
-    theme: { background: '#012420', foreground: '#FFFFFF', muted: '#A3B5B3', accent: '#E3FDAF' },
+    theme: { background: '#012420', foreground: '#FFFFFF', accent: '#E3FDAF' },
     chapters: [
       {
         title: 'Presenting the manufacturer',
@@ -236,7 +236,7 @@ const catalogueProjects: FeaturedProject[] = [
     overview: 'Platoon brings its private aviation offer into one website, with aircraft details, route information and an introduction to the onboard experience.',
     closing: 'A monochrome identity gives aircraft imagery and motion room to carry the story. The website pairs that imagery with flight details and route information.',
     role: 'Art direction, visual identity and web design',
-    theme: { background: '#171717', foreground: '#FFFFFF', muted: '#C7C7C7', accent: '#FFFFFF' },
+    theme: { background: '#171717', foreground: '#FFFFFF', accent: '#FFFFFF' },
     chapters: [
       {
         title: 'Platoon website and visual identity',
@@ -268,7 +268,7 @@ const catalogueProjects: FeaturedProject[] = [
     overview: 'The site introduces the museum, its collection and events. Visitors can browse the gallery, read museum stories and find practical information for a visit.',
     closing: 'Playful shapes and colour carry the museum’s identity from desktop and mobile screens to event posters, tickets and visitor materials.',
     role: 'Art direction, visual identity and web design',
-    theme: { background: '#252236', foreground: '#FFFFFF', muted: '#DEDAEF', accent: '#E5DFFF' },
+    theme: { background: '#252236', foreground: '#FFFFFF', accent: '#E5DFFF' },
     chapters: [
       {
         title: 'Toy Museum website and visual identity',
