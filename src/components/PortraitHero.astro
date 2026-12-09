@@ -27,10 +27,12 @@ const { title } = Astro.props;
 </section>
 
 <style>
+  .portrait-hero { --hero-title-region: clamp(320px, 51svh, 460px); }
+
   .portrait-hero header {
     display: grid;
     align-content: end;
-    min-block-size: calc(clamp(320px, 51svh, 460px) - var(--header-height));
+    min-block-size: calc(var(--hero-title-region) - var(--header-height));
     padding: 24px var(--gutter) 20px;
   }
   .portrait-hero h1:focus { outline: none; }
@@ -43,7 +45,7 @@ const { title } = Astro.props;
   }
 
   @media (max-width: 809px) {
-    .portrait-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
+    .portrait-hero { --hero-title-region: clamp(300px, 38svh, 360px); }
     .portrait-hero h1 { text-wrap: balance; }
     .portrait-image { height: 75svh; }
   }
