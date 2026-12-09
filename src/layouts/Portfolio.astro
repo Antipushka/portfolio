@@ -76,8 +76,8 @@ const themeStyle = theme && {
           <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
           <div class="site-menu-panel">
             <nav class="type-h1" aria-label="Main navigation">
-              {navigation.map(({ label, href }) => (
-                <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+              {navigation.map(({ label, href }, index) => (
+                <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
               ))}
             </nav>
             <section class="menu-social type-body" aria-labelledby="menu-social-title" data-divider="top">
@@ -104,8 +104,8 @@ const themeStyle = theme && {
         <div class="footer-links">
           <nav aria-label="Footer navigation">
             <p class="type-overline">Sitemap</p>
-            {navigation.map(({ label, href }) => (
-              <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+            {navigation.map(({ label, href }, index) => (
+              <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
             ))}
           </nav>
           <div class="footer-social">
@@ -133,7 +133,7 @@ const themeStyle = theme && {
           });
         }, { rootMargin: '0px 0px -24px 0px' });
         document.querySelectorAll(
-          ':is(#content, .footer-contact) :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible])',
+          ':is(#content, .footer-contact) :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible]), .footer-links:not([data-text-visible])',
         ).forEach(text => textObserver?.observe(text));
         document.documentElement.setAttribute('data-text-motion', '');
         document.documentElement.setAttribute('data-text-ready', '');
