@@ -14,14 +14,14 @@
   font-size: var(--type-display-hero-size);
   line-height: .8;
   letter-spacing: -.04em;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .type-h1 {
   font-size: var(--type-heading-h1-size);
   line-height: 1;
   letter-spacing: -.04em;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .type-h2,
@@ -29,7 +29,7 @@
   font-size: var(--type-heading-h2-size);
   line-height: 1;
   letter-spacing: -.03em;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .type-h3 {
@@ -43,14 +43,14 @@
   font-size: var(--type-body-regular-size);
   line-height: 1.5;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .type-label {
-  font-size: var(--type-label-regular-size);
-  line-height: 1.65;
+  font-size: var(--type-label-size);
+  line-height: 1.4;
   letter-spacing: 0;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .type-overline {

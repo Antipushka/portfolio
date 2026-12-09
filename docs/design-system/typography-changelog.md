@@ -12,5 +12,6 @@
 | TYPO-008 | Finalized one unitless line-height ratio per style across widths. |
 | TYPO-009 | Changed the site family to self-hosted Inter Tight Variable. |
 | TYPO-010 | Deferred font switching. Alternative families remain available for exploration in Figma. |
+| TYPO-011 | Synced the Figma weights for Display / Hero and H1–H2 (600) and Body / Regular (500). Renamed Label / Regular to Label and set it to 14 px, 140% line height and weight 600 across viewports. |
 
 [Final specification](typography.md) · [Pre-migration baseline](typography-baseline.md)

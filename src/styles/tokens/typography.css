@@ -5,7 +5,7 @@
   --type-heading-h2-size: clamp(32px, calc(32px + (100vw - 390px) * 4 / 378), 36px);
   --type-heading-h3-size: 20px;
   --type-body-regular-size: 16px;
-  --type-label-regular-size: 12px;
+  --type-label-size: 14px;
   --type-label-overline-size: 12px;
 }
 

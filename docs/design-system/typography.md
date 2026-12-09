@@ -8,12 +8,12 @@ Inter Tight Variable is the site family. The official Fontsource package supplie
 
 | Figma style | CSS class | Desktop 1440 px | Tablet 768 px | Mobile 390 px | Line height | Tracking | Weight |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Display / Hero | `.type-display-hero` | 84 | 64 | 48 | 0.8 | −0.04em | 400 |
-| Heading / H1 | `.type-h1` | 60 | 48 | 40 | 1 | −0.04em | 400 |
-| Heading / H2 | `.type-h2` | 40 | 36 | 32 | 1 | −0.03em | 400 |
+| Display / Hero | `.type-display-hero` | 84 | 64 | 48 | 0.8 | −0.04em | 600 |
+| Heading / H1 | `.type-h1` | 60 | 48 | 40 | 1 | −0.04em | 600 |
+| Heading / H2 | `.type-h2` | 40 | 36 | 32 | 1 | −0.03em | 600 |
 | Heading / H3 | `.type-h3` | 24 | 20 | 20 | 1.2 | −0.03em | 700 |
-| Body / Regular | `.type-body` | 16 | 16 | 16 | 1.5 | 0 | 400 |
-| Label / Regular | `.type-label` | 12 | 12 | 12 | 1.65 | 0 | 400 |
+| Body / Regular | `.type-body` | 16 | 16 | 16 | 1.5 | 0 | 500 |
+| Label | `.type-label` | 14 | 14 | 14 | 1.4 | 0 | 600 |
 | Label / Overline | `.type-overline` | 12 | 12 | 12 | 1.3 | +0.03em | 700 |
 
 Font sizes are in CSS pixels. Label / Overline uses uppercase. The other styles preserve source casing. Size tokens interpolate linearly between adjacent control widths and hold the end sizes outside the range. The controls use the project's established QA widths and the existing layout breakpoints apply independently.
