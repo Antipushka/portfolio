@@ -1,12 +1,13 @@
 import { projectImage } from './featured-projects';
+import { sectorNames } from './sectors';
 import sports from '../assets/expertise/sports.webp';
 
 export const sectors = [
-  { title: 'Real Estate', image: projectImage('kestrel', 'plan-types') },
-  { title: 'Sports', image: sports },
-  { title: 'Hospitality', image: projectImage('alcove', 'club-page') },
-  { title: 'E-commerce', image: projectImage('morant', 'cart-checkout') },
-  { title: 'Fintech', image: projectImage('kestrel', 'mortgage') },
-  { title: 'SaaS', image: projectImage('alcove', 'mobile-flows') },
-  { title: 'Consulting', image: projectImage('morant', 'about-company') },
+  { title: sectorNames.realEstate, image: projectImage('kestrel', 'plan-types') },
+  { title: sectorNames.sports, image: sports },
+  { title: sectorNames.hospitality, image: projectImage('alcove', 'club-page') },
+  { title: sectorNames.ecommerce, image: projectImage('morant', 'cart-checkout') },
+  { title: sectorNames.fintech, image: projectImage('kestrel', 'mortgage') },
+  { title: sectorNames.saas, image: projectImage('alcove', 'mobile-flows') },
+  { title: sectorNames.consulting, image: projectImage('morant', 'about-company') },
 ];

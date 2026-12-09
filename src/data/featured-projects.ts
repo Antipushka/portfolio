@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { ProjectLinks, ProjectTheme } from './projects';
+import { sectorNames, type SectorName } from './sectors';
 
 interface CaseChapter {
   title: string;
@@ -11,7 +12,7 @@ interface FeaturedProject {
   assetFolder: string;
   coverFrame?: string;
   title: string;
-  sector: string;
+  sector: SectorName;
   year?: number;
   description: string;
   overview: string;
@@ -30,7 +31,7 @@ const projects: FeaturedProject[] = [
     assetFolder: 'kestrel',
     coverFrame: 'laptop-home',
     title: 'Kestrel Residence',
-    sector: 'Real Estate',
+    sector: sectorNames.realEstate,
     year: 2026,
     description: 'A website and visual identity for a residential building in Warsaw’s Wola district.',
     overview: 'A website for a 24-storey residence in Warsaw’s Wola district. Buyers move from apartment search and façade selection to the floor plan of a specific home.',
@@ -80,7 +81,7 @@ const projects: FeaturedProject[] = [
     slug: 'alcove',
     assetFolder: 'alcove',
     title: 'Alcove',
-    sector: 'Hospitality & Workspaces',
+    sector: sectorNames.hospitality,
     year: 2026,
     description: 'A brand and digital experience for a network of private workspace clubs.',
     overview: 'Alcove brings private workspaces together across London, New York, Dubai, Lisbon, Singapore and Tokyo. The brand and website present each club through its rooms, service and membership experience.',
@@ -129,7 +130,7 @@ const projects: FeaturedProject[] = [
     slug: 'fara',
     assetFolder: 'fara',
     title: 'Fara',
-    sector: 'Real Estate',
+    sector: sectorNames.realEstate,
     year: 2026,
     description: 'A visual identity and property-search platform for a residential developer in Barcelona and on the coast.',
     overview: 'Fara brings city residences and coastal developments into one catalogue. The site lets buyers move from a portfolio of projects to a building, a floor and a specific apartment.',
@@ -178,7 +179,7 @@ const projects: FeaturedProject[] = [
     slug: 'morant',
     assetFolder: 'morant',
     title: 'Morant®',
-    sector: 'B2B E-commerce',
+    sector: sectorNames.ecommerce,
     description: 'An industrial identity, corporate website and B2B ordering experience for a sandwich-panel manufacturer.',
     overview: 'Morant manufactures sandwich panels in Elektrostal. The site brings the factory, its products and completed projects together with a way to order directly from the manufacturer.',
     challenge: 'Help contractors select panels for a specific job, find evidence of the manufacturer’s work and place a business order online.',

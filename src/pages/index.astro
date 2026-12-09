@@ -36,9 +36,9 @@ const metadata = {
           <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
           <span class="work-meta">
             <span class="type-h3">{project.title}</span>
-            <span class="work-info type-label">
-              <span class="work-sector">{project.sector}</span>
-              {project.year && <span class="work-year">{project.year}</span>}
+            <span class="work-info">
+              <span class="work-sector type-h3">{project.sector}</span>
+              {project.year && <span class="work-year type-label">{project.year}</span>}
             </span>
           </span>
         </a>
