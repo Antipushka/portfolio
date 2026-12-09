@@ -41,23 +41,21 @@ rows.push(['Role', project.role]);
     </CaseDetails>
     {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
       <section class="case-gallery project-case-gallery" aria-label={chapter.title}>
-        {chapter.images.map(({ image, alt, video }, imageIndex) => {
-          const wide = imageIndex === 0 || (chapter.images.length % 2 === 0 && imageIndex === chapter.images.length - 1);
-          return (
-            <figure class:list={{ 'gallery-wide': wide }}>
-              {video ? (
-                <video controls playsinline preload="none" poster={image.src} width={image.width} height={image.height} aria-label={alt}>
-                  <source src={video} type="video/mp4" />
-                </video>
-              ) : <Image quality={93} format="webp"
-                src={image}
-                alt={alt}
-                widths={[480, 800, 1200, 1920]}
-                sizes={wide ? '100vw' : '(max-width: 680px) 100vw, 50vw'}
-              />}
-            </figure>
-          );
-        })}
+        {chapter.images.map(({ image, alt, video }) => (
+          <figure>
+            {video ? (
+              <video muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback
+                poster={image.src} width={image.width} height={image.height} aria-label={alt}>
+                <source src={video} type="video/mp4" />
+              </video>
+            ) : <Image quality={93} format="webp"
+              src={image}
+              alt={alt}
+              widths={[480, 800, 1200, 1920]}
+              sizes="100vw"
+            />}
+          </figure>
+        ))}
       </section>
     ))}
     <section class="case-details type-label" aria-labelledby="case-approach-title">
@@ -73,7 +71,34 @@ rows.push(['Role', project.role]);
 <style>
   .project-case-cover { display: block; width: 100%; height: auto; }
   .project-case-gallery + .project-case-gallery { margin-block-start: var(--gutter); }
-  .project-case-gallery figure { align-self: center; }
-  .project-case-gallery figure img { aspect-ratio: auto; object-fit: contain; }
-  .project-case-gallery video { display: block; width: 100%; height: auto; }
+  .project-case-gallery video { pointer-events: none; }
 </style>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!(target instanceof HTMLVideoElement)) continue;
+      if (isIntersecting && !reducedMotion.matches) {
+        void target.play().catch(() => {});
+      } else {
+        target.pause();
+      }
+    }
+  });
+
+  function stopGalleryVideos() {
+    observer.disconnect();
+    document.querySelectorAll<HTMLVideoElement>('.project-case-gallery video').forEach((video) => video.pause());
+  }
+
+  function observeGalleryVideos() {
+    stopGalleryVideos();
+    if (reducedMotion.matches) return;
+    document.querySelectorAll('.project-case-gallery video').forEach((video) => observer.observe(video));
+  }
+
+  document.addEventListener('astro:before-swap', stopGalleryVideos);
+  document.addEventListener('astro:page-load', observeGalleryVideos);
+  reducedMotion.addEventListener('change', observeGalleryVideos);
+</script>
