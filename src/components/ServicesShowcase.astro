@@ -63,7 +63,7 @@ const { services } = Astro.props;
       flex: 0 0 var(--service-width);
       padding: .25em 0;
       text-align: start;
-      opacity: calc(.48 + .52 * var(--service-weight));
+      color: color-mix(in srgb, var(--muted), var(--ink) calc(100% * var(--service-weight)));
     }
     .service-panels { grid-row: 4; display: grid; }
     .service-panel {

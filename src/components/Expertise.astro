@@ -42,13 +42,12 @@ import { sectors } from '../data/expertise';
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--ink);
+    color: var(--muted);
     cursor: pointer;
-    opacity: .4;
     text-align: start;
-    transition: opacity 200ms ease;
+    transition: color 200ms ease;
   }
-  button[aria-pressed="true"], button:focus-visible { opacity: 1; }
+  button[aria-pressed="true"], button:focus-visible { color: var(--ink); }
 
   .expertise-media {
     position: absolute;

@@ -129,6 +129,11 @@ const figures = [
   .about-figures li:first-child { padding-block-start: 0; }
   .about-figures li:last-child { padding-block-end: 0; }
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    .about-services:has(services-showcase[data-ready]) > h2 {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + 1rem);
+      z-index: 1;
+    }
     .about-services:has(services-showcase[data-ready]) .service-list {
       position: absolute;
       inline-size: 1px;
