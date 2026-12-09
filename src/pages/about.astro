@@ -4,16 +4,12 @@ import Expertise from '../components/Expertise.astro';
 import FloatingShots from '../components/FloatingShots.astro';
 import PortraitHero from '../components/PortraitHero.astro';
 import Portfolio from '../layouts/Portfolio.astro';
-import { sectors } from '../data/expertise';
-import { featuredProjects } from '../data/featured-projects';
-import { notes } from '../data/journal';
-import { shots } from '../data/shots';
 
 const figures = [
-  { value: featuredProjects.length, caption: 'Selected case studies in Works.' },
-  { value: sectors.length, caption: 'Sectors in my design practice.' },
-  { value: shots.length, caption: 'Interface studies and design details in Shots.' },
-  { value: notes.length, caption: 'Essays on design and the creative process in Journal.' },
+  { value: '5+', caption: 'Years of experience in digital design.' },
+  { value: '50+', caption: 'Projects across websites, digital products and visual identities.' },
+  { value: '10+', caption: 'Industries I’ve designed for.' },
+  { value: '1,000+', caption: 'Nerve cells sacrificed to the pixel grid.' },
 ];
 ---
 <Portfolio title="About · AD²" description="Dmitriy Antipin, independent Senior UI/UX Designer and Art Director.">
@@ -33,7 +29,7 @@ const figures = [
   <Expertise />
   <FloatingShots />
   <section class="about-figures" aria-labelledby="about-figures-title">
-    <h2 id="about-figures-title" class="visually-hidden">The portfolio in numbers</h2>
+    <h2 id="about-figures-title" class="visually-hidden">My experience in numbers</h2>
     <ul>
       {figures.map(({ value, caption }) => (
         <li data-divider="top">
