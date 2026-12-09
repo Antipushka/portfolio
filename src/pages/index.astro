@@ -6,7 +6,7 @@ import FloatingShots from '../components/FloatingShots.astro';
 import Expertise from '../components/Expertise.astro';
 import JournalCarousel from '../components/JournalCarousel.astro';
 import { notes } from '../data/journal';
-import { featuredProjects } from '../data/featured-projects';
+import { catalogueOrder } from '../data/featured-projects';
 
 
 const metadata = {
@@ -30,7 +30,7 @@ const metadata = {
   <section id="work" class="work" aria-labelledby="work-title">
     <h2 id="work-title" class="visually-hidden">Selected Works</h2>
     <work-presentation>
-      {featuredProjects.map((project, index) => (
+      {catalogueOrder.map((project, index) => (
         <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
           <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
           <span class="work-meta">

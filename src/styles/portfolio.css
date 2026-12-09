@@ -268,6 +268,15 @@ work-presentation {
 work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-image { opacity: .6; }
 work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-meta { opacity: 0; }
 
+@supports (mix-blend-mode: difference) {
+  @media (prefers-contrast: no-preference) and (forced-colors: none) {
+    .site-header, .work-meta { mix-blend-mode: difference; color: #fff; }
+  }
+  @media (max-width: 1199px) {
+    .site-header:has(.site-menu[open]) { mix-blend-mode: normal; color: var(--ink); }
+  }
+}
+
 .case-header {
   display: grid;
   grid-template-columns: var(--columns);

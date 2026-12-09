@@ -337,3 +337,10 @@ export const portfolioProjects = [...projects, ...catalogueProjects].map((projec
 }));
 
 export const featuredProjects = portfolioProjects.slice(0, projects.length);
+
+const middle = Math.ceil(featuredProjects.length / 2);
+export const catalogueOrder = [
+  ...featuredProjects.slice(0, middle),
+  ...portfolioProjects.slice(featuredProjects.length),
+  ...featuredProjects.slice(middle),
+];
