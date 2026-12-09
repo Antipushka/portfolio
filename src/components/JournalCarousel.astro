@@ -30,11 +30,21 @@ const titleId = `${id}-title`;
   </ul>
 </section>
 
+<style>
+  .journal-list { scrollbar-width: none; }
+  .journal-list::-webkit-scrollbar { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .journal-list > li:not(:focus-within) { opacity: var(--journal-card-opacity, 1); }
+  }
+</style>
+
 <script>
   class JournalControls extends HTMLElement {
     connectedCallback() {
       const list = this.closest('.journal')?.querySelector<HTMLUListElement>('.journal-list');
-      const card = list?.firstElementChild;
+      const cards = Array.from(list?.querySelectorAll<HTMLLIElement>(':scope > li') ?? []);
+      const [card] = cards;
       if (!list || !card) return;
 
       const previous = this.querySelector<HTMLButtonElement>('[data-direction="-1"]');
@@ -49,6 +59,15 @@ const titleId = `${id}-title`;
         this.hidden = max < 2;
         previous.disabled = list.scrollLeft < 2;
         next.disabled = list.scrollLeft > max - 2;
+
+        const { left, right } = list.getBoundingClientRect();
+        const opacity = cards.map((item) => {
+          const bounds = item.getBoundingClientRect();
+          const visible = Math.max(0, Math.min(bounds.right, right) - Math.max(bounds.left, left));
+          const progress = Math.min(1, visible / Math.max(1, bounds.width * 0.95));
+          return 0.35 + 0.65 * progress;
+        });
+        cards.forEach((item, index) => item.style.setProperty('--journal-card-opacity', String(opacity[index])));
       };
       const move = (direction: number) => {
         const gap = parseFloat(getComputedStyle(list).columnGap);
