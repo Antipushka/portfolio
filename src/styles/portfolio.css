@@ -11,8 +11,7 @@
   --gutter: 20px;
   --columns: 7fr 5fr;
   --header-height: 48px;
-  --heading-weight: 500;
-  --section-heading-weight: 400;
+  --display-heading-weight: 500;
   --footer-group-gap: clamp(2.5rem, 7.5dvh, 6rem);
   --motion: 1500ms;
   --ease: cubic-bezier(.76, 0, .24, 1);
@@ -25,7 +24,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, p { margin: 0; }
-:where(h1, h2, h3, h4, h5, h6) { font-weight: var(--heading-weight); }
 a { color: inherit; text-underline-offset: .25em; }
 :where(a, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
@@ -178,7 +176,7 @@ html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: 
 }
 
 .intro h1, .case-header h1, .case-index {
-  font-weight: var(--heading-weight);
+  font-weight: var(--display-heading-weight);
   letter-spacing: -.065em;
 }
 
@@ -223,7 +221,7 @@ work-presentation { display: block; --work-pin: 400px; }
   align-items: start;
   padding-inline: var(--gutter);
   font-size: 25px;
-  font-weight: var(--heading-weight);
+  font-weight: 650;
   line-height: 1;
   letter-spacing: -.045em;
   transition: opacity 320ms ease;
@@ -245,7 +243,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 }
 .cover-address {
   font-size: clamp(3rem, 10vw, 9.5rem);
-  font-weight: var(--heading-weight);
+  font-weight: var(--display-heading-weight);
   line-height: .82;
   letter-spacing: -.09em;
 }
@@ -321,10 +319,9 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   letter-spacing: .025em;
   color: var(--muted);
 }
-h2.section-label { font-weight: var(--heading-weight); }
 .editorial-title {
   font-size: clamp(2.5rem, 4.17vw, 3.75rem);
-  font-weight: var(--heading-weight);
+  font-weight: var(--display-heading-weight);
   line-height: 1;
   letter-spacing: -.065em;
 }
@@ -338,7 +335,7 @@ h2.section-label { font-weight: var(--heading-weight); }
 }
 .block-heading {
   font-size: 14px;
-  font-weight: var(--section-heading-weight);
+  font-weight: 500;
   line-height: 1;
   letter-spacing: normal;
 }
@@ -346,7 +343,7 @@ h2.section-label { font-weight: var(--heading-weight); }
 .ethos-text > p:first-child {
   max-width: 600px;
   font-size: 40px;
-  font-weight: var(--heading-weight);
+  font-weight: var(--display-heading-weight);
   line-height: 1;
   letter-spacing: -.05em;
 }
@@ -458,7 +455,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .footer-contact h2 {
   color: var(--ink);
   font-size: clamp(20px, 2vw, 25px);
-  font-weight: var(--heading-weight);
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -.04em;
 }
@@ -531,7 +528,6 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   font-weight: 400;
   text-transform: uppercase;
 }
-h2.case-detail-label { font-weight: 300; }
 
 .case-details dd p { max-inline-size: 60ch; }
 .case-details dd p + p { margin-block-start: 12px; }
