@@ -43,7 +43,7 @@ const email = 'hello@ad2.design';
         </div>
       </form>
     </section>
-    <section aria-labelledby="enquiries-title">
+    <section class="contact-enquiries" aria-labelledby="enquiries-title">
       <h2 id="enquiries-title">Get in touch</h2>
       <p>Project Inquiries</p>
       <a href={`mailto:${email}`}>{email}</a>
@@ -69,7 +69,8 @@ const email = 'hello@ad2.design';
   .contact-details {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    padding: clamp(56px, 6.5vw, 94px) var(--gutter) clamp(80px, 10vw, 144px);
+    row-gap: clamp(88px, 10dvh, 120px);
+    padding: clamp(56px, 6.5vw, 94px) var(--gutter) clamp(72px, 8vw, 88px);
   }
   .contact-details h2 {
     font-size: clamp(20px, 2vw, 25px);
@@ -107,15 +108,17 @@ const email = 'hello@ad2.design';
   .contact-submit button { padding: 0; cursor: pointer; }
   .contact-submit button:hover { text-decoration: underline; }
   .contact-submit p { margin-block-start: 8px; font-size: .875rem; color: var(--muted); }
-  .contact-details section:last-child p { margin-block: 34px 8px; color: var(--muted); }
-  .contact-details section:last-child a { text-decoration: none; }
-  .contact-details section:last-child a:hover { text-decoration: underline; }
+  .contact-enquiries { grid-area: 2 / 2; }
+  .contact-enquiries p { margin-block: 34px 8px; color: var(--muted); }
+  .contact-enquiries a { text-decoration: none; }
+  .contact-enquiries a:hover { text-decoration: underline; }
 
   @media (max-width: 809px) {
     .contact-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
     .contact-hero h1 { font-size: clamp(2rem, 9.5vw, 2.5rem); text-wrap: balance; }
     .contact-portrait { height: 75svh; }
-    .contact-details { grid-template-columns: minmax(0, 1fr); row-gap: clamp(80px, 16vw, 105px); }
+    .contact-details { grid-template-columns: minmax(0, 1fr); }
+    .contact-enquiries { grid-column: 1; }
     .contact-details form { width: 100%; }
   }
 </style>
