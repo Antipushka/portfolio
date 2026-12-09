@@ -71,23 +71,25 @@ const themeStyle = theme && {
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="wordmark type-label" href="/" aria-label="AD squared, home">AD²</a>
-      <details class="site-menu">
-        <summary class="type-label"><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
-        <div class="site-menu-panel">
-          <nav class="type-h1" aria-label="Main navigation">
-            {navigation.map(({ label, href }) => (
-              <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
-            ))}
-          </nav>
-          <section class="menu-social" aria-labelledby="menu-social-title" data-divider="top">
-            <h2 class="section-label type-overline" id="menu-social-title">Social</h2>
-            <SocialLinks />
-          </section>
-          <SiteCredits {currentPath} />
-        </div>
-      </details>
-      {theme ? <span class="site-status type-label" data-progress aria-hidden="true">0%</span>
-        : <span class="site-status type-label">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
+      <div class="site-header-controls">
+        <details class="site-menu type-label">
+          <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
+          <div class="site-menu-panel">
+            <nav class="type-h1" aria-label="Main navigation">
+              {navigation.map(({ label, href }) => (
+                <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+              ))}
+            </nav>
+            <section class="menu-social type-body" aria-labelledby="menu-social-title" data-divider="top">
+              <h2 class="section-label type-overline" id="menu-social-title">Social</h2>
+              <SocialLinks />
+            </section>
+            <SiteCredits {currentPath} />
+          </div>
+        </details>
+        {theme ? <span class="site-status type-label" data-progress aria-hidden="true">0%</span>
+          : <span class="site-status type-label">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
+      </div>
     </header>
     <main id="content" tabindex="-1">
       <slot />
@@ -115,6 +117,7 @@ const themeStyle = theme && {
       </div>
     </footer>
     <script>
+      const mobileMenu = matchMedia('(max-width: 1199px)');
       let returningToWork = false;
       let dividerObserver: IntersectionObserver | undefined;
       let textObserver: IntersectionObserver | undefined;
@@ -181,9 +184,12 @@ const themeStyle = theme && {
         const menu = event.target;
         if (!(menu instanceof HTMLDetailsElement) || !menu.matches('.site-menu')) return;
         document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link').forEach((element) => {
-          element.inert = menu.open;
+          element.inert = menu.open && mobileMenu.matches;
         });
       }, true);
+      mobileMenu.addEventListener('change', () => {
+        closeMenu(Boolean(document.activeElement?.closest('.site-menu')));
+      });
       document.addEventListener('click', (event) => {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('.site-menu a');

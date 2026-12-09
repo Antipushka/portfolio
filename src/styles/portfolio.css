@@ -110,7 +110,14 @@ a { color: inherit; text-underline-offset: .25em; }
 
 .site-header :is(.wordmark, summary, .site-menu-panel) { pointer-events: auto; }
 .wordmark { width: fit-content; text-decoration: none; }
-.site-menu { grid-area: 1 / 2; display: flex; align-items: center; gap: 12px; }
+.site-header-controls {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-menu { display: flex; align-items: center; gap: 12px; }
 .site-menu summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
 .site-menu summary::-webkit-details-marker { display: none; }
 .menu-close, .site-menu[open] .menu-open { display: none; }
@@ -155,13 +162,36 @@ a { color: inherit; text-underline-offset: .25em; }
   list-style: none;
 }
 .site-menu-panel .footer-meta { color: var(--muted); }
-html:has(.site-menu[open]) { overflow: hidden; }
-html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
+.site-status { white-space: nowrap; }
 
-.site-status {
-  grid-area: 1 / 2;
-  justify-self: end;
-  pointer-events: none;
+@media (min-width: 1200px) {
+  .site-menu[open] .site-menu-panel {
+    position: static;
+    z-index: auto;
+    display: block;
+    block-size: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    animation: inline-menu-reveal 260ms ease-out both;
+  }
+  .site-menu-panel::before,
+  .site-menu-panel :is(.menu-social, .footer-meta) { display: none; }
+  .site-menu nav {
+    display: flex;
+    gap: clamp(8px, 1vw, 16px);
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: nowrap;
+  }
+  .site-menu nav a { min-block-size: 44px; }
+  .site-menu nav a[aria-current="page"] { text-decoration: underline; }
+}
+
+@keyframes inline-menu-reveal {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: none; }
 }
 
 .intro {
@@ -247,6 +277,8 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   :root { --gutter: 15px; }
   .site-header { display: flex; justify-content: space-between; }
   .site-status, .explore { display: none; }
+  html:has(.site-menu[open]) { overflow: hidden; }
+  html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
   .intro { grid-template-columns: 1fr; gap: 12px; }
   .intro p { max-inline-size: 36ch; }
   .intro-break { display: none; }
