@@ -15,7 +15,7 @@ contentImage: "designing-with-intelligence-detail.webp"
 contentAlt: "Close-up of the points and reflections on the black surface"
 coverArtDirection: "Abstract generative 3D sculpture combining organic and computational forms; no robots or circuit boards."
 contentArtDirection: "Detail of a generative sculptural experiment."
-relatedArticles: ["digital-spaces-real-experiences", "designing-for-the-game"]
+relatedArticles: ["digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens", "beyond-the-interface"]
 ---
 
 Artificial intelligence is changing the way digital experiences are created. Tasks that once required hours of manual work can now be explored within minutes, opening new possibilities for research, visual experimentation, and development.

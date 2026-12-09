@@ -33,6 +33,10 @@ const titleId = `${id}-title`;
 <style>
   .journal-list { scrollbar-width: none; }
   .journal-list::-webkit-scrollbar { display: none; }
+  .journal-list > li:nth-child(4n + 1) { --journal-cover-ratio: 6 / 7; }
+  .journal-list > li:nth-child(4n + 2) { --journal-cover-ratio: 3 / 2; }
+  .journal-list > li:nth-child(4n + 3) { --journal-cover-ratio: 1; }
+  .journal-list > li:nth-child(4n) { --journal-cover-ratio: 5 / 4; }
 
   @media (prefers-reduced-motion: no-preference) {
     .journal-list > li:not(:focus-within) { opacity: var(--journal-card-opacity, 1); }

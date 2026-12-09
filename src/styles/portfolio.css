@@ -3,10 +3,9 @@
   --paper: #000;
   --ink: #fff;
   --muted: rgb(255 255 255 / 48%);
-  --line: rgb(255 255 255 / 16%);
+  --line: rgb(255 255 255 / 12%);
   --focus: var(--ink);
   --accent: var(--ink);
-  --cover: rgb(255 255 255 / 14%);
   --gutter: 20px;
   --columns: 7fr 5fr;
   --header-height: 48px;
@@ -400,9 +399,6 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 }
 .journal-list li { position: relative; min-width: 0; scroll-snap-align: start; }
 .journal-list img { width: 100%; height: auto; aspect-ratio: var(--journal-cover-ratio, 7 / 5); object-fit: cover; display: block; }
-.journal .journal-list li:nth-child(3n + 1) { --journal-cover-ratio: 6 / 7; }
-.journal .journal-list li:nth-child(3n + 2) { --journal-cover-ratio: 3 / 2; }
-.journal .journal-list li:nth-child(3n) { --journal-cover-ratio: 1; }
 @media (min-width: 1025px) {
   .journal .journal-list { grid-auto-columns: calc((100% - 3 * var(--gutter)) / 4); }
 }

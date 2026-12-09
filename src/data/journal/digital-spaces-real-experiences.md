@@ -15,7 +15,7 @@ contentImage: "digital-spaces-real-experiences-detail.webp"
 contentAlt: "Circular opening and a slender column beneath the pavilion roof"
 coverArtDirection: "Contemporary premium residence, natural materials, architectural perspective. Existing Kestrel Residence assets may be suitable."
 contentArtDirection: "Architectural material or interior detail."
-relatedArticles: ["designing-for-the-game", "systems-over-screens"]
+relatedArticles: ["designing-for-the-game", "systems-over-screens", "beyond-the-interface", "the-art-of-simplicity"]
 ---
 
 Architecture is experienced through more than its physical form. Materials, proportions, light, and movement all contribute to the way a space makes us feel. Translating these qualities into a digital experience presents a unique creative challenge.

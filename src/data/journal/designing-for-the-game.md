@@ -15,7 +15,7 @@ contentImage: "designing-for-the-game-detail.webp"
 contentAlt: "Detail of the stadium seating and a person in yellow on the steps"
 coverArtDirection: "Atmospheric football stadium, floodlights, scale and dramatic perspective."
 contentArtDirection: "Football pitch detail or dynamic sports editorial photograph."
-relatedArticles: ["systems-over-screens", "beyond-the-interface"]
+relatedArticles: ["systems-over-screens", "beyond-the-interface", "the-art-of-simplicity", "designing-with-intelligence"]
 ---
 
 Sport creates a connection between people that goes far beyond the game itself. It brings together identity, emotion, tradition, and a shared sense of belonging. Digital experiences have become an important part of maintaining that connection.

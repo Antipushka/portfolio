@@ -15,7 +15,7 @@ contentImage: "the-art-of-simplicity-detail.webp"
 contentAlt: "Close-up of the ceramic vessels showing their curves and speckled texture"
 coverArtDirection: "Minimal sculptural still life, negative space, neutral palette, soft light."
 contentArtDirection: "Close-up of a restrained sculptural composition."
-relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences"]
+relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens"]
 ---
 
 In a digital environment where everything competes for attention, simplicity can be one of the most powerful forms of expression. It creates space for ideas, gives content a clear voice, and allows the essential elements of an experience to stand out.

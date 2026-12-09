@@ -15,7 +15,7 @@ contentImage: "systems-over-screens-detail.webp"
 contentAlt: "Close-up of the triangular roof grid as it bends into the circular opening"
 coverArtDirection: "Modular graphic composition, Swiss modernist typography, geometric grids."
 contentArtDirection: "Close-up of a modular grid or systematic graphic pattern."
-relatedArticles: ["beyond-the-interface", "the-art-of-simplicity"]
+relatedArticles: ["beyond-the-interface", "the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences"]
 ---
 
 A digital product is rarely defined by a single screen. It is a collection of connected experiences that evolves as businesses grow, audiences change, and new requirements emerge. Designing each interface in isolation makes that evolution increasingly difficult.

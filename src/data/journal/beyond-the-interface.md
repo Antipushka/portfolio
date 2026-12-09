@@ -15,7 +15,7 @@ contentImage: "beyond-the-interface-detail.webp"
 contentAlt: "Close-up of the curved edges and shadows between concrete layers"
 coverArtDirection: "Abstract concrete architecture, geometric forms, strong light and shadow."
 contentArtDirection: "Architectural detail emphasizing underlying structure."
-relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence"]
+relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game"]
 ---
 
 Design is often judged by what we see on the screen. Typography, composition, imagery, and interaction all contribute to the final impression. But the most important design decisions are often the ones that remain invisible.
