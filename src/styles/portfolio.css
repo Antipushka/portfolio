@@ -139,11 +139,17 @@ a { color: inherit; text-underline-offset: .25em; }
   flex: 0 1 clamp(1rem, 5dvh, 3rem);
   min-block-size: 1rem;
 }
+.site-menu-panel::after {
+  content: "";
+  /* Match the footer gap when it fits, then shrink before shifting Social up. */
+  flex: 0 1 var(--menu-social-gap, var(--footer-group-gap));
+  min-block-size: 1.25rem;
+}
 .site-menu[open] .site-menu-panel { display: flex; animation: menu-reveal 420ms var(--ease) both; }
 .site-menu nav {
   display: grid;
   justify-items: start;
-  margin-block-end: 1rem;
+  margin-block-end: var(--footer-group-gap);
 }
 .site-menu nav a { display: inline-flex; min-block-size: max(2.5rem, 1.1em); align-items: center; }
 .site-menu-panel a { text-decoration: none; }
@@ -161,7 +167,7 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 .menu-social {
   max-inline-size: 32rem;
-  margin-block: auto var(--menu-social-gap, var(--footer-group-gap));
+  margin-block-start: auto;
   padding-block-start: 1rem;
 }
 .menu-social h2 { margin-block-end: .75rem; }
@@ -172,7 +178,7 @@ a { color: inherit; text-underline-offset: .25em; }
   padding: 0;
   list-style: none;
 }
-.site-menu-panel .footer-meta { color: var(--muted); }
+.site-menu-panel .footer-meta { order: 1; color: var(--muted); }
 .site-status { white-space: nowrap; }
 
 @media (min-width: 1200px) {
@@ -187,6 +193,7 @@ a { color: inherit; text-underline-offset: .25em; }
     animation: none;
   }
   .site-menu-panel::before,
+  .site-menu-panel::after,
   .site-menu-panel :is(.menu-social, .footer-meta) { display: none; }
   .site-menu nav {
     display: flex;

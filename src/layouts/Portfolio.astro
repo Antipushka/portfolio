@@ -163,6 +163,7 @@ const themeStyle = theme && {
       }
 
       function matchMenuSocialGap() {
+        if (!mobileMenu.matches) return;
         const panel = document.querySelector<HTMLElement>('.site-menu-panel');
         if (!panel) return;
         const social = document.querySelector('.footer-social ul');
@@ -231,6 +232,7 @@ const themeStyle = theme && {
       document.addEventListener('toggle', (event) => {
         const menu = event.target;
         if (!(menu instanceof HTMLDetailsElement) || !menu.matches('.site-menu')) return;
+        if (menu.open) matchMenuSocialGap();
         document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link').forEach((element) => {
           element.inert = menu.open && mobileMenu.matches;
         });
