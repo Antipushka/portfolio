@@ -13,6 +13,7 @@
   --header-height: 48px;
   --display-heading-weight: 500;
   --footer-group-gap: clamp(2.5rem, 7.5dvh, 6rem);
+  --footer-bottom-space: max(2rem, env(safe-area-inset-bottom));
   --motion: 1500ms;
   --ease: cubic-bezier(.76, 0, .24, 1);
   background: var(--paper);
@@ -126,11 +127,11 @@ a { color: inherit; text-underline-offset: .25em; }
   flex-direction: column;
   gap: var(--footer-group-gap);
   block-size: 100dvh;
-  padding: calc(var(--header-height) + clamp(1rem, 5dvh, 3rem)) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  padding: calc(var(--header-height) + clamp(1rem, 5dvh, 3rem)) var(--gutter) var(--footer-bottom-space);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
-  font-weight: 500;
+  font-weight: normal;
   letter-spacing: normal;
 }
 .site-menu[open] .site-menu-panel { display: flex; animation: menu-reveal 420ms var(--ease) both; }
@@ -138,20 +139,20 @@ a { color: inherit; text-underline-offset: .25em; }
   display: grid;
   justify-items: start;
   font-size: clamp(1.75rem, 6dvh, 3.75rem);
-  font-weight: 600;
+  font-weight: var(--display-heading-weight);
   line-height: 1.1;
   letter-spacing: -.055em;
 }
 .site-menu nav a { display: inline-flex; min-block-size: max(2.5rem, 1.1em); align-items: center; }
 .site-menu-panel a { text-decoration: none; }
 .site-menu-panel a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
-.menu-social { max-inline-size: 32rem; }
+.menu-social { max-inline-size: 32rem; padding-block-start: 1rem; }
 .menu-social h2 { margin-block-end: .75rem; }
 .menu-social ul {
   display: grid;
   gap: .375rem;
   margin: 0;
-  padding: 1rem 0 0;
+  padding: 0;
   list-style: none;
   font-size: 1rem;
 }
@@ -468,7 +469,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   grid-template-rows: auto 1fr auto;
   align-items: start;
   row-gap: var(--footer-group-gap);
-  padding-block: clamp(2rem, 5dvh, 4rem) max(2rem, env(safe-area-inset-bottom));
+  padding-block: clamp(2rem, 5dvh, 4rem) var(--footer-bottom-space);
 }
 .footer-navigation > .wordmark { grid-column: 1 / -1; }
 .footer-links { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--gutter); color: var(--ink); }

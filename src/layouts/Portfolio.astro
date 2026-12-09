@@ -76,9 +76,9 @@ const themeStyle = theme && {
               <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
             ))}
           </nav>
-          <section class="menu-social" aria-labelledby="menu-social-title">
+          <section class="menu-social" aria-labelledby="menu-social-title" data-divider="top">
             <h2 class="section-label" id="menu-social-title">Social</h2>
-            <div data-divider="top"><SocialLinks /></div>
+            <SocialLinks />
           </section>
           <SiteCredits {currentPath} />
         </div>
