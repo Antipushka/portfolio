@@ -62,7 +62,9 @@ const figures = [
     </div>
   </section>
   <section class="about-services" aria-labelledby="about-services-title">
-    <h2 id="about-services-title" class="type-label">Services</h2>
+    <ServicesShowcase {services}>
+      <h2 id="about-services-title" class="service-heading type-label">Services</h2>
+    </ServicesShowcase>
     <ul class="service-list">
       {services.map(({ title, description }) => (
         <li data-divider="top">
@@ -71,7 +73,6 @@ const figures = [
         </li>
       ))}
     </ul>
-    <ServicesShowcase {services} />
   </section>
   <Expertise />
   <section class="about-figures" aria-labelledby="about-figures-title" data-divider="inset">
@@ -129,11 +130,6 @@ const figures = [
   .about-figures li:first-child { padding-block-start: 0; }
   .about-figures li:last-child { padding-block-end: 0; }
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-    .about-services:has(services-showcase[data-ready]) > h2 {
-      position: sticky;
-      inset-block-start: calc(var(--header-height) + 1rem);
-      z-index: 1;
-    }
     .about-services:has(services-showcase[data-ready]) .service-list {
       position: absolute;
       inline-size: 1px;

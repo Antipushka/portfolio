@@ -8,14 +8,15 @@ interface Props {
 
 const { services } = Astro.props;
 ---
-<services-showcase aria-hidden="true" style={{ '--service-count': services.length }}>
+<services-showcase style={{ '--service-count': services.length }}>
   <div class="service-stage">
-    <div class="service-track">
+    <slot />
+    <div class="service-track" aria-hidden="true">
       {services.map(({ title }, index) => (
         <span class="service-item type-h1" style={{ '--service-index': index }}>{title}</span>
       ))}
     </div>
-    <div class="service-panels">
+    <div class="service-panels" aria-hidden="true">
       {services.map(({ image, description }, index) => (
         <div class="service-item service-panel" style={{ '--service-index': index }}>
           <Image src={image} alt="" widths={[360, 600, 900]} sizes="(min-width: 1200px) 23vw, 360px" />
@@ -27,7 +28,8 @@ const { services } = Astro.props;
 </services-showcase>
 
 <style>
-  services-showcase { display: none; }
+  services-showcase, .service-stage { display: contents; }
+  .service-track, .service-panels { display: none; }
 
   @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
     services-showcase[data-ready] {
@@ -38,7 +40,7 @@ const { services } = Astro.props;
       display: block;
       min-block-size: calc(var(--stage-height) + (var(--service-count) - 1) * var(--service-step));
     }
-    .service-stage {
+    services-showcase[data-ready] .service-stage {
       --editorial-offset: calc((100% + var(--gutter)) / 4);
       position: sticky;
       inset-block-start: var(--header-height);
@@ -49,7 +51,12 @@ const { services } = Astro.props;
       padding-block: 1rem;
       overflow: clip;
     }
-    .service-track {
+    services-showcase[data-ready] :global(.service-heading) {
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-start: 0;
+    }
+    services-showcase[data-ready] .service-track {
       grid-row: 2;
       display: flex;
       padding-inline-start: var(--editorial-offset);
@@ -65,7 +72,7 @@ const { services } = Astro.props;
       text-align: start;
       color: color-mix(in srgb, var(--muted), var(--ink) calc(100% * var(--service-weight)));
     }
-    .service-panels { grid-row: 4; display: grid; }
+    services-showcase[data-ready] .service-panels { grid-row: 4; display: grid; }
     .service-panel {
       grid-area: 1 / 1;
       display: grid;
