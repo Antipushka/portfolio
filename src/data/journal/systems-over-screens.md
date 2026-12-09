@@ -12,7 +12,7 @@ seoDescription: "Why designing connected systems rather than isolated interfaces
 coverImage: "systems-over-screens-cover.webp"
 coverAlt: "Triangular glass-and-steel roof curving inward around a circular opening"
 contentImage: "systems-over-screens-detail.webp"
-contentAlt: "Close-up of the triangular roof grid as it bends into the circular opening"
+contentAlt: "Repeating concrete panels framing an opening to the sky"
 coverArtDirection: "Modular graphic composition, Swiss modernist typography, geometric grids."
 contentArtDirection: "Close-up of a modular grid or systematic graphic pattern."
 relatedArticles: ["beyond-the-interface", "the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences"]

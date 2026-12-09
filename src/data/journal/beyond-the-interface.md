@@ -12,7 +12,7 @@ seoDescription: "Why meaningful digital design starts with understanding the bus
 coverImage: "beyond-the-interface-cover.webp"
 coverAlt: "Layered concrete forms in black and white"
 contentImage: "beyond-the-interface-detail.webp"
-contentAlt: "Close-up of the curved edges and shadows between concrete layers"
+contentAlt: "Curved glass roof crossed by a black triangular lattice"
 coverArtDirection: "Abstract concrete architecture, geometric forms, strong light and shadow."
 contentArtDirection: "Architectural detail emphasizing underlying structure."
 relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game"]

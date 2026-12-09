@@ -12,7 +12,7 @@ seoDescription: "How artificial intelligence is changing the creative process, e
 coverImage: "designing-with-intelligence-cover.webp"
 coverAlt: "Reflective black sculptural form with sharply pointed ridges"
 contentImage: "designing-with-intelligence-detail.webp"
-contentAlt: "Close-up of the points and reflections on the black surface"
+contentAlt: "Glossy black spikes catching the light against a blurred blue-grey background"
 coverArtDirection: "Abstract generative 3D sculpture combining organic and computational forms; no robots or circuit boards."
 contentArtDirection: "Detail of a generative sculptural experiment."
 relatedArticles: ["digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens", "beyond-the-interface"]

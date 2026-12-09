@@ -12,7 +12,7 @@ seoDescription: "Exploring the relationship between emotion, information, and id
 coverImage: "designing-for-the-game-cover.webp"
 coverAlt: "Rows of green stadium seats with a person in yellow in the aisle"
 contentImage: "designing-for-the-game-detail.webp"
-contentAlt: "Detail of the stadium seating and a person in yellow on the steps"
+contentAlt: "Rows of green stadium seats beneath the roof structure"
 coverArtDirection: "Atmospheric football stadium, floodlights, scale and dramatic perspective."
 contentArtDirection: "Football pitch detail or dynamic sports editorial photograph."
 relatedArticles: ["systems-over-screens", "beyond-the-interface", "the-art-of-simplicity", "designing-with-intelligence"]

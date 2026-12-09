@@ -12,7 +12,7 @@ seoDescription: "Exploring the balance between visual restraint, expressive typo
 coverImage: "the-art-of-simplicity-cover.webp"
 coverAlt: "Two pale ceramic vessels in soft light"
 contentImage: "the-art-of-simplicity-detail.webp"
-contentAlt: "Close-up of the ceramic vessels showing their curves and speckled texture"
+contentAlt: "Sculptural ceramic vessels with rounded openings on a warm beige background"
 coverArtDirection: "Minimal sculptural still life, negative space, neutral palette, soft light."
 contentArtDirection: "Close-up of a restrained sculptural composition."
 relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens"]
