@@ -35,7 +35,10 @@ const titleId = `${id}-title`;
   .journal-list::-webkit-scrollbar { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .journal-list > li:not(:focus-within) { opacity: var(--journal-card-opacity, 1); }
+    .journal-list > li:not(:focus-within) {
+      opacity: var(--journal-card-opacity, 1);
+      transition: opacity 420ms var(--text-reveal-ease);
+    }
   }
 </style>
 
@@ -65,7 +68,7 @@ const titleId = `${id}-title`;
           const bounds = item.getBoundingClientRect();
           const visible = Math.max(0, Math.min(bounds.right, right) - Math.max(bounds.left, left));
           const progress = Math.min(1, visible / Math.max(1, bounds.width * 0.95));
-          return 0.35 + 0.65 * progress;
+          return 0.12 + 0.88 * progress ** 3;
         });
         cards.forEach((item, index) => item.style.setProperty('--journal-card-opacity', String(opacity[index])));
       };
