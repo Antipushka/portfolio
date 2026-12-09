@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+<div class="detail-row" data-divider="top">
+  <dt class="detail-label type-overline">{label}</dt>
+  <dd><slot /></dd>
+</div>

@@ -1,47 +1,32 @@
 ---
 import Icon from './Icon.astro';
+import DetailsRow from './DetailsRow.astro';
 
 interface Props {
   rows: [label: string, value: string][];
   publications?: { label: string; href: string }[];
-  challenge?: string;
 }
 
-const { rows, publications = [], challenge } = Astro.props;
+const { rows, publications = [] } = Astro.props;
 ---
 <section class="case-details type-label" aria-label="Project details">
   <dl>
     {rows.map(([label, value]) => (
-      <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label type-overline">{label}</dt>
-        <dd>{value}</dd>
-      </div>
+      <DetailsRow {label}>{value}</DetailsRow>
     ))}
-    <div class="case-detail-row" data-divider="top">
-      <dt class="case-detail-label type-overline">About</dt>
-      <dd><slot /></dd>
-    </div>
-    {challenge && (
-      <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label type-overline">Challenge</dt>
-        <dd>{challenge}</dd>
-      </div>
-    )}
+    <DetailsRow label="About"><slot /></DetailsRow>
     {publications.length > 0 && (
-      <div class="case-detail-row" data-divider="top">
-        <dt class="case-detail-label type-overline">Links</dt>
-        <dd>
-          <ul class="case-detail-links">
-            {publications.map(({ label, href }, index) => (
-              <li data-divider={index > 0 ? 'top' : undefined}>
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  {label} <Icon name="arrow-right-up" /><span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </dd>
-      </div>
+      <DetailsRow label="Links">
+        <ul class="case-detail-links">
+          {publications.map(({ label, href }, index) => (
+            <li data-divider={index > 0 ? 'top' : undefined}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label} <Icon name="arrow-right-up" /><span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </DetailsRow>
     )}
   </dl>
 </section>

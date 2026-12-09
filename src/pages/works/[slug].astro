@@ -19,7 +19,7 @@ const rows: [string, string][] = [
   ['Sector', project.sector],
 ];
 if (project.year) rows.push(['Year', String(project.year)]);
-rows.push(['Role', project.role], ['Scope', project.scope]);
+rows.push(['Role', project.role]);
 ---
 <Portfolio title={`${project.title} — ${project.sector} · AD²`} description={project.description} theme={project.theme}>
   <article class="case">
@@ -36,7 +36,7 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       loading="eager"
       fetchpriority="high"
     />
-    <CaseDetails {rows} publications={publicationsFor(project)} challenge={project.challenge}>
+    <CaseDetails {rows} publications={publicationsFor(project)}>
       <p>{project.overview}</p>
     </CaseDetails>
     {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
@@ -57,8 +57,8 @@ rows.push(['Role', project.role], ['Scope', project.scope]);
       </section>
     ))}
     <section class="case-details type-label" aria-labelledby="case-approach-title">
-      <div class="case-detail-row" data-divider="top">
-        <h2 id="case-approach-title" class="case-detail-label type-overline">Design approach</h2>
+      <div class="detail-row" data-divider="top">
+        <h2 id="case-approach-title" class="detail-label type-overline">Approach</h2>
         <p>{project.closing}</p>
       </div>
     </section>

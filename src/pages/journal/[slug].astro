@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { InferGetStaticPropsType } from 'astro';
+import DetailsRow from '../../components/DetailsRow.astro';
 import JournalCarousel from '../../components/JournalCarousel.astro';
 import Portfolio from '../../layouts/Portfolio.astro';
 import { journalMetadata, notes } from '../../data/journal';
@@ -17,7 +18,7 @@ const relatedNotes = note.relatedArticles.map((slug) => {
   return related;
 });
 const metadata = journalMetadata(`/journal/${note.slug}/`, note.seoTitle, note.seoDescription);
-const publicationDate = note.publishedDate && new Intl.DateTimeFormat('en', {
+const publicationDate = note.publishedDate && new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long',
   timeZone: 'UTC',
 }).format(new Date(note.publishedDate));
@@ -41,12 +42,13 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     <div class="article-column article-opening">
       <header>
         <h1 id="section-page-title" class="type-h1" tabindex="-1">{note.title}</h1>
-        <p class="article-meta type-label">
-          <span class="section-label type-overline">{note.category}</span>
-          <span>{note.author}</span>
-          <span>{note.readingTime} min read</span>
-          {publicationDate && <time datetime={note.publishedDate}>{publicationDate}</time>}
-        </p>
+        <dl class="article-meta type-label">
+          <DetailsRow label="Category">{note.category}</DetailsRow>
+          {publicationDate && (
+            <DetailsRow label="Date"><time datetime={note.publishedDate}>{publicationDate}</time></DetailsRow>
+          )}
+          <DetailsRow label="Read Time">{note.readingTime} min</DetailsRow>
+        </dl>
       </header>
       <div class="article-prose" set:html={opening} />
     </div>
@@ -94,12 +96,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
   h1 { text-wrap: balance; }
   h1:focus { outline: none; }
   .article-meta {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .5rem var(--gutter);
-    margin-block: 1.25rem clamp(28px, 5vw, 56px);
-    color: var(--muted);
+    margin: 1.25rem 0 clamp(28px, 5vw, 56px);
   }
   .article-prose {
     display: grid;
