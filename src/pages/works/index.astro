@@ -1,8 +1,15 @@
 ---
 import SectionPage from '../../layouts/SectionPage.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
-import { portfolioProjects } from '../../data/featured-projects';
+import { featuredProjects, portfolioProjects } from '../../data/featured-projects';
+
+const middle = Math.ceil(featuredProjects.length / 2);
+const catalogueProjects = [
+  ...featuredProjects.slice(0, middle),
+  ...portfolioProjects.slice(featuredProjects.length),
+  ...featuredProjects.slice(middle),
+];
 ---
 <SectionPage title="Works" description="Selected projects in digital design, art direction and visual identity.">
-  <ProjectCards projects={portfolioProjects} catalogue />
+  <ProjectCards projects={catalogueProjects} catalogue />
 </SectionPage>
