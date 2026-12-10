@@ -17,6 +17,6 @@ const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slic
 <style>
   .more-works {
     margin-inline: var(--gutter);
-    padding-block: 16px clamp(60px, 10vw, 140px);
+    padding-block: 16px round(clamp(60px, 10vw, 140px), var(--space-unit));
   }
 </style>

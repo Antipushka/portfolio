@@ -89,21 +89,21 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
   .article-detail { height: auto; }
   .journal-article { --reading-width: 640px; }
   .article-column { margin-inline: var(--gutter); }
-  .article-opening { padding-block-start: clamp(30px, 3.5vw, 54px); }
-  .without-cover .article-opening { padding-block-start: clamp(48px, 10vw, 150px); }
-  .article-opening:has(+ .article-detail) { padding-block-end: clamp(35px, 5vw, 72px); }
-  .article-ending { padding-block: clamp(35px, 5.5vw, 80px) 0; }
+  .article-opening { padding-block-start: round(clamp(32px, 3.5vw, 56px), var(--space-unit)); }
+  .without-cover .article-opening { padding-block-start: round(clamp(48px, 10vw, 160px), var(--space-unit)); }
+  .article-opening:has(+ .article-detail) { padding-block-end: round(clamp(40px, 5vw, 72px), var(--space-unit)); }
+  .article-ending { padding-block: round(clamp(40px, 5.5vw, 80px), var(--space-unit)) 0; }
   h1 { text-wrap: balance; }
   h1:focus { outline: none; }
   .article-meta {
-    margin: 1.25rem 0 clamp(28px, 5vw, 56px);
+    margin: 1.25rem 0 round(clamp(28px, 5vw, 56px), var(--space-unit));
   }
   .article-prose {
     display: grid;
-    gap: 1.25em;
+    gap: round(1.25em, var(--space-unit));
   }
   .article-prose :global(blockquote) {
-    margin-block: clamp(28px, 4vw, 58px);
+    margin-block: round(clamp(28px, 4vw, 60px), var(--space-unit));
     margin-inline: 0;
     text-wrap: balance;
   }
@@ -112,12 +112,12 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     align-items: baseline;
     flex-wrap: wrap;
     gap: .5rem 1rem;
-    margin-block-start: clamp(26px, 4vw, 56px);
+    margin-block-start: round(clamp(28px, 4vw, 56px), var(--space-unit));
   }
   article-share[hidden] { display: none; }
   article-share button {
     min-block-size: 44px;
-    padding: 0 6px 0 0;
+    padding: 0 8px 0 0;
     border: 0;
     background: transparent;
     color: inherit;
@@ -129,7 +129,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     .article-column {
       display: grid;
       grid-template-columns: var(--columns);
-      row-gap: clamp(1.75rem, 2.2vw, 2.25rem);
+      row-gap: round(clamp(1.75rem, 2.2vw, 2.25rem), var(--space-unit));
       align-items: start;
     }
     .article-column > :is(header, .article-prose, article-share) {
@@ -149,7 +149,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     .article-column {
       width: min(45%, var(--reading-width));
       margin-inline-start: auto;
-      margin-inline-end: max(var(--gutter), 4vw);
+      margin-inline-end: round(max(var(--gutter), 4vw), var(--space-unit));
     }
   }
   @media (min-width: 681px) and (max-width: 1024px) {

@@ -88,7 +88,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     background: var(--line);
   }
   @media (max-width: 1100px) { .shot-masonry { --shot-columns: 3; } }
-  @media (max-width: 680px) { .shot-masonry { --shot-columns: 2; --shot-gap: 10px; } }
+  @media (max-width: 680px) { .shot-masonry { --shot-columns: 2; --shot-gap: 12px; } }
 
   .shot-preview {
     --preview-top: max(var(--gutter), env(safe-area-inset-top));
@@ -177,8 +177,8 @@ const previews = await Promise.all(shots.map(({ image }) =>
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 6px 12px;
-    padding-block: 15px;
+    gap: 8px 12px;
+    padding-block: 16px;
   }
   .shot-preview-actions h2:focus { outline: none; }
   .shot-preview-actions a { margin-inline-start: auto; text-align: end; }

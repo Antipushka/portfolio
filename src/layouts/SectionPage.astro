@@ -22,7 +22,7 @@ const { title, description, metadata } = Astro.props;
 <style>
   .section-page {
     min-block-size: 75svh;
-    padding: clamp(48px, 10vw, 150px) var(--gutter) clamp(64px, 10vw, 144px);
+    padding: round(clamp(48px, 10vw, 160px), var(--space-unit)) var(--gutter) round(clamp(64px, 10vw, 144px), var(--space-unit));
   }
-  header { padding-block-end: 21px; margin-block-end: 36px; }
+  header { padding-block-end: 20px; margin-block-end: 36px; }
 </style>

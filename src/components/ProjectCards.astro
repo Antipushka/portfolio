@@ -42,13 +42,13 @@ const { projects, catalogue = false } = Astro.props;
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding-block-start: 10px;
+    padding-block-start: 12px;
   }
   .more-works-caption span:last-child { color: var(--muted); text-align: end; }
   @media (max-width: 680px) {
-    .project-cards { grid-template-columns: minmax(0, 1fr); row-gap: 38px; }
+    .project-cards { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   }
-  .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 38px; margin-block-start: 0; }
+  .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; margin-block-start: 0; }
   @media (max-width: 680px) {
     .catalogue { grid-template-columns: minmax(0, 1fr); }
   }

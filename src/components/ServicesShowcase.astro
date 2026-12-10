@@ -35,7 +35,7 @@ const { services } = Astro.props;
     services-showcase[data-ready] {
       --service-progress: 0;
       --service-width: clamp(16rem, 27vw, 27rem);
-      --service-step: clamp(13rem, 42svh, 24rem);
+      --service-step: round(clamp(13rem, 42svh, 24rem), var(--space-unit));
       --stage-height: calc(100svh - var(--header-height));
       display: block;
       min-block-size: calc(var(--stage-height) + (var(--service-count) - 1) * var(--service-step));
@@ -46,7 +46,7 @@ const { services } = Astro.props;
       inset-block-start: var(--header-height);
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto minmax(clamp(1.5rem, 8svh, 5rem), 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto minmax(round(clamp(1.5rem, 8svh, 5rem), var(--space-unit)), 1fr) auto;
       min-block-size: var(--stage-height);
       padding-block: 1rem;
       overflow: clip;
@@ -68,7 +68,7 @@ const { services } = Astro.props;
     }
     .service-track .service-item {
       flex: 0 0 var(--service-width);
-      padding: .25em 0;
+      padding: round(.25em, var(--space-unit)) 0;
       text-align: start;
       color: color-mix(in srgb, var(--muted), var(--ink) calc(100% * var(--service-weight)));
     }

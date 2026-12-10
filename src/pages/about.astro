@@ -93,13 +93,13 @@ const figures = [
   .about-intro {
     --shots-visible-height: min(34svh, 24vw, 380px);
     min-block-size: calc(100svh - var(--header-height) - var(--shots-visible-height));
-    padding: clamp(1.5rem, calc(26svh - 6rem), 8rem) var(--gutter) clamp(1.5rem, 6svh, 3.5rem);
+    padding: round(clamp(1.5rem, calc(26svh - 6rem), 8rem), var(--space-unit)) var(--gutter) round(clamp(1.5rem, 6svh, 3.5rem), var(--space-unit));
   }
   .about-intro h1 { max-inline-size: clamp(65rem, 74vw, 82rem); text-wrap: balance; }
   .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
-  .about-services { padding: 0 var(--gutter) clamp(4rem, 10vw, 9rem); }
-  .about-services h2 { margin-block-end: clamp(1.5rem, 4vw, 3rem); }
+  .about-services { padding: 0 var(--gutter) round(clamp(4rem, 10vw, 9rem), var(--space-unit)); }
+  .about-services h2 { margin-block-end: round(clamp(1.5rem, 4vw, 3rem), var(--space-unit)); }
   .about-services ul, .about-figures ul {
     margin: 0;
     padding: 0;
@@ -110,7 +110,7 @@ const figures = [
     grid-template-columns: var(--columns);
     align-items: baseline;
     gap: .75rem var(--gutter);
-    padding-block: clamp(1.25rem, 4vw, 2rem) clamp(3rem, 7vw, 6rem);
+    padding-block: round(clamp(1.25rem, 4vw, 2rem), var(--space-unit)) round(clamp(3rem, 7vw, 6rem), var(--space-unit));
   }
   .about-services h3 { margin: 0; }
   .about-services li:last-child { padding-block-end: 0; }
@@ -118,14 +118,14 @@ const figures = [
     display: grid;
     grid-template-columns: var(--columns);
     align-items: start;
-    gap: clamp(2rem, 5vw, 4rem) 0;
-    margin-block-start: clamp(4rem, 7vw, 7rem);
-    padding: clamp(1.25rem, 3vw, 1.5rem) var(--gutter) 0;
+    gap: round(clamp(2rem, 5vw, 4rem), var(--space-unit)) 0;
+    margin-block-start: round(clamp(4rem, 7vw, 7rem), var(--space-unit));
+    padding: round(clamp(1.25rem, 3vw, 1.5rem), var(--space-unit)) var(--gutter) 0;
   }
   .about-figures li {
     display: grid;
     gap: .75rem;
-    padding-block: clamp(1.25rem, 3vw, 1.5rem) clamp(2.5rem, 5vw, 3.5rem);
+    padding-block: round(clamp(1.25rem, 3vw, 1.5rem), var(--space-unit)) round(clamp(2.5rem, 5vw, 3.5rem), var(--space-unit));
   }
   .about-figures li:last-child { padding-block-end: 0; }
   @media (min-width: 810px) {
