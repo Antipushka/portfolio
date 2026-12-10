@@ -339,7 +339,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 }
 .ethos-text > a {
   display: inline-block;
-  margin-top: 15px;
+  margin-block-start: 2rem;
   text-decoration: none;
 }
 .ethos-text > a:hover { text-decoration: underline; }
