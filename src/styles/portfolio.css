@@ -292,6 +292,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 @media (max-width: 1199px) {
   :root { --gutter: 16px; }
   .site-header { display: flex; justify-content: space-between; }
+  .site-menu { display: block; }
   .site-status { display: none; }
   html:has(.site-menu[open]) { overflow: hidden; }
   html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
