@@ -136,8 +136,8 @@ a { color: inherit; text-underline-offset: .25em; }
 }
 .site-menu-panel::before {
   content: "";
-  flex: 0 1 round(clamp(1rem, 5dvh, 3rem), var(--space-unit));
-  min-block-size: 1rem;
+  flex: 0 1 calc(.75rem + round(clamp(1rem, 5dvh, 3rem), var(--space-unit)));
+  min-block-size: 1.75rem;
 }
 .site-menu-panel::after {
   content: "";
@@ -170,7 +170,7 @@ a { color: inherit; text-underline-offset: .25em; }
   margin-block-start: auto;
   padding-block-start: 1rem;
 }
-.menu-social h2 { margin-block-end: .75rem; }
+.menu-social h2 { margin-block-end: 1.5rem; }
 .menu-social ul {
   display: grid;
   gap: .5rem;
@@ -443,6 +443,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 }
 .footer-links { grid-column: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--gutter); color: var(--ink); }
 .site-footer nav, .footer-social, .footer-social ul { display: grid; justify-items: start; gap: .5rem; }
+.footer-links p { margin-block-end: 1rem; }
 .footer-social ul { list-style: none; margin: 0; padding: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:is(:hover, :active, :focus-visible) { text-decoration: underline; }
