@@ -1,46 +1,46 @@
 import { portfolioProjects } from './featured-projects';
 
+// Each row mixes all six projects. The order also separates them across the seams.
 const frameOrder = [
   ['kestrel', 'phone-facade'],
-  ['alcove', 'home'],
+  ['toy-museum', '03'],
   ['fara', 'floor-selection'],
+  ['platoon', '02'],
   ['morant', 'project-page'],
-  ['alcove', 'mobile-flows'],
-  ['kestrel', 'residences-catalogue'],
-  ['fara', 'apartments'],
+  ['alcove', 'home'],
+
   ['morant', 'product-page'],
+  ['alcove', 'mobile-flows'],
+  ['toy-museum', '07'],
   ['kestrel', 'tablet-floor-plan'],
+  ['platoon', '06'],
+  ['fara', 'apartments'],
+
+  ['platoon', '10'],
+  ['fara', 'apartment-page'],
   ['alcove', 'clubs-map'],
   ['morant', 'home-hero'],
-  ['fara', 'apartment-page'],
+  ['toy-museum', '13'],
+  ['kestrel', 'phone-residence'],
+
+  ['toy-museum', '18'],
+  ['kestrel', 'laptop-residences'],
+  ['platoon', '14'],
+  ['fara', 'project-page'],
   ['alcove', 'membership'],
+  ['morant', 'advantages'],
+] as const;
+
+const floatingOrder = [
+  ['alcove', 'mobile-flows'],
+  ['morant', 'product-page'],
   ['kestrel', 'phone-residence'],
   ['fara', 'project-page'],
-  ['morant', 'cart-checkout'],
-  ['platoon', '03'],
-  ['platoon', '07'],
-  ['platoon', '10'],
-  ['platoon', '11'],
-  ['platoon', '14'],
-  ['toy-museum', '04'],
-  ['toy-museum', '07'],
-  ['toy-museum', '08'],
-  ['toy-museum', '10'],
-  ['toy-museum', '13'],
-  ['toy-museum', '14'],
-  ['toy-museum', '18'],
-  ['toy-museum', '19'],
 ] as const;
 
 const projectsByFolder = new Map(portfolioProjects.map(project => [project.assetFolder, project]));
-const floatingFrameNames: Partial<Record<(typeof frameOrder)[number][0], string>> = {
-  kestrel: 'phone-residence',
-  alcove: 'mobile-flows',
-  fara: 'project-page',
-  morant: 'product-page',
-};
 
-export const spaceFrames = frameOrder.map(([folder, name]) => {
+function spaceFrame([folder, name]: readonly [string, string]) {
   const project = projectsByFolder.get(folder);
   const frame = project?.chapters.flatMap(({ images }) => images).find(image => image.name === name);
   if (!project || !frame) throw new Error(`Missing Space frame: ${folder}/${name}`);
@@ -50,8 +50,8 @@ export const spaceFrames = frameOrder.map(([folder, name]) => {
     alt: frame.alt,
     title: project.title,
     slug: project.slug,
-    floating: floatingFrameNames[folder] === name,
   };
-});
+}
 
-export const floatingSpace = spaceFrames.filter(({ floating }) => floating);
+export const spaceFrames = frameOrder.map(spaceFrame);
+export const floatingSpace = floatingOrder.map(spaceFrame);
