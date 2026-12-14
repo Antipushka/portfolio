@@ -5,7 +5,7 @@ import Portfolio from '../layouts/Portfolio.astro';
 import { spaceFrames } from '../data/space';
 
 ---
-<Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects.">
+<Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects." creditsOnly>
   <section class="space" aria-labelledby="section-page-title">
     <header class="space-header">
       <h1 id="section-page-title" tabindex="-1" class="type-h1">Space</h1>
@@ -50,7 +50,21 @@ import { spaceFrames } from '../data/space';
 
 <style>
   :global(#section-page-title:focus) { outline: none; }
-  :global(html:has(.space)) { scrollbar-gutter: stable; }
+  :global(body:has(.space [data-pannable])) {
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvh;
+  }
+  :global(body:has(.space [data-pannable]) > :is(.site-header, .site-footer)) {
+    flex: none;
+  }
+  :global(#content:has(.space [data-pannable])) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-block-size: 0;
+    margin-block-start: calc(-1 * var(--header-height));
+  }
   .space {
     display: flex;
     flex-direction: column;
@@ -59,8 +73,8 @@ import { spaceFrames } from '../data/space';
   }
   .space:has([data-pannable]) {
     position: relative;
-    block-size: max(400px, 100svh);
-    margin-block-start: calc(-1 * var(--header-height));
+    flex: 1;
+    min-block-size: 0;
     padding-block-start: 0;
   }
   .space-header {

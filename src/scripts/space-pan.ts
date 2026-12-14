@@ -239,6 +239,10 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     radius = Math.min(width * (narrow ? 1.18 : .72), height * 1.22);
     cardWidth = Math.min(width * (narrow ? .92 : .70), 1120);
     cardHeight = height * (narrow ? .62 : .72);
+    // Below the desktop layout the caption sits under the centered frame.
+    if (!matchMedia('(min-width: 1200px)').matches) {
+      cardHeight = Math.min(cardHeight, Math.max(1, height - 2 * (12 + 44 + 4)));
+    }
     viewport.style.setProperty('--space-card-width', `${cardWidth}px`);
     viewport.style.setProperty('--space-card-height', `${cardHeight}px`);
     render();

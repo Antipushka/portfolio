@@ -14,6 +14,7 @@ interface Props {
   description: string;
   theme?: ProjectTheme;
   inlineContactOnDesktop?: boolean;
+  creditsOnly?: boolean;
   metadata?: {
     canonical: string;
     openGraphTitle: string;
@@ -22,7 +23,7 @@ interface Props {
   };
 }
 
-const { title, description, theme, metadata, inlineContactOnDesktop } = Astro.props;
+const { title, description, theme, metadata, inlineContactOnDesktop, creditsOnly } = Astro.props;
 const navigation = [
   { label: 'Works', href: '/works/' },
   { label: 'Space', href: '/space/' },
@@ -96,23 +97,29 @@ const themeStyle = theme && {
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <ContactInfo id="footer-contact-title" class={inlineContactOnDesktop ? 'footer-contact footer-contact-inline' : 'footer-contact'} />
-      <div class="footer-navigation" data-divider="top">
-        <div class="footer-links">
-          <nav aria-label="Footer navigation">
-            <p class="type-overline">Menu</p>
-            {navigation.map(({ label, href }, index) => (
-              <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
-            ))}
-          </nav>
-          <div class="footer-social">
-            <p class="type-overline">Social</p>
-            <SocialLinks />
-          </div>
-        </div>
+    <footer class:list={['site-footer', { 'site-footer-credits': creditsOnly }]}>
+      {creditsOnly ? (
         <SiteCredits {currentPath} />
-      </div>
+      ) : (
+        <>
+          <ContactInfo id="footer-contact-title" class={inlineContactOnDesktop ? 'footer-contact footer-contact-inline' : 'footer-contact'} />
+          <div class="footer-navigation" data-divider="top">
+            <div class="footer-links">
+              <nav aria-label="Footer navigation">
+                <p class="type-overline">Menu</p>
+                {navigation.map(({ label, href }, index) => (
+                  <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
+                ))}
+              </nav>
+              <div class="footer-social">
+                <p class="type-overline">Social</p>
+                <SocialLinks />
+              </div>
+            </div>
+            <SiteCredits {currentPath} />
+          </div>
+        </>
+      )}
     </footer>
     <script>
       const mobileMenu = matchMedia('(max-width: 1199px)');

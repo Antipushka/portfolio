@@ -431,6 +431,10 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   padding-inline: var(--gutter);
   color: var(--muted);
 }
+.site-footer-credits {
+  min-block-size: 0;
+  padding-block: 12px max(12px, env(safe-area-inset-bottom));
+}
 .footer-contact {
   padding-block: calc(var(--header-height) + round(clamp(1rem, 4svh, 2rem), var(--space-unit))) round(clamp(2.75rem, 12svh, 6rem), var(--space-unit));
 }
