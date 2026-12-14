@@ -11,7 +11,7 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
 ---
 <Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects.">
   <section class="space" aria-labelledby="section-page-title">
-    <header class="space-header" data-divider="bottom">
+    <header class="space-header">
       <h1 id="section-page-title" tabindex="-1" class="type-h1">Space</h1>
       <span class="space-hint type-label" id="space-hint">
         Drag to explore<span class="visually-hidden">, or use the arrow keys</span>
@@ -35,8 +35,8 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
                   <Image
                     src={image}
                     alt={alt}
-                    widths={[480, 800]}
-                    sizes="(max-width: 680px) 42vw, (max-width: 1600px) 25vw, 360px"
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 680px) 76vw, (max-width: 1470px) 49vw, 720px"
                     loading={index < 4 ? 'eager' : 'lazy'}
                     draggable={false}
                   />
@@ -45,6 +45,10 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
             </li>
           ))}
         </ul>
+        <div class="space-caption">
+          <span class="type-h3" data-active-title></span>
+          <button type="button" class="type-label" data-active-preview>View image <Icon name="arrow-right-up" /></button>
+        </div>
       </div>
       <dialog class="space-preview" aria-labelledby="space-preview-title">
         <div class="space-preview-backdrop" aria-hidden="true"></div>
@@ -74,7 +78,11 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
     min-block-size: 100svh;
     padding-block-start: calc(var(--header-height) + 24px);
   }
-  .space:has([data-pannable]) { block-size: max(480px, 100svh); }
+  .space:has([data-pannable]) {
+    position: relative;
+    block-size: max(400px, 100svh);
+    padding-block-start: 0;
+  }
   .space-header {
     display: flex;
     align-items: baseline;
@@ -84,6 +92,14 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
     padding-block-end: 16px;
   }
   .space-hint { display: none; color: var(--muted); text-align: end; }
+  .space:has([data-pannable]) .space-header {
+    position: absolute;
+    z-index: 1;
+    inset: calc(var(--header-height) + 24px) 0 auto;
+    pointer-events: none;
+    transition: opacity 360ms var(--text-reveal-ease);
+  }
+  .space[data-explored] .space-header { opacity: 0; }
   .space:has([data-pannable]) .space-hint { display: inline; }
   space-gallery { display: block; flex: 1; }
   space-gallery:has([data-pannable]) { display: flex; flex-direction: column; }
@@ -107,11 +123,43 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
   }
   .space-viewport[data-pannable] {
     position: relative;
+    isolation: isolate;
     flex: 1;
     overflow: clip;
     cursor: grab;
-    touch-action: none;
+    touch-action: pinch-zoom;
     user-select: none;
+  }
+  .space-caption {
+    display: none;
+    z-index: 101;
+    position: absolute;
+    inset: var(--space-caption-top) var(--gutter) auto;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    pointer-events: none;
+    transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
+  }
+  [data-pannable] .space-caption { display: flex; }
+  [data-moving] .space-caption { opacity: 0; visibility: hidden; }
+  .space-caption button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  [data-moving] .space-caption button { pointer-events: none; }
+  .space-caption button:is(:hover, :focus-visible) { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .space:has([data-pannable]) .space-header, .space-caption { transition: none; }
   }
   .space-viewport[data-pannable]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   [data-pannable] .space-grid { display: block; padding: 0; }

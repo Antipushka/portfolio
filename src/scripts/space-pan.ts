@@ -1,26 +1,55 @@
-const columns = 6;
-const rowOffsets = [0, .48, .12, .6, .28];
-const arrowDirections = new Map([
-  ['ArrowLeft', [-1, 0]],
-  ['ArrowRight', [1, 0]],
-  ['ArrowUp', [0, -1]],
-  ['ArrowDown', [0, 1]],
+type Vector = [number, number, number];
+type Rotation = [number, number, number, number];
+
+const front: Vector = [0, 0, 1];
+const identity: Rotation = [0, 0, 0, 1];
+const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+const arrows = new Map([
+  ['ArrowLeft', [1, 0]], ['ArrowRight', [-1, 0]],
+  ['ArrowUp', [0, 1]], ['ArrowDown', [0, -1]],
 ]);
 
-function wrap(value: number, period: number) {
-  return ((value % period) + period) % period;
+function cross([ax, ay, az]: Vector, [bx, by, bz]: Vector): Vector {
+  return [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
 }
 
-function shortestDistance(value: number, period: number) {
-  return wrap(value + period / 2, period) - period / 2;
+function rotate(point: Vector, [x, y, z, w]: Rotation): Vector {
+  const axis: Vector = [x, y, z];
+  const twist = cross(axis, point);
+  const turn = cross(axis, twist);
+  return [point[0] + 2 * (w * twist[0] + turn[0]),
+    point[1] + 2 * (w * twist[1] + turn[1]),
+    point[2] + 2 * (w * twist[2] + turn[2])];
 }
 
-interface Point {
-  x: number;
-  y: number;
+function compose([ax, ay, az, aw]: Rotation, [bx, by, bz, bw]: Rotation): Rotation {
+  const result: Rotation = [
+    aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+    aw * bw - ax * bx - ay * by - az * bz,
+  ];
+  const length = Math.hypot(...result);
+  return [result[0] / length, result[1] / length, result[2] / length, result[3] / length];
 }
 
-interface Drag {
+function turn(axis: Vector, angle: number): Rotation {
+  const length = Math.hypot(...axis);
+  if (length < 1e-8) return identity;
+  const factor = Math.sin(angle / 2) / length;
+  return [axis[0] * factor, axis[1] * factor, axis[2] * factor, Math.cos(angle / 2)];
+}
+
+function alignment(point: Vector) {
+  const axis = cross(point, front);
+  // The opposite pole has no unique shortest axis.
+  return {
+    axis: Math.hypot(...axis) < 1e-8 && point[2] < 0 ? [0, 1, 0] as Vector : axis,
+    angle: Math.acos(Math.max(-1, Math.min(1, point[2]))),
+  };
+}
+
+interface PointerDrag {
   id: number;
   x: number;
   y: number;
@@ -32,126 +61,152 @@ interface Drag {
 
 export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryList, signal: AbortSignal) {
   const cards = [...viewport.querySelectorAll<HTMLElement>('.space-frame')];
-  if (!cards.length) return;
+  const links = [...viewport.querySelectorAll<HTMLAnchorElement>('.space-frame-link')];
+  const title = viewport.querySelector<HTMLElement>('[data-active-title]');
+  if (!cards.length || !links.length) return;
 
-  const rows = Math.ceil(cards.length / columns);
-  const positions = cards.map((_, index) => {
-    const column = index % columns;
-    const row = Math.floor(index / columns);
-    return {
-      x: column + rowOffsets[row % rowOffsets.length],
-      y: row + (column % 2) * .22,
-    };
+  const points = cards.map((_, i): Vector => {
+    const z = 1 - 2 * (i + .5) / cards.length;
+    const radius = Math.sqrt(1 - z * z);
+    return [Math.cos(i * goldenAngle) * radius, Math.sin(i * goldenAngle) * radius, z];
   });
-  let cellWidth = 1;
-  let cellHeight = 1;
-  let centerX = 0;
-  let centerY = 0;
-  let { x, y } = positions[0];
+  const initial = alignment(points[0]);
+  let rotation = turn(initial.axis, initial.angle);
+  let width = 0;
+  let height = 0;
+  let radius = 1;
+  let cardWidth = 1;
+  let cardHeight = 1;
+  let active = 0;
+  let zoom = 1;
+  let zoomTarget = 1;
   let frame = 0;
-  let drag: Drag | undefined;
+  let last = 0;
+  let wheelTimer = 0;
+  let drag: PointerDrag | undefined;
   let tappedLink: HTMLAnchorElement | undefined;
   let suppressClick = false;
+  let momentum: { x: number; y: number; time: number } | undefined;
+  let settle: { start: Rotation; axis: Vector; angle: number; elapsed: number; index: number } | undefined;
 
   function render() {
-    frame = 0;
+    const scene = .64 + .36 * zoom;
+    const tileSize = .43 + .57 * zoom;
     cards.forEach((card, index) => {
-      // The seam sits outside the visible field on both axes.
-      const dx = shortestDistance(positions[index].x - x, columns) * cellWidth;
-      const dy = shortestDistance(positions[index].y - y, rows) * cellHeight;
-      const distance = Math.min(1, Math.hypot(dx / centerX, dy / centerY));
-      const falloff = distance * distance * (3 - 2 * distance);
-      const scale = 1.17 - .36 * falloff;
-      card.style.transform = `translate3d(${centerX + dx}px, ${centerY + dy}px, 0) translate(-50%, -50%) scale(${scale})`;
+      const [x, y, z] = rotate(points[index], rotation);
+      const facing = Math.max(0, Math.min(1, z));
+      const depth = 1 / (1 + .85 * (1 - facing));
+      const scale = tileSize * depth * (.84 + .16 * facing);
+      const dim = 1 - .60 * zoom * Math.sqrt(1 - facing);
+      const opacity = Math.max(0, Math.min(1, z * 4)) * (.46 + .54 * facing) * dim;
+      card.style.transform = `translate3d(${width / 2 + x * radius * scene * depth}px, ${height / 2 + y * radius * scene * depth}px, 0) translate(-50%, -50%) perspective(900px) rotateY(${x * 48}deg) rotateX(${-y * 48}deg) scale(${scale})`;
+      card.style.opacity = String(opacity);
+      card.style.zIndex = String(Math.round(facing * 100));
+      card.style.pointerEvents = opacity > .18 ? '' : 'none';
     });
+    const ratio = Number(cards[active].style.getPropertyValue('--space-frame-ratio'));
+    viewport.style.setProperty('--space-caption-top', `${height / 2 + Math.min(cardHeight, cardWidth / ratio) / 2 + 20}px`);
   }
 
-  function queueRender() {
-    if (!frame) frame = requestAnimationFrame(render);
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(tick);
   }
 
-  function pan(dx: number, dy: number) {
-    x -= dx / cellWidth;
-    y -= dy / cellHeight;
-    queueRender();
+  function spin(dx: number, dy: number) {
+    const sensitivity = Math.max(160, Math.min(width, height) * .62);
+    rotation = compose(turn([-dy, dx, 0], Math.hypot(dx, dy) / sensitivity), rotation);
   }
 
-  function nearest(point: Point): Point {
-    let closest = positions[0];
-    let distance = Infinity;
-    for (const position of positions) {
-      const dx = shortestDistance(position.x - point.x, columns);
-      const dy = shortestDistance(position.y - point.y, rows);
-      const squared = (dx * cellWidth) ** 2 + (dy * cellHeight) ** 2;
-      if (squared >= distance) continue;
-      distance = squared;
-      closest = { x: point.x + dx, y: point.y + dy };
+  function closest(orientation = rotation) {
+    let index = 0;
+    let depth = -Infinity;
+    points.forEach((point, i) => {
+      const z = rotate(point, orientation)[2];
+      if (z <= depth) return;
+      depth = z;
+      index = i;
+    });
+    return index;
+  }
+
+  function activate(index: number) {
+    active = index;
+    if (title) title.textContent = links[index].dataset.frameTitle ?? '';
+    viewport.removeAttribute('data-moving');
+  }
+
+  function center(index = closest()) {
+    momentum = undefined;
+    zoomTarget = 1;
+    const { axis, angle } = alignment(rotate(points[index], rotation));
+    if (reducedMotion.matches) {
+      rotation = compose(turn(axis, angle), rotation);
+      zoom = 1;
+      activate(index);
+    } else {
+      settle = { start: rotation, axis, angle, elapsed: 0, index };
     }
-    return closest;
+    schedule();
+  }
+
+  function tick(now: number) {
+    frame = 0;
+    const elapsed = last ? Math.max(0, Math.min(32, now - last)) : 16;
+    last = now;
+    if (momentum) {
+      const decay = Math.exp(-elapsed / 105);
+      spin(momentum.x * 105 * (1 - decay), momentum.y * 105 * (1 - decay));
+      momentum.x *= decay;
+      momentum.y *= decay;
+      momentum.time += elapsed;
+      if (momentum.time >= 260 || Math.hypot(momentum.x, momentum.y) < .10) center();
+    }
+    if (settle) {
+      settle.elapsed += elapsed;
+      const progress = Math.min(1, settle.elapsed / 410);
+      const eased = 1 - (1 - progress) ** 3;
+      rotation = compose(turn(settle.axis, settle.angle * eased), settle.start);
+      if (progress === 1) {
+        activate(settle.index);
+        settle = undefined;
+      }
+    }
+    zoom += (zoomTarget - zoom) * (1 - Math.exp(-elapsed / 98));
+    if (Math.abs(zoomTarget - zoom) < .004) zoom = zoomTarget;
+    render();
+    if (momentum || settle || zoom !== zoomTarget) schedule();
+    else last = 0;
+  }
+
+  function begin() {
+    viewport.closest('.space')?.setAttribute('data-explored', '');
+    viewport.setAttribute('data-moving', '');
+    zoomTarget = reducedMotion.matches ? 1 : 0;
+    schedule();
+  }
+
+  function interrupt() {
+    clearTimeout(wheelTimer);
+    momentum = undefined;
+    settle = undefined;
   }
 
   function resize() {
-    const { width, height } = viewport.getBoundingClientRect();
-    if (!width || !height) return;
-    centerX = width / 2;
-    centerY = height / 2;
+    const bounds = viewport.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    ({ width, height } = bounds);
     const narrow = width <= 680;
-    cellWidth = Math.max(width / (narrow ? 1.85 : 3.15), 160);
-    cellHeight = Math.max(height / (narrow ? 3.15 : 2.65), cellWidth * .59);
-    viewport.style.setProperty('--space-card-width', `${cellWidth * (narrow ? .76 : .62)}px`);
-    viewport.style.setProperty('--space-card-height', `${cellHeight * .72}px`);
-    if (frame) cancelAnimationFrame(frame);
+    radius = Math.min(width * (narrow ? 1.18 : .72), height * 1.22);
+    cardWidth = Math.min(width * (narrow ? .76 : .49), 720);
+    cardHeight = height * (narrow ? .49 : .60);
+    viewport.style.setProperty('--space-card-width', `${cardWidth}px`);
+    viewport.style.setProperty('--space-card-height', `${cardHeight}px`);
     render();
-  }
-
-  let settleFrame = 0;
-  let wheelTimer = 0;
-  let destination: Point | undefined;
-
-  function stopSettling() {
-    cancelAnimationFrame(settleFrame);
-    clearTimeout(wheelTimer);
-    settleFrame = 0;
-    wheelTimer = 0;
-    destination = undefined;
-  }
-
-  function centerOn(projected: Point = { x, y }) {
-    stopSettling();
-    const target = nearest(projected);
-    const dx = target.x - x;
-    const dy = target.y - y;
-    const distance = Math.hypot(dx, dy);
-    if (reducedMotion.matches || distance < .001) {
-      x = wrap(target.x, columns);
-      y = wrap(target.y, rows);
-      queueRender();
-      return;
-    }
-    destination = target;
-    const startX = x;
-    const startY = y;
-    const started = performance.now();
-    const duration = Math.min(560, 280 + distance * 125);
-    function step(now: number) {
-      const progress = Math.max(0, Math.min(1, (now - started) / duration));
-      const eased = 1 - (1 - progress) ** 3;
-      x = startX + dx * eased;
-      y = startY + dy * eased;
-      if (progress === 1) {
-        x = wrap(target.x, columns);
-        y = wrap(target.y, rows);
-        stopSettling();
-      } else {
-        settleFrame = requestAnimationFrame(step);
-      }
-      queueRender();
-    }
-    settleFrame = requestAnimationFrame(step);
   }
 
   viewport.tabIndex = 0;
   viewport.dataset.pannable = '';
+  activate(0);
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(viewport);
@@ -163,11 +218,10 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
       return;
     }
     if (event.button !== 0) return;
-    stopSettling();
     suppressClick = false;
+    if (event.target instanceof Element && event.target.closest('[data-active-preview]')) return;
     const link = event.pointerType === 'touch' && event.target instanceof Element
-      ? event.target.closest<HTMLAnchorElement>('.space-frame-link') ?? undefined
-      : undefined;
+      ? event.target.closest<HTMLAnchorElement>('.space-frame-link') ?? undefined : undefined;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, vx: 0, vy: 0, link };
   }, { signal });
 
@@ -177,53 +231,51 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     const dy = event.clientY - drag.y;
     if (!suppressClick) {
       if (Math.hypot(dx, dy) < 7) return;
+      interrupt();
+      begin();
       suppressClick = true;
       viewport.dataset.dragging = '';
       viewport.setPointerCapture(event.pointerId);
     }
 
     const elapsed = Math.max(event.timeStamp - drag.time, 8);
-    drag.vx = Math.max(-2, Math.min(2, dx / elapsed)) * .65 + drag.vx * .35;
-    drag.vy = Math.max(-2, Math.min(2, dy / elapsed)) * .65 + drag.vy * .35;
+    drag.vx = Math.max(-1.65, Math.min(1.65, dx / elapsed)) * .65 + drag.vx * .35;
+    drag.vy = Math.max(-1.65, Math.min(1.65, dy / elapsed)) * .65 + drag.vy * .35;
     drag.x = event.clientX;
     drag.y = event.clientY;
     drag.time = event.timeStamp;
-    pan(dx, dy);
+    spin(dx, dy);
+    schedule();
   }, { signal });
 
-  function endDrag(event: PointerEvent) {
-    if (!drag || drag.id !== event.pointerId) return;
-    const elapsed = event.timeStamp - drag.time;
-    const released = event.type === 'pointerup';
-    if (!suppressClick && released && elapsed < 500 && drag.link
+  function endDrag(event?: PointerEvent) {
+    if (!drag || (event && drag.id !== event.pointerId)) return;
+    const released = event?.type === 'pointerup';
+    const elapsed = event ? event.timeStamp - drag.time : Infinity;
+    if (released && !suppressClick && elapsed < 500 && drag.link
         && document.elementFromPoint(event.clientX, event.clientY)?.closest('.space-frame-link') === drag.link) {
       tappedLink = drag.link;
     }
-    const projection = released && elapsed < 80 && !reducedMotion.matches ? 140 : 0;
-    centerOn({
-      x: x - drag.vx * projection / cellWidth,
-      y: y - drag.vy * projection / cellHeight,
-    });
+    if (suppressClick) {
+      if (released && elapsed < 85 && !reducedMotion.matches) {
+        momentum = { x: drag.vx, y: drag.vy, time: 0 };
+        schedule();
+      } else center();
+    }
     drag = undefined;
     delete viewport.dataset.dragging;
   }
 
   window.addEventListener('pointerup', endDrag, { signal });
   window.addEventListener('pointercancel', endDrag, { signal });
+  window.addEventListener('blur', () => endDrag(), { signal });
   viewport.addEventListener('lostpointercapture', (event) => {
     if (event.target === viewport) endDrag(event);
-  }, { signal });
-  window.addEventListener('blur', () => {
-    if (!drag) return;
-    drag = undefined;
-    delete viewport.dataset.dragging;
-    centerOn();
   }, { signal });
   viewport.addEventListener('touchend', (event) => {
     const link = tappedLink;
     tappedLink = undefined;
     if (!link || !event.cancelable) return;
-    // Activate a tap even when the browser suppresses compatibility clicks after a pan.
     event.preventDefault();
     link.click();
   }, { signal, passive: false });
@@ -233,45 +285,51 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     event.stopPropagation();
     suppressClick = false;
   }, { signal, capture: true });
+  viewport.querySelector('[data-active-preview]')?.addEventListener('click', () => links[active].click(), { signal });
 
   viewport.addEventListener('wheel', (event) => {
     const horizontal = event.shiftKey || Math.abs(event.deltaX) > 0;
     if (drag || event.ctrlKey || event.metaKey || !horizontal || !event.cancelable) return;
     event.preventDefault();
-    stopSettling();
+    interrupt();
+    begin();
     const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
-      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? viewport.clientWidth : 1;
-    pan(-(event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale, event.shiftKey ? 0 : -event.deltaY * scale);
-    wheelTimer = window.setTimeout(() => centerOn(), 110);
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? width : 1;
+    spin(-(event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale, event.shiftKey ? 0 : -event.deltaY * scale);
+    wheelTimer = window.setTimeout(() => center(), 115);
   }, { signal, passive: false });
 
   viewport.addEventListener('keydown', (event) => {
-    const direction = arrowDirections.get(event.key);
+    const direction = arrows.get(event.key);
     if (drag || !direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const origin = destination ?? nearest({ x, y });
+    interrupt();
     viewport.focus({ preventScroll: true });
-    centerOn({ x: origin.x + direction[0], y: origin.y + direction[1] });
+    begin();
+    const start = rotation;
+    spin(direction[0] * Math.min(width, height) * .57, direction[1] * Math.min(width, height) * .57);
+    const index = closest();
+    rotation = start;
+    center(index);
   }, { signal });
 
   viewport.addEventListener('focusin', (event) => {
-    const link = event.target;
-    if (drag || !(link instanceof HTMLElement) || !link.matches('.space-frame-link:focus-visible')) return;
-    const bounds = viewport.getBoundingClientRect();
-    const card = link.getBoundingClientRect();
-    if (card.left < bounds.left + 4 || card.right > bounds.right - 4
-        || card.top < bounds.top + 4 || card.bottom > bounds.bottom - 4) {
-      const position = positions[cards.findIndex((tile) => tile.contains(link))];
-      if (position) centerOn({
-        x: x + shortestDistance(position.x - x, columns),
-        y: y + shortestDistance(position.y - y, rows),
-      });
-    }
+    const index = links.indexOf(event.target as HTMLAnchorElement);
+    if (drag || index < 0 || !links[index].matches(':focus-visible') || index === active) return;
+    interrupt();
+    begin();
+    center(index);
   }, { signal });
 
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      interrupt();
+      center();
+    }
+  }, { signal });
   signal.addEventListener('abort', () => {
     observer.disconnect();
-    stopSettling();
-    if (frame) cancelAnimationFrame(frame);
+    interrupt();
+    cancelAnimationFrame(frame);
   }, { once: true });
 }
