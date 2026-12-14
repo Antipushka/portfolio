@@ -109,11 +109,10 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
       const depth = 1 / (1 + .85 * (1 - facing));
       const scale = tileSize * depth * (.76 + .24 * facing);
       const dim = 1 - .60 * zoom * Math.sqrt(1 - facing);
-      const opacity = Math.max(0, Math.min(1, z * 4)) * (.46 + .54 * facing) * dim;
       card.style.transform = `translate3d(${width / 2 + x * sceneRadius * scene * depth}px, ${sceneCenterY + y * sceneRadius * scene * depth}px, 0) translate(-50%, -50%) perspective(900px) rotateY(${x * 48}deg) rotateX(${-y * 48}deg) scale(${scale})`;
-      card.style.opacity = String(opacity);
-      card.style.zIndex = String(Math.round(facing * 100));
-      card.style.pointerEvents = opacity > .18 ? '' : 'none';
+      card.style.visibility = z > 0 ? '' : 'hidden';
+      card.style.filter = `brightness(${(.46 + .54 * facing) * dim})`;
+      card.style.zIndex = String(Math.round(facing * 10000));
     });
     const ratio = Number(cards[active].style.getPropertyValue('--space-frame-ratio'));
     const imageWidth = Math.min(cardWidth, cardHeight * ratio);
