@@ -114,9 +114,7 @@ import { spaceFrames } from '../data/space';
     display: none;
     z-index: 101;
     position: absolute;
-    inset: var(--space-caption-top) 0 auto;
-    inline-size: var(--space-caption-width);
-    margin-inline: auto;
+    inset: var(--space-caption-top) var(--gutter) auto;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
@@ -138,6 +136,16 @@ import { spaceFrames } from '../data/space';
   }
   [data-moving] .space-caption a { pointer-events: none; }
   .space-caption a:is(:hover, :focus-visible) { text-decoration: underline; }
+  @media (min-width: 1200px) {
+    .space-caption {
+      inset-block-start: 50%;
+      align-items: center;
+      transform: translateY(-50%);
+    }
+    .space-caption [data-active-title] {
+      max-inline-size: calc((100% - var(--space-caption-width)) / 2 - 16px);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .space:has([data-pannable]) .space-header, .space-caption { transition: none; }
   }
@@ -154,7 +162,7 @@ import { spaceFrames } from '../data/space';
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  [data-pannable]:not([data-moving]) .space-frame:not([data-active]) img { filter: blur(5px); }
+  [data-pannable]:not([data-moving]) .space-frame:not([data-active]) img { filter: blur(5px) brightness(.8); }
   @media (prefers-reduced-motion: no-preference) {
     [data-pannable] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
   }
