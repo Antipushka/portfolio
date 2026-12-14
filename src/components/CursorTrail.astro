@@ -6,7 +6,6 @@
     inset: 0;
     z-index: 1000;
     pointer-events: none;
-    mix-blend-mode: difference;
   }
   canvas { display: block; width: 100%; height: 100%; }
   cursor-trail:not([data-visible]) { display: none; }
@@ -22,10 +21,23 @@
 </style>
 
 <script>
-  interface TrailPoint {
+  interface Point {
     x: number;
     y: number;
+  }
+
+  interface TrailPoint extends Point {
     time: number;
+  }
+
+  function traceEdge(context: CanvasRenderingContext2D, edge: Point[]) {
+    for (let i = 1; i < edge.length - 1; i += 1) {
+      const a = edge[i];
+      const b = edge[i + 1];
+      context.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    }
+    const end = edge[edge.length - 1];
+    context.lineTo(end.x, end.y);
   }
 
   class CursorTrail extends HTMLElement {
@@ -42,10 +54,13 @@
       const points: TrailPoint[] = [];
       const root = document.documentElement;
       const lifespan = 210;
-      let head: TrailPoint | undefined;
+      let head: Point | undefined;
+      let destination: Point | undefined;
       let frame = 0;
+      let lastFrame = 0;
       let interactive = false;
       let ratio = 1;
+      let dotRadius = 3;
 
       const resize = () => {
         ratio = Math.min(devicePixelRatio, 2);
@@ -57,36 +72,78 @@
       const hide = () => {
         cancelAnimationFrame(frame);
         frame = 0;
+        lastFrame = 0;
         head = undefined;
+        destination = undefined;
         points.length = 0;
         delete this.dataset.visible;
         root.removeAttribute('data-cursor-trail');
       };
 
+      const drawTrail = (now: number) => {
+        if (points.length < 2) return;
+        const left: Point[] = [];
+        const right: Point[] = [];
+        for (const [i, point] of points.entries()) {
+          const before = points[Math.max(0, i - 1)];
+          const after = points[Math.min(i + 1, points.length - 1)];
+          // Use the local tangent so the tapered outline follows turns.
+          const dx = after.x - before.x;
+          const dy = after.y - before.y;
+          const length = Math.hypot(dx, dy) || 1;
+          const strength = i === 0 ? 0 : Math.max(0, 1 - (now - point.time) / lifespan);
+          const radius = 2.2 * strength ** 1.5;
+          const nx = -dy * radius / length;
+          const ny = dx * radius / length;
+          left.push({ x: point.x + nx, y: point.y + ny });
+          right.push({ x: point.x - nx, y: point.y - ny });
+        }
+        right.reverse();
+        context.beginPath();
+        context.moveTo(left[0].x, left[0].y);
+        traceEdge(context, left);
+        context.lineTo(right[0].x, right[0].y);
+        traceEdge(context, right);
+        context.closePath();
+        context.fillStyle = 'rgb(255 255 255 / .82)';
+        context.fill();
+      };
+
       const draw = (now: number) => {
         frame = 0;
-        if (!head) return;
-        while (points.length && now - points[0].time >= lifespan) points.shift();
-        context.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
-        context.strokeStyle = '#fff';
-        context.fillStyle = '#fff';
-        context.lineCap = 'round';
-        for (let i = 0; i < points.length - 1; i += 1) {
-          const start = points[i];
-          const end = points[i + 1];
-          const strength = 1 - Math.max(0, now - start.time) / lifespan;
-          context.globalAlpha = .82 * strength;
-          context.lineWidth = 1 + 3 * strength;
-          context.beginPath();
-          context.moveTo(start.x, start.y);
-          context.lineTo(end.x, end.y);
-          context.stroke();
+        if (!head || !destination) return;
+        const elapsed = lastFrame ? Math.min(32, Math.max(0, now - lastFrame)) : 16;
+        lastFrame = now;
+        const blend = 1 - Math.exp(-elapsed / 16);
+        const dx = destination.x - head.x;
+        const dy = destination.y - head.y;
+        if (Math.hypot(dx, dy) > .12) {
+          if (!points.length) points.push({ ...head, time: now - elapsed });
+          head = { x: head.x + dx * blend, y: head.y + dy * blend };
+          points.push({ ...head, time: now });
+        } else {
+          head = destination;
         }
-        context.globalAlpha = 1;
+        while (points.length > 1 && now - points[1].time >= lifespan) points.shift();
+        const targetRadius = interactive ? 5 : 3;
+        dotRadius += (targetRadius - dotRadius) * blend;
+        if (Math.abs(targetRadius - dotRadius) < .04) dotRadius = targetRadius;
+
+        context.clearRect(0, 0, canvas.width / ratio, canvas.height / ratio);
+        drawTrail(now);
+        context.fillStyle = '#fff';
+        context.strokeStyle = 'rgb(0 0 0 / .65)';
+        context.lineWidth = 1;
         context.beginPath();
-        context.arc(head.x, head.y, interactive ? 5 : 3, 0, Math.PI * 2);
+        context.arc(head.x, head.y, dotRadius, 0, Math.PI * 2);
+        context.stroke();
         context.fill();
-        if (points.length > 1) frame = requestAnimationFrame(draw);
+        if (points.length > 1 || head !== destination || dotRadius !== targetRadius) {
+          frame = requestAnimationFrame(draw);
+        } else {
+          points.length = 0;
+          lastFrame = 0;
+        }
       };
 
       const move = (event: PointerEvent) => {
@@ -100,12 +157,10 @@
           resize();
           this.dataset.visible = '';
           root.dataset.cursorTrail = '';
+          head = { x: event.clientX, y: event.clientY };
+          dotRadius = 3;
         }
-        const next = { x: event.clientX, y: event.clientY, time: performance.now() };
-        if (!head || Math.hypot(next.x - head.x, next.y - head.y) >= 1) {
-          points.push(next);
-          head = next;
-        }
+        destination = { x: event.clientX, y: event.clientY };
         interactive = Boolean(target.closest('a, button, summary'));
         if (!frame) frame = requestAnimationFrame(draw);
       };
