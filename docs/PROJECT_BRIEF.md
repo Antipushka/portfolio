@@ -5,7 +5,7 @@ AD² is Dmitriy Antipin's personal professional portfolio, not a studio website.
 
 ## Site
 - Home: introduction and selected work.
-- Works: curated complete cases; deliberately limited quantity.
+- Works: curated cases with category filters shared by staggered cards, a list and full-screen covers. Cards are the default view.
 - Case study: individual color theme based on each specific project, not industry. Shared layout, type, navigation and motion; theme-aware text, borders and footer. Links to project publications on Behance and Dprofile are standard; Live Website optional. Hide missing links; external links open in new tabs.
 - Space: a gallery of the owner's interface work on a sphere. It opens on a wide view with the Space heading and a drag hint. Drag or swipe to pull back and rotate in any direction, or use the arrow keys. After the gesture, the sphere slows down and frames one image at the center. The centered frame is the enlarged view, with the project name and direct link aligned to the page gutters.
 - About, Contact, Journal, individual Article, Privacy and 404 retained.
@@ -16,4 +16,4 @@ AD² is Dmitriy Antipin's personal professional portfolio, not a studio website.
 Keep the reference's neutral global palette as direction, with individual project background palettes. Exact colors must be measured and approved. AD² brand mark, final typeface and art direction remain open. Manrope rejected as too generic; choose expressive fonts with free commercial web embedding license, verify license, prefer WOFF2 and variable fonts. Cyrillic not required. Shared responsive typography across breakpoints and optical adjustment by font metrics.
 
 Use a 4 px base unit for margins, padding and gaps. Round responsive spacing to the nearest 4 px. Gutters are 16 px below 1200 px and 20 px from 1200 px. Grid alignment, media geometry and device safe areas follow their own measurements. [Spacing in Figma](https://www.figma.com/design/esfyN76ZzY52xo8oshWCYl/AD%C2%B2-Typography?node-id=54-2)
-Seamless page transitions are mandatory; reproduce the perceived continuity through original implementation. Integrate Space and case color transitions into the same motion language. Reduced motion support and responsive testing required.
+Seamless page transitions are mandatory; reproduce the perceived continuity through original implementation. Integrate Space and case color transitions into the same motion language. Reduced motion support and responsive testing required. The pointer trail is available for mouse input with motion enabled.
