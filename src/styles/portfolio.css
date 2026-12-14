@@ -108,7 +108,7 @@ a { color: inherit; text-underline-offset: .25em; }
   view-transition-name: portfolio-header;
 }
 
-.site-header :is(.wordmark, summary, .site-menu-panel) { pointer-events: auto; }
+.site-header :is(.wordmark, summary, .site-menu-panel, .site-header-actions) { pointer-events: auto; }
 .wordmark { width: fit-content; text-decoration: none; }
 .site-header-controls {
   grid-area: 1 / 2;
@@ -296,6 +296,12 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   .site-header { display: flex; justify-content: space-between; }
   .site-menu { display: block; }
   .site-status { display: none; }
+  .site-header-actions {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+  }
+  .site-menu[open] + .site-header-actions { visibility: hidden; }
   html:has(.site-menu[open]) { overflow: hidden; }
   html:has(.site-menu[open]) :is(main, .site-footer, .skip-link) { interactivity: inert; }
   .intro { grid-template-columns: 1fr; gap: 12px; }

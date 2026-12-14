@@ -5,34 +5,24 @@ import FeaturedWork from '../../components/FeaturedWork.astro';
 import Icon from '../../components/Icon.astro';
 import { catalogueOrder } from '../../data/featured-projects';
 
-const sectors = [...new Set(catalogueOrder.map(({ sector }) => sector))];
 const views = [
   { value: 'cards', label: 'Cards', icon: 'grid-2x2', fallback: '⊞' },
   { value: 'full', label: 'Full screen', icon: 'fullscreen', fallback: '⛶' },
 ] as const;
 ---
 <Portfolio title="Works · AD²" description="Selected projects in digital design, art direction and visual identity.">
+  <div slot="header-actions" class="works-views" id="works-views" role="group" aria-label="Project layout" hidden>
+    {views.map(({ value, label, icon, fallback }) => (
+      <button type="button" data-view-option={value} aria-label={label} title={label} aria-pressed={value === 'cards'} aria-controls="works-projects works-presentation">
+        <Icon name={icon} {fallback} />
+      </button>
+    ))}
+  </div>
   <portfolio-works data-view="cards" aria-labelledby="section-page-title">
     <h1 id="section-page-title" class="type-h1" tabindex="-1">Works</h1>
-    <div class="works-toolbar" data-divider="top" hidden>
-      <div class="works-filters" role="group" aria-label="Project categories">
-        <button type="button" class="type-label" data-sector-filter="" aria-pressed="true" aria-controls="works-projects">All projects</button>
-        {sectors.map(sector => (
-          <button type="button" class="type-label" data-sector-filter={sector} aria-pressed="false" aria-controls="works-projects">{sector}</button>
-        ))}
-      </div>
-      <div class="works-views" role="group" aria-label="Project layout">
-        {views.map(({ value, label, icon, fallback }) => (
-          <button type="button" data-view-option={value} aria-label={label} title={label} aria-pressed={value === 'cards'} aria-controls="works-projects works-presentation">
-            <Icon name={icon} {fallback} />
-          </button>
-        ))}
-      </div>
-    </div>
-    <p class="visually-hidden" role="status" data-works-status></p>
     <ul class="works-projects" id="works-projects">
       {catalogueOrder.map(({ slug, title, sector, cover, year }) => (
-        <li data-sector={sector}>
+        <li>
           <a class="works-project" href={`/works/${slug}/`}>
             <div class="works-cover">
               <Image src={cover} alt="" quality={93} widths={[480, 800, 1200, 1920]} sizes="(max-width: 680px) 100vw, 50vw" />
@@ -57,32 +47,27 @@ const views = [
     padding: round(clamp(48px, 10vw, 160px), var(--space-unit)) var(--gutter)
       round(clamp(64px, 10vw, 144px), var(--space-unit));
   }
-  h1 { margin-block-end: 20px; }
   h1:focus { outline: none; }
-  .works-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 16px;
-    padding-block: 8px;
-  }
   [hidden] { display: none !important; }
-  .works-filters { display: grid; justify-items: start; }
-  .works-views { display: flex; align-items: start; }
-  .works-toolbar button {
-    padding: 0;
+  .works-views { display: flex; }
+  .works-views button {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
     min-block-size: 44px;
+    padding: 0;
     border: 0;
-    color: var(--ink);
+    color: inherit;
     background: transparent;
+    font-size: 20px;
     cursor: pointer;
     opacity: .5;
     transition: opacity 180ms ease-out;
   }
-  .works-toolbar button:is([aria-pressed="true"], :hover, :focus-visible) { opacity: 1; }
-  .works-filters button { min-block-size: 32px; text-align: start; text-underline-offset: .25em; }
-  .works-filters button:is(:hover, :focus-visible) { text-decoration: underline; }
-  .works-views button { display: grid; place-items: center; inline-size: 44px; font-size: 20px; }
-  .works-views button:last-child { margin-inline-end: -12px; }
+  .works-views button:is([aria-pressed="true"], :hover, :focus-visible) { opacity: 1; }
+  @media (min-width: 1200px) {
+    .works-views { margin-inline-end: -12px; }
+  }
   .works-projects {
     --works-offset: round(clamp(80px, 19vw, 384px), var(--space-unit));
     display: grid;
@@ -90,13 +75,10 @@ const views = [
     align-items: start;
     gap: round(clamp(96px, 13vw, 256px), var(--space-unit)) var(--gutter);
     margin: 32px 0 0;
-    padding: 0;
+    padding: 0 0 var(--works-offset);
     list-style: none;
   }
-  .works-projects:has(li:nth-child(2 of :not([hidden]))) {
-    padding-block-end: var(--works-offset);
-  }
-  .works-projects li:nth-child(even of :not([hidden])) { translate: 0 var(--works-offset); }
+  .works-projects li:nth-child(even) { translate: 0 var(--works-offset); }
   .works-project { display: block; position: relative; isolation: isolate; text-decoration: none; }
   .works-cover { aspect-ratio: 16 / 10; overflow: clip; }
   .works-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -109,30 +91,17 @@ const views = [
   }
   .works-year, .works-sector { color: var(--muted); }
   [data-view="full"] { padding: 0; margin-block-start: calc(-1 * var(--header-height)); }
-  [data-view="full"] .works-toolbar {
-    position: fixed;
-    inset: auto var(--gutter) max(12px, env(safe-area-inset-bottom)) auto;
-    z-index: 2;
-    display: block;
-    padding: 0;
-  }
-  [data-view="full"] .works-toolbar::before,
-  [data-view="full"] .works-filters { display: none; }
-  @media (prefers-contrast: no-preference) and (forced-colors: none) {
-    [data-view="full"] .works-toolbar { mix-blend-mode: difference; }
-  }
 
   @media (hover: hover) {
     .works-meta { opacity: 0; transition: opacity 240ms var(--text-reveal-ease); }
     .works-project:is(:hover, :focus-visible) .works-meta { opacity: 1; }
   }
   @media (max-width: 680px) {
-    .works-projects { grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
-    .works-projects:has(li:nth-child(2 of :not([hidden]))) { padding-block-end: 0; }
-    .works-projects li:nth-child(even of :not([hidden])) { translate: none; }
+    .works-projects { grid-template-columns: minmax(0, 1fr); row-gap: 64px; padding-block-end: 0; }
+    .works-projects li:nth-child(even) { translate: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .works-toolbar button, .works-meta { transition: none; }
+    .works-views button, .works-meta { transition: none; }
   }
 </style>
 
@@ -142,30 +111,17 @@ const views = [
     private animation?: Animation;
 
     connectedCallback() {
-      const toolbar = this.querySelector<HTMLElement>('.works-toolbar');
+      const switcher = document.getElementById('works-views');
       const heading = this.querySelector('h1');
       const results = this.querySelector<HTMLUListElement>('.works-projects');
       const presentation = this.querySelector<HTMLElement>('#works-presentation');
-      const status = this.querySelector('[data-works-status]');
-      if (!toolbar || !heading || !results || !presentation || !status) return;
+      if (!switcher || !heading || !results || !presentation) return;
 
-      const views = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-view-option]')];
-      const filters = [...toolbar.querySelectorAll<HTMLButtonElement>('[data-sector-filter]')];
-      const projects = [...results.querySelectorAll<HTMLElement>('[data-sector]')];
+      const views = switcher.querySelectorAll<HTMLButtonElement>('[data-view-option]');
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       this.controller = new AbortController();
       const { signal } = this.controller;
-      toolbar.hidden = false;
-
-      const refresh = () => {
-        this.animation?.cancel();
-        if (!reducedMotion.matches) {
-          this.animation = results.animate(
-            [{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-            { duration: 320, easing: 'cubic-bezier(.25, .58, .3, 1)' },
-          );
-        }
-      };
+      switcher.hidden = false;
 
       views.forEach(button => button.addEventListener('click', () => {
         if (button.getAttribute('aria-pressed') === 'true') return;
@@ -176,17 +132,13 @@ const views = [
         presentation.hidden = !full;
         views.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (!full) refresh();
-      }, { signal }));
-
-      filters.forEach(button => button.addEventListener('click', () => {
-        if (button.getAttribute('aria-pressed') === 'true') return;
-        const sector = button.dataset.sectorFilter;
-        projects.forEach(project => { project.hidden = Boolean(sector && project.dataset.sector !== sector); });
-        filters.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-        const count = projects.filter(project => !project.hidden).length;
-        status.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
-        refresh();
+        this.animation?.cancel();
+        if (!full && !reducedMotion.matches) {
+          this.animation = results.animate(
+            [{ opacity: .45, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 320, easing: 'cubic-bezier(.25, .58, .3, 1)' },
+          );
+        }
       }, { signal }));
     }
 
