@@ -122,7 +122,7 @@ import { spaceFrames } from '../data/space';
     transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
   }
   [data-pannable] .space-caption { display: flex; }
-  [data-moving] .space-caption { opacity: 0; visibility: hidden; }
+  :is([data-overview], [data-moving]) .space-caption { opacity: 0; visibility: hidden; }
   .space-caption [data-active-title] { min-inline-size: 0; overflow-wrap: anywhere; }
   .space-caption a {
     flex: none;
@@ -134,7 +134,7 @@ import { spaceFrames } from '../data/space';
     text-decoration: none;
     pointer-events: auto;
   }
-  [data-moving] .space-caption a { pointer-events: none; }
+  :is([data-overview], [data-moving]) .space-caption a { pointer-events: none; }
   .space-caption a:is(:hover, :focus-visible) { text-decoration: underline; }
   @media (min-width: 1200px) {
     .space-caption {
@@ -162,7 +162,9 @@ import { spaceFrames } from '../data/space';
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  [data-pannable]:not([data-moving]) .space-frame:not([data-active]) img { filter: blur(5px) brightness(.8); }
+  [data-pannable]:not([data-overview], [data-moving]) .space-frame:not([data-active]) img {
+    filter: blur(5px) brightness(.8);
+  }
   @media (prefers-reduced-motion: no-preference) {
     [data-pannable] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
   }
