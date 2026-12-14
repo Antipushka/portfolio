@@ -9,9 +9,9 @@ interface Props {
 const { inHero = false } = Astro.props;
 ---
 <section class:list={['floating-shots', { 'in-hero': inHero }]} aria-labelledby="floating-shots-title">
-  <h2 id="floating-shots-title" class="visually-hidden">Shots</h2>
+  <h2 id="floating-shots-title" class="visually-hidden">Space</h2>
   <shot-strip>
-    <a class="shots-window" href="/shots/" aria-label="Explore Shots">
+    <a class="shots-window" href="/space/" aria-label="Explore Space">
       <div class="shots-track" aria-hidden="true">
         {[0, 1].map((copy) => (
           <div class="shots-run" data-copy={copy}>

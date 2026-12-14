@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import SectionPage from '../layouts/SectionPage.astro';
+import Portfolio from '../layouts/Portfolio.astro';
 import { shots } from '../data/shots';
 
 const previews = await Promise.all(shots.map(({ image }) =>
@@ -9,75 +9,91 @@ const previews = await Promise.all(shots.map(({ image }) =>
 ));
 
 ---
-<SectionPage title="Shots" description="Design explorations and details from selected projects.">
-  <shot-feed>
-    <ul class="shot-masonry" aria-label="Project images">
-      {shots.map(({ image, alt, title, slug }, index) => (
-        <li class="shot">
-          <figure>
-            <a
-              class="shot-link"
-              href={previews[index].src}
-              data-astro-reload
-              data-case-url={`/works/${slug}/`}
-              data-shot-title={title}
-              aria-label={`View image: ${alt}`}
-            >
-              <Image
-                src={image}
-                alt={alt}
-                widths={[480, 800]}
-                sizes="(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 25vw"
-                loading={index < 2 ? 'eager' : 'lazy'}
-              />
-            </a>
-          </figure>
-        </li>
-      ))}
-    </ul>
-    <dialog class="shot-preview" aria-labelledby="shot-preview-title">
-      <div class="shot-preview-backdrop" aria-hidden="true"></div>
-      <div class="shot-preview-content">
-        <div class="shot-preview-frame">
-          <img data-detail-image alt="" />
-          <div class="shot-preview-actions">
-            <h2 class="type-h3" id="shot-preview-title" tabindex="-1" autofocus></h2>
-            <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
-          </div>
-        </div>
-        <form method="dialog">
-          <button class="type-label" type="submit" aria-label="Close image"><Icon name="close" fallback="Close" /></button>
-        </form>
+<Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects.">
+  <section class="space" aria-labelledby="section-page-title">
+    <header class="space-header" data-divider="bottom">
+      <h1 id="section-page-title" tabindex="-1" class="type-h1">Space</h1>
+      <span class="space-hint type-label" id="space-hint">
+        Drag to explore<span class="visually-hidden">, or use the arrow keys</span>
+      </span>
+    </header>
+    <shot-feed>
+      <div class="space-viewport" role="region" aria-label="Project images" aria-describedby="space-hint">
+        <ul class="shot-grid">
+          {shots.map(({ image, alt, title, slug }, index) => (
+            <li class="shot" style={{ '--shot-ratio': image.width / image.height }}>
+              <figure>
+                <a
+                  class="shot-link"
+                  href={previews[index].src}
+                  data-astro-reload
+                  draggable="false"
+                  data-case-url={`/works/${slug}/`}
+                  data-shot-title={title}
+                  aria-label={`View image: ${alt}`}
+                >
+                  <Image
+                    src={image}
+                    alt={alt}
+                    widths={[480, 800]}
+                    sizes="(max-width: 680px) 42vw, (max-width: 1600px) 25vw, 360px"
+                    loading={index < 4 ? 'eager' : 'lazy'}
+                    draggable={false}
+                  />
+                </a>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
-    </dialog>
-  </shot-feed>
-</SectionPage>
+      <dialog class="shot-preview" aria-labelledby="shot-preview-title">
+        <div class="shot-preview-backdrop" aria-hidden="true"></div>
+        <div class="shot-preview-content">
+          <div class="shot-preview-frame">
+            <img data-detail-image alt="" />
+            <div class="shot-preview-actions">
+              <h2 class="type-h3" id="shot-preview-title" tabindex="-1" autofocus></h2>
+              <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
+            </div>
+          </div>
+          <form method="dialog">
+            <button class="type-label" type="submit" aria-label="Close image"><Icon name="close" fallback="Close" /></button>
+          </form>
+        </div>
+      </dialog>
+    </shot-feed>
+  </section>
+</Portfolio>
 
 <style>
   :global(#section-page-title:focus) { outline: none; }
-  shot-feed { display: block; }
-  .shot-masonry {
-    --shot-columns: 4;
-    --shot-gap: var(--gutter);
-    columns: var(--shot-columns);
-    column-gap: var(--shot-gap);
+  :global(html:has(.space)) { scrollbar-gutter: stable; }
+  .space {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100svh;
+    padding-block-start: calc(var(--header-height) + 24px);
+  }
+  .space-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-inline: var(--gutter);
+    padding-block-end: 16px;
+  }
+  .space-hint { display: none; color: var(--muted); text-align: end; }
+  .space:has([data-pannable]) .space-hint { display: inline; }
+  shot-feed { display: block; flex: 1; }
+  .shot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-items: start;
+    gap: var(--gutter);
     margin: 0;
-    padding: 0;
+    padding: var(--gutter);
     list-style: none;
   }
-  .shot { break-inside: avoid; margin-block-end: var(--gutter); }
-  shot-feed[data-packed] .shot-masonry {
-    display: grid;
-    grid-template-columns: repeat(var(--shot-columns), minmax(0, 1fr));
-    grid-auto-rows: 1px;
-    grid-auto-flow: dense;
-  }
-  shot-feed[data-packed] .shot {
-    grid-row-end: span var(--shot-rows, 1);
-    align-self: start;
-    margin: 0;
-  }
-  shot-feed[data-packed] .shot figure { padding-block-end: var(--shot-gap); }
   .shot figure { margin: 0; }
   .shot-link { display: block; }
   .shot-link img {
@@ -87,8 +103,26 @@ const previews = await Promise.all(shots.map(({ image }) =>
     border-radius: 6px;
     background: var(--line);
   }
-  @media (max-width: 1100px) { .shot-masonry { --shot-columns: 3; } }
-  @media (max-width: 680px) { .shot-masonry { --shot-columns: 2; --shot-gap: 12px; } }
+  .space-viewport[data-pannable] {
+    position: relative;
+    block-size: max(320px, calc(100svh - var(--header-height) - 120px));
+    overflow: clip;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .space-viewport[data-pannable]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  [data-pannable] .shot-grid { display: block; padding: 0; }
+  [data-pannable] .shot {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: min(var(--space-card-width), calc(var(--space-card-height) * var(--shot-ratio)));
+  }
+  [data-pannable] .shot-link { cursor: pointer; }
+  [data-pannable][data-dragging], [data-dragging] .shot-link { cursor: grabbing; }
+  @media (max-width: 680px) {
+    .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   .shot-preview {
     --preview-top: max(var(--gutter), env(safe-area-inset-top));
@@ -105,7 +139,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     max-height: none;
     overflow: visible;
   }
-  :global(html:has(.shot-preview[open])) { overflow: hidden; scrollbar-gutter: stable; }
+  :global(html:has(.shot-preview[open])) { overflow: hidden; }
   .shot-preview::backdrop { background: transparent; }
   .shot-preview-backdrop {
     position: fixed;
@@ -185,26 +219,18 @@ const previews = await Promise.all(shots.map(({ image }) =>
 </style>
 
 <script>
+  import { enableSpacePan } from '../scripts/space-pan';
+
   class ShotFeed extends HTMLElement {
     private controller?: AbortController;
-    private resizeObserver?: ResizeObserver;
     private openingAnimation?: Animation;
 
     connectedCallback() {
-      if ('ResizeObserver' in window) {
-        this.dataset.packed = '';
-        const sizeCard = (figure: Element) => {
-          const card = figure.closest<HTMLElement>('.shot');
-          card?.style.setProperty('--shot-rows', String(Math.ceil(figure.getBoundingClientRect().height)));
-        };
-        this.resizeObserver = new ResizeObserver((entries) => {
-          entries.forEach(({ target }) => sizeCard(target));
-        });
-        this.querySelectorAll('.shot figure').forEach((figure) => {
-          sizeCard(figure);
-          this.resizeObserver?.observe(figure);
-        });
-      }
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const viewport = this.querySelector<HTMLElement>('.space-viewport');
+      if (viewport) enableSpacePan(viewport, reducedMotion, signal);
 
       const dialog = this.querySelector('dialog');
       const backdrop = dialog?.querySelector('.shot-preview-backdrop');
@@ -213,9 +239,6 @@ const previews = await Promise.all(shots.map(({ image }) =>
       const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
       if (!dialog || !image || !title || !projectLink || typeof dialog.showModal !== 'function') return;
 
-      this.controller = new AbortController();
-      const { signal } = this.controller;
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('.shot-link'));
       let opener: HTMLAnchorElement | undefined;
       let currentIndex = -1;
@@ -274,7 +297,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
       };
 
       this.addEventListener('click', (event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('.shot-link');
         if (!link || dialog.open) return;
@@ -350,7 +373,6 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
     disconnectedCallback() {
       this.controller?.abort();
-      this.resizeObserver?.disconnect();
       this.openingAnimation?.cancel();
       const dialog = this.querySelector('dialog');
       if (dialog?.open) dialog.close();
