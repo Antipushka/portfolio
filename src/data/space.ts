@@ -40,10 +40,10 @@ const floatingFrameNames: Partial<Record<(typeof frameOrder)[number][0], string>
   morant: 'product-page',
 };
 
-export const shots = frameOrder.map(([folder, name]) => {
+export const spaceFrames = frameOrder.map(([folder, name]) => {
   const project = projectsByFolder.get(folder);
   const frame = project?.chapters.flatMap(({ images }) => images).find(image => image.name === name);
-  if (!project || !frame) throw new Error(`Missing Shots frame: ${folder}/${name}`);
+  if (!project || !frame) throw new Error(`Missing Space frame: ${folder}/${name}`);
 
   return {
     image: frame.image,
@@ -54,4 +54,4 @@ export const shots = frameOrder.map(([folder, name]) => {
   };
 });
 
-export const floatingShots = shots.filter(({ floating }) => floating);
+export const floatingSpace = spaceFrames.filter(({ floating }) => floating);

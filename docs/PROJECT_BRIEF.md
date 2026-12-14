@@ -7,9 +7,9 @@ AD² is Dmitriy Antipin's personal professional portfolio, not a studio website.
 - Home: introduction and selected work.
 - Works: curated complete cases; deliberately limited quantity.
 - Case study: individual color theme based on each specific project, not industry. Shared layout, type, navigation and motion; theme-aware text, borders and footer. Links to project publications on Behance and Dprofile are standard; Live Website optional. Hide missing links; external links open in new tabs.
-- Space: a gallery of the owner's interface work on a grid that wraps horizontally and vertically. Drag, swipe or use arrow keys to explore. Select a frame to open it at a larger size, with a View project link when a published case exists.
+- Space: a gallery of the owner's interface work on a grid that wraps horizontally and vertically. Drag, swipe or use arrow keys to explore. Frames grow as they approach the center, and each movement settles with one frame centered. Select a frame to open it at a larger size, with a View project link when a published case exists.
 - About, Contact, Journal, individual Article, Privacy and 404 retained.
-- Remove Archive and Careers. Space replaces Shots, with the previous URL redirecting to Space.
+- Remove Archive and Careers. Space includes a redirect from the previous gallery URL.
 - Works = experience; Space = visual craft; Journal = expertise.
 
 ## Visual direction

@@ -15,9 +15,9 @@ All 83 images were visually reviewed in contact sheets. The Kestrel laptop/home 
 
 `src/data/local-project-images.json` records each source filename, destination, chapter, English alt text and source SHA-256. The import script reads PNGs and writes only WebP files under `src/assets/projects/`. Original dimensions, aspect ratios and embedded ICC profiles are retained; WebP quality is 93, method 6. Total source size: 112,593,203 bytes; optimized master size: 16,561,326 bytes (85.3% reduction).
 
-Astro generates responsive WebP derivatives at build time: 480/800/1200/1920 px for home and case images; 480/800/1200 px for Work/related cards. Existing smaller sizes remain available for Shots and other previews. Home/case/card derivatives explicitly use quality 93. The cover containers retain their existing dimensions and use `object-fit: contain` to show the complete original composition. On narrow screens this leaves background space within the existing viewport-height home cards.
+Astro generates responsive WebP derivatives at build time: 480/800/1200/1920 px for home and case images; 480/800/1200 px for Work/related cards. Existing smaller sizes remain available for Space and other previews. Home/case/card derivatives explicitly use quality 93. The cover containers retain their existing dimensions and use `object-fit: contain` to show the complete original composition. On narrow screens this leaves background space within the existing viewport-height home cards.
 
-Removed superseded `fara/photography.webp` and `morant/positioning.webp`. Fara references in Shots, the floating strip and Journal now use the current development-page image. The unrelated Hakea sample and its assets remain intact. The previous Figma import manifest remains historical; this refresh uses the local manifest.
+Removed superseded `fara/photography.webp` and `morant/positioning.webp`. Fara references in Space, the floating strip and Journal now use the current development-page image. The unrelated Hakea sample and its assets remain intact. The previous Figma import manifest remains historical; this refresh uses the local manifest.
 
 ## Reproduce
 
@@ -36,7 +36,7 @@ The importer checks source SHA-256 values before and after conversion and verifi
 
 - Astro check: 0 errors, 0 warnings, 0 hints.
 - Production build: 11 pages; 459 optimized image transformations.
-- Chrome at 1440×900 and 390×900: home, Work, all four cases, Shots and Journal return 200, with no broken sourced images, horizontal overflow or JavaScript errors.
+- Chrome at 1440×900 and 390×900: home, Work, all four cases, Space and Journal return 200, with no broken sourced images, horizontal overflow or JavaScript errors.
 - Verified responsive `srcset` and `contain` on home, Work and related-project covers.
-- Verified home → Kestrel → browser Back, and Shots preview open/Escape close.
+- Verified home → Kestrel → browser Back, and Space preview open/Escape close.
 - Inspected desktop/mobile screenshots of Work, home and the Alcove case. Original source checksums and all 83 optimized master dimensions verified.

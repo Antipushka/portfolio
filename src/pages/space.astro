@@ -2,9 +2,9 @@
 import { Image, getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import Portfolio from '../layouts/Portfolio.astro';
-import { shots } from '../data/shots';
+import { spaceFrames } from '../data/space';
 
-const previews = await Promise.all(shots.map(({ image }) =>
+const previews = await Promise.all(spaceFrames.map(({ image }) =>
   getImage({ src: image, width: Math.min(image.width, 1200) })
 ));
 
@@ -17,19 +17,19 @@ const previews = await Promise.all(shots.map(({ image }) =>
         Drag to explore<span class="visually-hidden">, or use the arrow keys</span>
       </span>
     </header>
-    <shot-feed>
+    <space-gallery>
       <div class="space-viewport" role="region" aria-label="Project images" aria-describedby="space-hint">
-        <ul class="shot-grid">
-          {shots.map(({ image, alt, title, slug }, index) => (
-            <li class="shot" style={{ '--shot-ratio': image.width / image.height }}>
+        <ul class="space-grid">
+          {spaceFrames.map(({ image, alt, title, slug }, index) => (
+            <li class="space-frame" style={{ '--space-frame-ratio': image.width / image.height }}>
               <figure>
                 <a
-                  class="shot-link"
+                  class="space-frame-link"
                   href={previews[index].src}
                   data-astro-reload
                   draggable="false"
                   data-case-url={`/works/${slug}/`}
-                  data-shot-title={title}
+                  data-frame-title={title}
                   aria-label={`View image: ${alt}`}
                 >
                   <Image
@@ -46,13 +46,13 @@ const previews = await Promise.all(shots.map(({ image }) =>
           ))}
         </ul>
       </div>
-      <dialog class="shot-preview" aria-labelledby="shot-preview-title">
-        <div class="shot-preview-backdrop" aria-hidden="true"></div>
-        <div class="shot-preview-content">
-          <div class="shot-preview-frame">
+      <dialog class="space-preview" aria-labelledby="space-preview-title">
+        <div class="space-preview-backdrop" aria-hidden="true"></div>
+        <div class="space-preview-content">
+          <div class="space-preview-frame">
             <img data-detail-image alt="" />
-            <div class="shot-preview-actions">
-              <h2 class="type-h3" id="shot-preview-title" tabindex="-1" autofocus></h2>
+            <div class="space-preview-actions">
+              <h2 class="type-h3" id="space-preview-title" tabindex="-1" autofocus></h2>
               <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
             </div>
           </div>
@@ -61,7 +61,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
           </form>
         </div>
       </dialog>
-    </shot-feed>
+    </space-gallery>
   </section>
 </Portfolio>
 
@@ -74,6 +74,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
     min-block-size: 100svh;
     padding-block-start: calc(var(--header-height) + 24px);
   }
+  .space:has([data-pannable]) { block-size: max(480px, 100svh); }
   .space-header {
     display: flex;
     align-items: baseline;
@@ -84,8 +85,9 @@ const previews = await Promise.all(shots.map(({ image }) =>
   }
   .space-hint { display: none; color: var(--muted); text-align: end; }
   .space:has([data-pannable]) .space-hint { display: inline; }
-  shot-feed { display: block; flex: 1; }
-  .shot-grid {
+  space-gallery { display: block; flex: 1; }
+  space-gallery:has([data-pannable]) { display: flex; flex-direction: column; }
+  .space-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     align-items: start;
@@ -94,9 +96,9 @@ const previews = await Promise.all(shots.map(({ image }) =>
     padding: var(--gutter);
     list-style: none;
   }
-  .shot figure { margin: 0; }
-  .shot-link { display: block; }
-  .shot-link img {
+  .space-frame figure { margin: 0; }
+  .space-frame-link { display: block; }
+  .space-frame-link img {
     display: block;
     width: 100%;
     height: auto;
@@ -105,26 +107,26 @@ const previews = await Promise.all(shots.map(({ image }) =>
   }
   .space-viewport[data-pannable] {
     position: relative;
-    block-size: max(320px, calc(100svh - var(--header-height) - 120px));
+    flex: 1;
     overflow: clip;
     cursor: grab;
     touch-action: none;
     user-select: none;
   }
   .space-viewport[data-pannable]:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-  [data-pannable] .shot-grid { display: block; padding: 0; }
-  [data-pannable] .shot {
+  [data-pannable] .space-grid { display: block; padding: 0; }
+  [data-pannable] .space-frame {
     position: absolute;
     inset: 0 auto auto 0;
-    inline-size: min(var(--space-card-width), calc(var(--space-card-height) * var(--shot-ratio)));
+    inline-size: min(var(--space-card-width), calc(var(--space-card-height) * var(--space-frame-ratio)));
   }
-  [data-pannable] .shot-link { cursor: pointer; }
-  [data-pannable][data-dragging], [data-dragging] .shot-link { cursor: grabbing; }
+  [data-pannable] .space-frame-link { cursor: pointer; }
+  [data-pannable][data-dragging], [data-dragging] .space-frame-link { cursor: grabbing; }
   @media (max-width: 680px) {
-    .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  .shot-preview {
+  .space-preview {
     --preview-top: max(var(--gutter), env(safe-area-inset-top));
     --preview-bottom: max(var(--gutter), env(safe-area-inset-bottom));
     position: fixed;
@@ -139,9 +141,9 @@ const previews = await Promise.all(shots.map(({ image }) =>
     max-height: none;
     overflow: visible;
   }
-  :global(html:has(.shot-preview[open])) { overflow: hidden; }
-  .shot-preview::backdrop { background: transparent; }
-  .shot-preview-backdrop {
+  :global(html:has(.space-preview[open])) { overflow: hidden; }
+  .space-preview::backdrop { background: transparent; }
+  .space-preview-backdrop {
     position: fixed;
     inset: 0;
     width: 100vw;
@@ -151,33 +153,33 @@ const previews = await Promise.all(shots.map(({ image }) =>
     backdrop-filter: blur(8px);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .shot-preview[open] .shot-preview-backdrop { animation: shot-backdrop-in 420ms ease-out; }
+    .space-preview[open] .space-preview-backdrop { animation: space-backdrop-in 420ms ease-out; }
   }
-  @keyframes shot-backdrop-in {
+  @keyframes space-backdrop-in {
     from {
       background: transparent;
       -webkit-backdrop-filter: blur(0);
       backdrop-filter: blur(0);
     }
   }
-  .shot-preview-content {
+  .space-preview-content {
     position: relative;
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     height: 100%;
   }
-  .shot-preview-frame {
+  .space-preview-frame {
     display: flex;
     flex-direction: column;
     justify-content: center;
     min-height: 0;
   }
-  .shot-preview form {
+  .space-preview form {
     display: grid;
     justify-items: center;
     padding-block: 8px 12px;
   }
-  .shot-preview button {
+  .space-preview button {
     appearance: none;
     display: grid;
     place-items: center;
@@ -191,22 +193,22 @@ const previews = await Promise.all(shots.map(({ image }) =>
     outline: none;
     -webkit-tap-highlight-color: transparent;
   }
-  .shot-preview button:focus-visible {
+  .space-preview button:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
-  .shot-preview button :global(.ui-icon) { inline-size: 24px; block-size: 24px; }
-  .shot-preview img {
+  .space-preview button :global(.ui-icon) { inline-size: 24px; block-size: 24px; }
+  .space-preview img {
     display: block;
     width: 100%;
     height: auto;
     min-height: 0;
     object-fit: contain;
   }
-  .shot-preview-actions {
+  .space-preview-actions {
     flex: none;
     align-self: center;
-    width: var(--shot-image-width, 100%);
+    width: var(--space-image-width, 100%);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -214,14 +216,14 @@ const previews = await Promise.all(shots.map(({ image }) =>
     gap: 8px 12px;
     padding-block: 16px;
   }
-  .shot-preview-actions h2:focus { outline: none; }
-  .shot-preview-actions a { margin-inline-start: auto; text-align: end; }
+  .space-preview-actions h2:focus { outline: none; }
+  .space-preview-actions a { margin-inline-start: auto; text-align: end; }
 </style>
 
 <script>
   import { enableSpacePan } from '../scripts/space-pan';
 
-  class ShotFeed extends HTMLElement {
+  class SpaceGallery extends HTMLElement {
     private controller?: AbortController;
     private openingAnimation?: Animation;
 
@@ -233,13 +235,13 @@ const previews = await Promise.all(shots.map(({ image }) =>
       if (viewport) enableSpacePan(viewport, reducedMotion, signal);
 
       const dialog = this.querySelector('dialog');
-      const backdrop = dialog?.querySelector('.shot-preview-backdrop');
+      const backdrop = dialog?.querySelector('.space-preview-backdrop');
       const image = dialog?.querySelector<HTMLImageElement>('[data-detail-image]');
-      const title = dialog?.querySelector<HTMLHeadingElement>('#shot-preview-title');
+      const title = dialog?.querySelector<HTMLHeadingElement>('#space-preview-title');
       const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
       if (!dialog || !image || !title || !projectLink || typeof dialog.showModal !== 'function') return;
 
-      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('.shot-link'));
+      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('.space-frame-link'));
       let opener: HTMLAnchorElement | undefined;
       let currentIndex = -1;
       let touchStart: { id: number; x: number; y: number } | undefined;
@@ -255,7 +257,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
         // The actual image can be narrower than its object-fit box.
         const visibleWidth = Math.min(image.clientWidth, image.clientHeight * width / height);
-        dialog.style.setProperty('--shot-image-width', `${visibleWidth}px`);
+        dialog.style.setProperty('--space-image-width', `${visibleWidth}px`);
       };
       image.addEventListener('load', alignActions, { signal });
       window.addEventListener('resize', alignActions, { signal });
@@ -265,7 +267,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
         signal.addEventListener('abort', () => previewObserver.disconnect(), { once: true });
       }
 
-      const showShot = (index: number) => {
+      const showFrame = (index: number) => {
         currentIndex = index;
         const link = links[index];
         const thumbnail = currentThumbnail();
@@ -278,7 +280,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
         image.src = hasThumbnail ? thumbnailSrc : link.href;
         image.alt = thumbnail?.alt ?? '';
         image.style.aspectRatio = width && height ? `${width} / ${height}` : '';
-        title.textContent = link.dataset.shotTitle ?? '';
+        title.textContent = link.dataset.frameTitle ?? '';
         projectLink.href = link.dataset.caseUrl ?? '/works/';
         alignActions();
 
@@ -299,14 +301,14 @@ const previews = await Promise.all(shots.map(({ image }) =>
       this.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         if (!(event.target instanceof Element)) return;
-        const link = event.target.closest<HTMLAnchorElement>('.shot-link');
+        const link = event.target.closest<HTMLAnchorElement>('.space-frame-link');
         if (!link || dialog.open) return;
         const index = links.indexOf(link);
         if (index < 0) return;
 
         event.preventDefault();
         opener = link;
-        const origin = showShot(index);
+        const origin = showFrame(index);
         dialog.showModal();
         alignActions();
         title.focus({ preventScroll: true });
@@ -351,7 +353,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
 
         if (event.cancelable) event.preventDefault();
         const direction = dx < 0 ? 1 : -1;
-        showShot((currentIndex + direction + links.length) % links.length);
+        showFrame((currentIndex + direction + links.length) % links.length);
       }, { signal, passive: false });
       dialog.addEventListener('click', (event) => {
         if (event.target === backdrop || event.target === dialog) dialog.close();
@@ -367,7 +369,7 @@ const previews = await Promise.all(shots.map(({ image }) =>
         opener?.focus({ preventScroll: true });
         image.removeAttribute('src');
         image.style.removeProperty('aspect-ratio');
-        dialog.style.removeProperty('--shot-image-width');
+        dialog.style.removeProperty('--space-image-width');
       }, { signal });
     }
 
@@ -379,5 +381,5 @@ const previews = await Promise.all(shots.map(({ image }) =>
     }
   }
 
-  customElements.define('shot-feed', ShotFeed);
+  customElements.define('space-gallery', SpaceGallery);
 </script>

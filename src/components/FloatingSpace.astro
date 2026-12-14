@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { floatingSpace } from '../data/space';
+
+interface Props {
+  inHero?: boolean;
+}
+
+const { inHero = false } = Astro.props;
+---
+<section class:list={['floating-space', { 'in-hero': inHero }]} aria-labelledby="floating-space-title">
+  <h2 id="floating-space-title" class="visually-hidden">Space</h2>
+  <space-strip>
+    <a class="space-window" href="/space/" aria-label="Explore Space">
+      <div class="space-track" aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <div class="space-run" data-copy={copy}>
+            {floatingSpace.map(({ image }) => (
+              <Image src={image} alt="" quality={93} widths={[480, 800, 1200]} sizes="(max-width: 680px) 70vw, (max-width: 1500px) 43vw, 720px" />
+            ))}
+          </div>
+        ))}
+      </div>
+    </a>
+  </space-strip>
+</section>
+
+<style>
+  .floating-space { padding-block: round(clamp(92px, 20vw, 232px), var(--space-unit)); }
+  .floating-space.in-hero { padding-block: 0; }
+  space-strip, .space-window { display: block; }
+  .space-window { overflow: clip; }
+  .space-window:focus-visible { outline-offset: -3px; }
+  .space-track { display: flex; width: max-content; }
+  .space-run { display: flex; flex: none; align-items: center; gap: var(--gutter); padding-inline-end: var(--gutter); }
+  .space-run img { display: block; object-fit: cover; width: clamp(180px, 34vw, 500px); height: auto; aspect-ratio: 5 / 4; }
+  .space-run img:nth-child(2n) { width: clamp(170px, 27vw, 400px); aspect-ratio: 3 / 4; }
+  .space-run img:nth-child(3n) { aspect-ratio: 6 / 5; }
+  @media (max-width: 680px) {
+    .space-run img { width: 58vw; }
+    .space-run img:nth-child(2n) { width: 47vw; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    space-strip[data-ready] .space-track { animation: float-space 32s linear infinite; }
+    space-strip[data-ready]:not([data-visible]) .space-track,
+    .space-window:focus-visible .space-track { animation-play-state: paused; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .space-window:hover .space-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .space-window { overflow-x: auto; }
+    .space-run[data-copy="1"] { display: none; }
+  }
+  @keyframes float-space { to { transform: translateX(-50%); } }
+</style>
+
+<script>
+  class SpaceStrip extends HTMLElement {
+    private observer?: IntersectionObserver;
+
+    connectedCallback() {
+      if (!('IntersectionObserver' in window)) return;
+      this.dataset.ready = '';
+      this.observer = new IntersectionObserver(([entry]) => {
+        this.toggleAttribute('data-visible', entry.isIntersecting);
+      });
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+
+  customElements.define('space-strip', SpaceStrip);
+</script>

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
 import AboutReel from '../components/AboutReel.astro';
-import FloatingShots from '../components/FloatingShots.astro';
+import FloatingSpace from '../components/FloatingSpace.astro';
 import Expertise from '../components/Expertise.astro';
 import JournalCarousel from '../components/JournalCarousel.astro';
 import { notes } from '../data/journal';
@@ -53,7 +53,7 @@ const metadata = {
       <AboutReel />
     </div>
   </section>
-  <FloatingShots />
+  <FloatingSpace />
   <Expertise />
   <JournalCarousel id="journal" title="Journal" entries={notes} />
 </Portfolio>
