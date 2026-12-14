@@ -1,12 +1,8 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { spaceFrames } from '../data/space';
-
-const previews = await Promise.all(spaceFrames.map(({ image }) =>
-  getImage({ src: image, width: Math.min(image.width, 1200) })
-));
 
 ---
 <Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects.">
@@ -25,18 +21,16 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
               <figure>
                 <a
                   class="space-frame-link"
-                  href={previews[index].src}
-                  data-astro-reload
+                  href={`/works/${slug}/`}
                   draggable="false"
-                  data-case-url={`/works/${slug}/`}
                   data-frame-title={title}
-                  aria-label={`View image: ${alt}`}
+                  aria-label={`View project: ${title}`}
                 >
                   <Image
                     src={image}
                     alt={alt}
-                    widths={[480, 800, 1200]}
-                    sizes="(max-width: 680px) 76vw, (max-width: 1470px) 49vw, 720px"
+                    widths={[480, 800, 1200, 1600]}
+                    sizes="(max-width: 680px) 92vw, (max-width: 1600px) 70vw, 1120px"
                     loading={index < 4 ? 'eager' : 'lazy'}
                     draggable={false}
                   />
@@ -47,24 +41,9 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
         </ul>
         <div class="space-caption">
           <span class="type-h3" data-active-title></span>
-          <button type="button" class="type-label" data-active-preview>View image <Icon name="arrow-right-up" /></button>
+          <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project <Icon name="arrow-right-up" /></a>
         </div>
       </div>
-      <dialog class="space-preview" aria-labelledby="space-preview-title">
-        <div class="space-preview-backdrop" aria-hidden="true"></div>
-        <div class="space-preview-content">
-          <div class="space-preview-frame">
-            <img data-detail-image alt="" />
-            <div class="space-preview-actions">
-              <h2 class="type-h3" id="space-preview-title" tabindex="-1" autofocus></h2>
-              <a data-case-link href="/works/">View project <Icon name="arrow-right-up" /></a>
-            </div>
-          </div>
-          <form method="dialog">
-            <button class="type-label" type="submit" aria-label="Close image"><Icon name="close" fallback="Close" /></button>
-          </form>
-        </div>
-      </dialog>
     </space-gallery>
   </section>
 </Portfolio>
@@ -81,6 +60,7 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
   .space:has([data-pannable]) {
     position: relative;
     block-size: max(400px, 100svh);
+    margin-block-start: calc(-1 * var(--header-height));
     padding-block-start: 0;
   }
   .space-header {
@@ -134,30 +114,30 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
     display: none;
     z-index: 101;
     position: absolute;
-    inset: var(--space-caption-top) var(--gutter) auto;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 4px 16px;
+    inset: var(--space-caption-top) 0 auto;
+    inline-size: var(--space-caption-width);
+    margin-inline: auto;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
     pointer-events: none;
     transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
   }
   [data-pannable] .space-caption { display: flex; }
   [data-moving] .space-caption { opacity: 0; visibility: hidden; }
-  .space-caption button {
+  .space-caption [data-active-title] { min-inline-size: 0; overflow-wrap: anywhere; }
+  .space-caption a {
+    flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     min-block-size: 44px;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    border: 0;
-    cursor: pointer;
+    text-align: end;
+    text-decoration: none;
     pointer-events: auto;
   }
-  [data-moving] .space-caption button { pointer-events: none; }
-  .space-caption button:is(:hover, :focus-visible) { text-decoration: underline; }
+  [data-moving] .space-caption a { pointer-events: none; }
+  .space-caption a:is(:hover, :focus-visible) { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) {
     .space:has([data-pannable]) .space-header, .space-caption { transition: none; }
   }
@@ -174,98 +154,10 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  .space-preview {
-    --preview-top: max(var(--gutter), env(safe-area-inset-top));
-    --preview-bottom: max(var(--gutter), env(safe-area-inset-bottom));
-    position: fixed;
-    inset: var(--preview-top) 0 auto;
-    margin: 0 auto;
-    padding: 0;
-    border: 0;
-    color: var(--ink);
-    background: transparent;
-    width: min(calc(100% - 2 * var(--gutter)), 1000px);
-    height: calc(100dvh - var(--preview-top) - var(--preview-bottom));
-    max-height: none;
-    overflow: visible;
-  }
-  :global(html:has(.space-preview[open])) { overflow: hidden; }
-  .space-preview::backdrop { background: transparent; }
-  .space-preview-backdrop {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    min-height: 100lvh;
-    background: rgb(0 0 0 / .55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
+  [data-pannable]:not([data-moving]) .space-frame:not([data-active]) img { filter: blur(5px); }
   @media (prefers-reduced-motion: no-preference) {
-    .space-preview[open] .space-preview-backdrop { animation: space-backdrop-in 420ms ease-out; }
+    [data-pannable] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
   }
-  @keyframes space-backdrop-in {
-    from {
-      background: transparent;
-      -webkit-backdrop-filter: blur(0);
-      backdrop-filter: blur(0);
-    }
-  }
-  .space-preview-content {
-    position: relative;
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    height: 100%;
-  }
-  .space-preview-frame {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 0;
-  }
-  .space-preview form {
-    display: grid;
-    justify-items: center;
-    padding-block: 8px 12px;
-  }
-  .space-preview button {
-    appearance: none;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: var(--paper);
-    color: var(--ink);
-    cursor: pointer;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .space-preview button:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
-  .space-preview button :global(.ui-icon) { inline-size: 24px; block-size: 24px; }
-  .space-preview img {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    object-fit: contain;
-  }
-  .space-preview-actions {
-    flex: none;
-    align-self: center;
-    width: var(--space-image-width, 100%);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px 12px;
-    padding-block: 16px;
-  }
-  .space-preview-actions h2:focus { outline: none; }
-  .space-preview-actions a { margin-inline-start: auto; text-align: end; }
 </style>
 
 <script>
@@ -273,159 +165,16 @@ const previews = await Promise.all(spaceFrames.map(({ image }) =>
 
   class SpaceGallery extends HTMLElement {
     private controller?: AbortController;
-    private openingAnimation?: Animation;
 
     connectedCallback() {
-      this.controller = new AbortController();
-      const { signal } = this.controller;
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       const viewport = this.querySelector<HTMLElement>('.space-viewport');
-      if (viewport) enableSpacePan(viewport, reducedMotion, signal);
-
-      const dialog = this.querySelector('dialog');
-      const backdrop = dialog?.querySelector('.space-preview-backdrop');
-      const image = dialog?.querySelector<HTMLImageElement>('[data-detail-image]');
-      const title = dialog?.querySelector<HTMLHeadingElement>('#space-preview-title');
-      const projectLink = dialog?.querySelector<HTMLAnchorElement>('[data-case-link]');
-      if (!dialog || !image || !title || !projectLink || typeof dialog.showModal !== 'function') return;
-
-      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('.space-frame-link'));
-      let opener: HTMLAnchorElement | undefined;
-      let currentIndex = -1;
-      let touchStart: { id: number; x: number; y: number } | undefined;
-
-      const currentThumbnail = () => links[currentIndex]?.querySelector('img');
-
-      const alignActions = () => {
-        if (!dialog.open) return;
-        const thumbnail = currentThumbnail();
-        const width = Number(thumbnail?.getAttribute('width')) || image.naturalWidth;
-        const height = Number(thumbnail?.getAttribute('height')) || image.naturalHeight;
-        if (!width || !height) return;
-
-        // The actual image can be narrower than its object-fit box.
-        const visibleWidth = Math.min(image.clientWidth, image.clientHeight * width / height);
-        dialog.style.setProperty('--space-image-width', `${visibleWidth}px`);
-      };
-      image.addEventListener('load', alignActions, { signal });
-      window.addEventListener('resize', alignActions, { signal });
-      if ('ResizeObserver' in window) {
-        const previewObserver = new ResizeObserver(alignActions);
-        previewObserver.observe(image);
-        signal.addEventListener('abort', () => previewObserver.disconnect(), { once: true });
-      }
-
-      const showFrame = (index: number) => {
-        currentIndex = index;
-        const link = links[index];
-        const thumbnail = currentThumbnail();
-        const thumbnailSrc = thumbnail?.currentSrc;
-        const hasThumbnail = thumbnail?.complete && thumbnail.naturalWidth > 0 && thumbnailSrc;
-        const width = thumbnail?.getAttribute('width');
-        const height = thumbnail?.getAttribute('height');
-
-        this.openingAnimation?.cancel();
-        image.src = hasThumbnail ? thumbnailSrc : link.href;
-        image.alt = thumbnail?.alt ?? '';
-        image.style.aspectRatio = width && height ? `${width} / ${height}` : '';
-        title.textContent = link.dataset.frameTitle ?? '';
-        projectLink.href = link.dataset.caseUrl ?? '/works/';
-        alignActions();
-
-        if (hasThumbnail && thumbnailSrc !== link.href) {
-          // Keep the thumbnail visible until the larger image is decoded.
-          const preview = new Image();
-          preview.src = link.href;
-          void preview.decode().then(() => {
-            if (dialog.open && currentIndex === index) image.src = preview.src;
-          }).catch(() => {
-            // The decoded thumbnail remains visible if the full-size image is unavailable.
-          });
-        }
-
-        return hasThumbnail ? thumbnail.getBoundingClientRect() : undefined;
-      };
-
-      this.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (!(event.target instanceof Element)) return;
-        const link = event.target.closest<HTMLAnchorElement>('.space-frame-link');
-        if (!link || dialog.open) return;
-        const index = links.indexOf(link);
-        if (index < 0) return;
-
-        event.preventDefault();
-        opener = link;
-        const origin = showFrame(index);
-        dialog.showModal();
-        alignActions();
-        title.focus({ preventScroll: true });
-
-        if (origin && !reducedMotion.matches) {
-          const target = image.getBoundingClientRect();
-          // Match the painted image inside object-fit: contain, including in landscape.
-          const growth = Math.min(target.width / origin.width, target.height / origin.height);
-          if (Number.isFinite(growth) && growth > 0) {
-            const x = origin.left + origin.width / 2 - target.left - target.width / 2;
-            const y = origin.top + origin.height / 2 - target.top - target.height / 2;
-            this.openingAnimation = image.animate([
-              { transform: `translate(${x}px, ${y}px) scale(${1 / growth})` },
-              { transform: 'none' },
-            ], { duration: 420, easing: 'cubic-bezier(.2, .75, .25, 1)' });
-          }
-        }
-      }, { signal });
-
-      dialog.addEventListener('touchstart', (event) => {
-        touchStart = undefined;
-        if (event.touches.length !== 1 || links.length < 2) return;
-        if (event.target instanceof Element && event.target.closest('a, button')) return;
-        const touch = event.touches[0];
-        touchStart = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
-      }, { signal, passive: true });
-      dialog.addEventListener('touchmove', (event) => {
-        if (!touchStart) return;
-        const touch = event.touches[0];
-        const dx = Math.abs(touch.clientX - touchStart.x);
-        const dy = Math.abs(touch.clientY - touchStart.y);
-        if (dx > dy * 1.4 && event.cancelable) event.preventDefault();
-      }, { signal, passive: false });
-      dialog.addEventListener('touchcancel', () => { touchStart = undefined; }, { signal });
-      dialog.addEventListener('touchend', (event) => {
-        const touch = event.changedTouches[0];
-        if (!touchStart || touchStart.id !== touch.identifier || currentIndex < 0) return;
-        const dx = touch.clientX - touchStart.x;
-        const dy = touch.clientY - touchStart.y;
-        touchStart = undefined;
-        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-
-        if (event.cancelable) event.preventDefault();
-        const direction = dx < 0 ? 1 : -1;
-        showFrame((currentIndex + direction + links.length) % links.length);
-      }, { signal, passive: false });
-      dialog.addEventListener('click', (event) => {
-        if (event.target === backdrop || event.target === dialog) dialog.close();
-      }, { signal });
-      projectLink.addEventListener('click', (event) => {
-        if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) dialog.close();
-      }, { signal });
-      dialog.addEventListener('close', () => {
-        if (dialog.open) return;
-        this.openingAnimation?.cancel();
-        currentIndex = -1;
-        touchStart = undefined;
-        opener?.focus({ preventScroll: true });
-        image.removeAttribute('src');
-        image.style.removeProperty('aspect-ratio');
-        dialog.style.removeProperty('--space-image-width');
-      }, { signal });
+      if (!viewport) return;
+      this.controller = new AbortController();
+      enableSpacePan(viewport, matchMedia('(prefers-reduced-motion: reduce)'), this.controller.signal);
     }
 
     disconnectedCallback() {
       this.controller?.abort();
-      this.openingAnimation?.cancel();
-      const dialog = this.querySelector('dialog');
-      if (dialog?.open) dialog.close();
     }
   }
 

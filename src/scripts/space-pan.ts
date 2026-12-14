@@ -63,6 +63,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const cards = [...viewport.querySelectorAll<HTMLElement>('.space-frame')];
   const links = [...viewport.querySelectorAll<HTMLAnchorElement>('.space-frame-link')];
   const title = viewport.querySelector<HTMLElement>('[data-active-title]');
+  const projectLink = viewport.querySelector<HTMLAnchorElement>('[data-active-project]');
   if (!cards.length || !links.length) return;
 
   const points = cards.map((_, i): Vector => {
@@ -91,12 +92,12 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
 
   function render() {
     const scene = .64 + .36 * zoom;
-    const tileSize = .43 + .57 * zoom;
+    const tileSize = .34 + .66 * zoom;
     cards.forEach((card, index) => {
       const [x, y, z] = rotate(points[index], rotation);
       const facing = Math.max(0, Math.min(1, z));
       const depth = 1 / (1 + .85 * (1 - facing));
-      const scale = tileSize * depth * (.84 + .16 * facing);
+      const scale = tileSize * depth * (.76 + .24 * facing);
       const dim = 1 - .60 * zoom * Math.sqrt(1 - facing);
       const opacity = Math.max(0, Math.min(1, z * 4)) * (.46 + .54 * facing) * dim;
       card.style.transform = `translate3d(${width / 2 + x * radius * scene * depth}px, ${height / 2 + y * radius * scene * depth}px, 0) translate(-50%, -50%) perspective(900px) rotateY(${x * 48}deg) rotateX(${-y * 48}deg) scale(${scale})`;
@@ -105,7 +106,9 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
       card.style.pointerEvents = opacity > .18 ? '' : 'none';
     });
     const ratio = Number(cards[active].style.getPropertyValue('--space-frame-ratio'));
-    viewport.style.setProperty('--space-caption-top', `${height / 2 + Math.min(cardHeight, cardWidth / ratio) / 2 + 20}px`);
+    const imageWidth = Math.min(cardWidth, cardHeight * ratio);
+    viewport.style.setProperty('--space-caption-width', `${imageWidth}px`);
+    viewport.style.setProperty('--space-caption-top', `${height / 2 + imageWidth / ratio / 2 + 12}px`);
   }
 
   function schedule() {
@@ -130,8 +133,11 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   }
 
   function activate(index: number) {
+    cards[active].removeAttribute('data-active');
     active = index;
+    cards[index].setAttribute('data-active', '');
     if (title) title.textContent = links[index].dataset.frameTitle ?? '';
+    if (projectLink) projectLink.href = links[index].href;
     viewport.removeAttribute('data-moving');
   }
 
@@ -167,6 +173,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
       const eased = 1 - (1 - progress) ** 3;
       rotation = compose(turn(settle.axis, settle.angle * eased), settle.start);
       if (progress === 1) {
+        zoom = 1;
         activate(settle.index);
         settle = undefined;
       }
@@ -197,8 +204,8 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     ({ width, height } = bounds);
     const narrow = width <= 680;
     radius = Math.min(width * (narrow ? 1.18 : .72), height * 1.22);
-    cardWidth = Math.min(width * (narrow ? .76 : .49), 720);
-    cardHeight = height * (narrow ? .49 : .60);
+    cardWidth = Math.min(width * (narrow ? .92 : .70), 1120);
+    cardHeight = height * (narrow ? .62 : .72);
     viewport.style.setProperty('--space-card-width', `${cardWidth}px`);
     viewport.style.setProperty('--space-card-height', `${cardHeight}px`);
     render();
@@ -219,7 +226,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     }
     if (event.button !== 0) return;
     suppressClick = false;
-    if (event.target instanceof Element && event.target.closest('[data-active-preview]')) return;
+    if (event.target instanceof Element && event.target.closest('[data-active-project]')) return;
     const link = event.pointerType === 'touch' && event.target instanceof Element
       ? event.target.closest<HTMLAnchorElement>('.space-frame-link') ?? undefined : undefined;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, vx: 0, vy: 0, link };
@@ -280,12 +287,22 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     link.click();
   }, { signal, passive: false });
   viewport.addEventListener('click', (event) => {
-    if (!suppressClick || event.detail === 0) return;
+    if (suppressClick && event.detail !== 0) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+      return;
+    }
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey
+        || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('.space-frame-link');
+    const index = link ? links.indexOf(link) : -1;
+    if (index < 0 || (index === active && !viewport.hasAttribute('data-moving'))) return;
     event.preventDefault();
-    event.stopPropagation();
-    suppressClick = false;
+    interrupt();
+    begin();
+    center(index);
   }, { signal, capture: true });
-  viewport.querySelector('[data-active-preview]')?.addEventListener('click', () => links[active].click(), { signal });
 
   viewport.addEventListener('wheel', (event) => {
     const horizontal = event.shiftKey || Math.abs(event.deltaX) > 0;
