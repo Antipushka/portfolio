@@ -3,6 +3,7 @@ type Rotation = [number, number, number, number];
 
 const front: Vector = [0, 0, 1];
 const identity: Rotation = [0, 0, 0, 1];
+const overviewAxis: Vector = [.16, 1, -.05];
 const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 const arrows = new Map([
   ['ArrowLeft', [1, 0]], ['ArrowRight', [-1, 0]],
@@ -84,6 +85,8 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   let zoomTarget = 0;
   let overview = true;
   let overviewFraming = 1;
+  let overviewTime = 0;
+  let inView = false;
   let introInset = 0;
   let frame = 0;
   let last = 0;
@@ -96,9 +99,9 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
 
   function render() {
     const scene = .64 + .36 * zoom;
-    const tileSize = .34 + .66 * zoom;
+    const tileSize = .34 + .66 * zoom + .055 * overviewFraming;
     const sceneCenterY = (height + introInset * overviewFraming) / 2;
-    const overviewRadius = Math.min(radius, (height - introInset) * .75);
+    const overviewRadius = Math.min(radius * 1.22, (height - introInset) * .86);
     const sceneRadius = radius + (overviewRadius - radius) * overviewFraming;
     cards.forEach((card, index) => {
       const [x, y, z] = rotate(points[index], rotation);
@@ -163,10 +166,24 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     schedule();
   }
 
+  function shouldSpin() {
+    const focused = document.activeElement;
+    const keyboardFocus = focused && viewport.contains(focused) && focused.matches(':focus-visible');
+    return overview && inView && !drag && !reducedMotion.matches && !keyboardFocus;
+  }
+
   function tick(now: number) {
     frame = 0;
     const elapsed = last ? Math.max(0, Math.min(32, now - last)) : 16;
     last = now;
+    const spinning = shouldSpin();
+    if (spinning) {
+      overviewTime += elapsed / 1000;
+      const acceleration = Math.min(1, overviewTime / .42);
+      const deceleration = Math.exp(-Math.max(0, overviewTime - .42) / 1.25);
+      const speed = .055 + .92 * acceleration * deceleration;
+      rotation = compose(turn(overviewAxis, speed * elapsed / 1000), rotation);
+    }
     if (momentum) {
       const decay = Math.exp(-elapsed / 105);
       spin(momentum.x * 105 * (1 - decay), momentum.y * 105 * (1 - decay));
@@ -193,7 +210,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
       if (overviewFraming < .004) overviewFraming = 0;
     }
     render();
-    if (momentum || settle || zoom !== zoomTarget || (!overview && overviewFraming > 0)) schedule();
+    if (spinning || momentum || settle || zoom !== zoomTarget || (!overview && overviewFraming > 0)) schedule();
     else last = 0;
   }
 
@@ -236,6 +253,11 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const observer = new ResizeObserver(resize);
   observer.observe(viewport);
   if (introHeader) observer.observe(introHeader);
+  const visibility = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (shouldSpin()) schedule();
+  });
+  visibility.observe(viewport);
 
   viewport.addEventListener('pointerdown', (event) => {
     tappedLink = undefined;
@@ -290,6 +312,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     }
     drag = undefined;
     delete viewport.dataset.dragging;
+    if (shouldSpin()) schedule();
   }
 
   window.addEventListener('pointerup', endDrag, { signal });
@@ -356,8 +379,12 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     begin();
     center(index);
   }, { signal });
+  viewport.addEventListener('focusout', () => {
+    if (overview) schedule();
+  }, { signal });
 
   reducedMotion.addEventListener('change', () => {
+    if (shouldSpin()) schedule();
     if (reducedMotion.matches && !overview) {
       interrupt();
       overviewFraming = 0;
@@ -366,6 +393,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   }, { signal });
   signal.addEventListener('abort', () => {
     observer.disconnect();
+    visibility.disconnect();
     interrupt();
     cancelAnimationFrame(frame);
   }, { once: true });
