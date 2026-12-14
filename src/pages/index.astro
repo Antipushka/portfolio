@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Portfolio from '../layouts/Portfolio.astro';
 import AboutReel from '../components/AboutReel.astro';
 import FloatingSpace from '../components/FloatingSpace.astro';
 import Expertise from '../components/Expertise.astro';
 import JournalCarousel from '../components/JournalCarousel.astro';
 import { notes } from '../data/journal';
-import { catalogueOrder } from '../data/featured-projects';
+import FeaturedWork from '../components/FeaturedWork.astro';
 
 
 const metadata = {
@@ -26,23 +25,7 @@ const metadata = {
     <h1 id="intro-title" class="type-display-hero">Dmitriy Antipin</h1>
     <p>Independent Designer &amp; Art Director specializing in websites,<br class="intro-break" /> digital experiences and scalable design systems.</p>
   </section>
-  <section id="work" class="work" aria-labelledby="work-title">
-    <h2 id="work-title" class="visually-hidden">Selected Works</h2>
-    <work-presentation>
-      {catalogueOrder.map((project, index) => (
-        <a id={index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
-          <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} />
-          <span class="work-meta">
-            <span class="type-h3">{project.title}</span>
-            <span class="work-info">
-              <span class="work-sector type-h3">{project.sector}</span>
-              {project.year && <span class="work-year type-h3">{project.year}</span>}
-            </span>
-          </span>
-        </a>
-      ))}
-    </work-presentation>
-  </section>
+  <FeaturedWork id="work" prioritizeFirst />
   <section id="about" class="ethos" aria-labelledby="about-title" tabindex="-1">
     <div class="ethos-content" data-divider="top">
       <h2 id="about-title" class="type-label">About</h2>
@@ -57,48 +40,3 @@ const metadata = {
   <Expertise />
   <JournalCarousel id="journal" title="Journal" entries={notes} />
 </Portfolio>
-
-<script>
-  class WorkPresentation extends HTMLElement {
-    private controller?: AbortController;
-    private frame = 0;
-
-    connectedCallback() {
-      const slides = Array.from(this.querySelectorAll('.project-link'));
-      if (!slides.length) return;
-      this.controller?.abort();
-      this.controller = new AbortController();
-      const { signal } = this.controller;
-      let current = slides.find(slide => slide.classList.contains('is-current'));
-
-      const update = () => {
-        this.frame = 0;
-        const midpoint = slides[0].getBoundingClientRect().height / 2;
-        const next = slides.find(slide => {
-          const { top, bottom } = slide.getBoundingClientRect();
-          return top <= midpoint && bottom > midpoint;
-        });
-        if (next === current) return;
-        current?.classList.remove('is-current');
-        next?.classList.add('is-current');
-        current = next;
-      };
-      const schedule = () => {
-        if (!this.frame) this.frame = requestAnimationFrame(update);
-      };
-
-      window.addEventListener('scroll', schedule, { passive: true, signal });
-      window.addEventListener('resize', schedule, { signal });
-      update();
-      this.dataset.ready = '';
-    }
-
-    disconnectedCallback() {
-      this.controller?.abort();
-      cancelAnimationFrame(this.frame);
-      this.frame = 0;
-    }
-  }
-
-  customElements.define('work-presentation', WorkPresentation);
-</script>

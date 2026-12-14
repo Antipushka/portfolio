@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { catalogueOrder } from '../data/featured-projects';
+
+interface Props {
+  id: string;
+  hidden?: boolean;
+  prioritizeFirst?: boolean;
+}
+
+const { id, hidden = false, prioritizeFirst = false } = Astro.props;
+---
+<section {id} class="work" aria-labelledby={`${id}-title`} {hidden}>
+    <h2 id={`${id}-title`} class="visually-hidden">Selected Works</h2>
+    <work-presentation>
+      {catalogueOrder.map((project, index) => (
+        <a id={prioritizeFirst && index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
+          <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={prioritizeFirst && index === 0 ? 'eager' : 'lazy'} fetchpriority={prioritizeFirst && index === 0 ? 'high' : undefined} />
+          <span class="work-meta">
+            <span class="type-h3">{project.title}</span>
+            <span class="work-info">
+              <span class="work-sector type-h3">{project.sector}</span>
+              {project.year && <span class="work-year type-h3">{project.year}</span>}
+            </span>
+          </span>
+        </a>
+      ))}
+    </work-presentation>
+</section>
+
+<script>
+  class WorkPresentation extends HTMLElement {
+    private controller?: AbortController;
+    private frame = 0;
+    private observer?: ResizeObserver;
+
+    connectedCallback() {
+      const slides = Array.from(this.querySelectorAll('.project-link'));
+      if (!slides.length) return;
+      this.controller?.abort();
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      let current = slides.find(slide => slide.classList.contains('is-current'));
+
+      const update = () => {
+        this.frame = 0;
+        const midpoint = slides[0].getBoundingClientRect().height / 2;
+        const next = slides.find(slide => {
+          const { top, bottom } = slide.getBoundingClientRect();
+          return top <= midpoint && bottom > midpoint;
+        });
+        if (next === current) return;
+        current?.classList.remove('is-current');
+        next?.classList.add('is-current');
+        current = next;
+      };
+      const schedule = () => {
+        if (!this.frame) this.frame = requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', schedule, { passive: true, signal });
+      this.observer = new ResizeObserver(schedule);
+      this.observer.observe(this);
+      update();
+      this.dataset.ready = '';
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+      this.observer?.disconnect();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+    }
+  }
+
+  customElements.define('work-presentation', WorkPresentation);
+</script>
