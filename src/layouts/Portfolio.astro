@@ -92,7 +92,7 @@ const themeStyle = theme && {
         </details>
         {Astro.slots.has('header-actions') ? <div class="site-header-actions"><slot name="header-actions" /></div>
           : theme ? <span class="site-status type-label" data-progress aria-hidden="true">0%</span>
-          : <span class="site-status type-label">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</span>}
+          : <span class="site-status type-label"><slot name="header-status">{currentPath === '/' && metadata ? 'Independent Portfolio © 2026' : 'Design portfolio'}</slot></span>}
       </div>
     </header>
     <main id="content" tabindex="-1">

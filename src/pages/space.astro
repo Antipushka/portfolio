@@ -4,13 +4,15 @@ import Icon from '../components/Icon.astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { spaceFrames } from '../data/space';
 
+const dragHint = 'Drag to explore';
 ---
 <Portfolio title="Space · AD²" description="Explore design work and interface details from selected projects." creditsOnly>
+  <span slot="header-status" class="space-header-hint" aria-hidden="true">{dragHint}</span>
   <section class="space" aria-labelledby="section-page-title">
     <header class="space-header">
       <h1 id="section-page-title" tabindex="-1" class="type-h1">Space</h1>
       <span class="space-hint type-label" id="space-hint">
-        Drag to explore<span class="visually-hidden">, or use the arrow keys</span>
+        {dragHint}<span class="visually-hidden">, or use the arrow keys</span>
       </span>
     </header>
     <space-gallery>
@@ -86,6 +88,8 @@ import { spaceFrames } from '../data/space';
     padding-block-end: 16px;
   }
   .space-hint { display: none; color: var(--muted); text-align: end; }
+  .space-header-hint { visibility: hidden; }
+  :global(body:has(.space [data-pannable])) .space-header-hint { visibility: visible; }
   .space:has([data-pannable]) .space-header {
     position: absolute;
     z-index: 1;
@@ -94,7 +98,9 @@ import { spaceFrames } from '../data/space';
     transition: opacity 360ms var(--text-reveal-ease);
   }
   .space[data-explored] .space-header { opacity: 0; }
-  .space:has([data-pannable]) .space-hint { display: inline; }
+  @media (max-width: 1199px) {
+    .space:has([data-pannable]) .space-hint { display: inline; }
+  }
   space-gallery { display: block; flex: 1; }
   space-gallery:has([data-pannable]) { display: flex; flex-direction: column; }
   .space-grid {
