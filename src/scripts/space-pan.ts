@@ -66,6 +66,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const title = viewport.querySelector<HTMLElement>('[data-active-title]');
   const projectLink = viewport.querySelector<HTMLAnchorElement>('[data-active-project]');
   const introHeader = viewport.closest('.space')?.querySelector<HTMLElement>('.space-header');
+  const credits = viewport.closest('body')?.querySelector<HTMLElement>('.site-footer-credits');
   if (!cards.length || !links.length) return;
   const desktopLayout = matchMedia('(min-width: 1200px)');
 
@@ -234,7 +235,10 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   function resize() {
     const bounds = viewport.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    ({ width, height } = bounds);
+    width = bounds.width;
+    // Draw behind the credits while keeping the existing framing above them.
+    height = credits ? Math.min(bounds.height, credits.getBoundingClientRect().top - bounds.top) : bounds.height;
+    if (height <= 0) return;
     const headerBottom = introHeader?.getBoundingClientRect().bottom ?? bounds.top;
     introInset = Math.min(height * .46, Math.max(0, headerBottom - bounds.top + 12));
     const narrow = width <= 680;
@@ -259,6 +263,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const observer = new ResizeObserver(resize);
   observer.observe(viewport);
   if (introHeader) observer.observe(introHeader);
+  if (credits) observer.observe(credits);
   desktopLayout.addEventListener('change', resize, { signal });
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
