@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import Icon from '../components/Icon.astro';
 import Portfolio from '../layouts/Portfolio.astro';
 import { spaceFrames } from '../data/space';
 
@@ -43,7 +42,7 @@ const dragHint = 'Drag to explore';
         </ul>
         <div class="space-caption">
           <span class="type-h3" data-active-title></span>
-          <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project <Icon name="arrow-right-up" /></a>
+          <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project</a>
         </div>
       </div>
     </space-gallery>
@@ -162,7 +161,6 @@ const dragHint = 'Drag to explore';
     flex: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
     min-block-size: 44px;
     text-align: end;
     text-decoration: none;
