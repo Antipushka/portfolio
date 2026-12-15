@@ -38,9 +38,8 @@ export const notes = Object.values(articles)
   }))
   .sort((a, b) => a.order - b.order);
 
-export function journalMetadata(path: string, title: string, description: string) {
+export function journalMetadata(title: string, description: string) {
   return {
-    canonical: new URL(path, 'https://ad2.design').href,
     openGraphTitle: title,
     openGraphDescription: description,
     siteName: 'AD²',

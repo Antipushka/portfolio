@@ -25,6 +25,7 @@ body { margin: 0; }
 h1, h2, p { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 :where(a, summary):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+:is(#section-page-title, #project-title)[tabindex="-1"]:focus { outline: none; }
 
 [data-divider] { position: relative; }
 [data-divider]::before {

@@ -15,15 +15,15 @@ interface Props {
   theme?: ProjectTheme;
   inlineContactOnDesktop?: boolean;
   creditsOnly?: boolean;
+  noIndex?: boolean;
   metadata?: {
-    canonical: string;
     openGraphTitle: string;
     openGraphDescription: string;
     siteName: string;
   };
 }
 
-const { title, description, theme, metadata, inlineContactOnDesktop, creditsOnly } = Astro.props;
+const { title, description, theme, metadata, inlineContactOnDesktop, creditsOnly, noIndex } = Astro.props;
 const navigation = [
   { label: 'Works', href: '/works/' },
   { label: 'Space', href: '/space/' },
@@ -32,6 +32,7 @@ const navigation = [
   { label: 'Contact', href: '/contact/' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = noIndex ? undefined : new URL(currentPath, Astro.site).href;
 const themeStyle = theme && {
   '--paper': theme.background,
   '--ink': theme.foreground,
@@ -45,7 +46,8 @@ const themeStyle = theme && {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
+    {noIndex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
     <title>{title}</title>
     <link rel="preload" href={interTightLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline>
@@ -60,11 +62,10 @@ const themeStyle = theme && {
     </script>
     {metadata && (
       <>
-        <link rel="canonical" href={metadata.canonical} />
         <meta property="og:title" content={metadata.openGraphTitle} />
         <meta property="og:description" content={metadata.openGraphDescription} />
         <meta property="og:site_name" content={metadata.siteName} />
-        <meta property="og:url" content={metadata.canonical} />
+        {canonical && <meta property="og:url" content={canonical} />}
       </>
     )}
     <ClientRouter fallback="swap" />

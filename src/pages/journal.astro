@@ -5,7 +5,7 @@ import { journalMetadata, notes } from '../data/journal';
 
 const title = 'Journal';
 const description = 'Perspectives on design, technology and the process behind digital experiences.';
-const metadata = journalMetadata('/journal/', `${title} · AD²`, description);
+const metadata = journalMetadata(`${title} · AD²`, description);
 ---
 <SectionPage {title} {description} {metadata}>
   <ul class="journal-list entries">

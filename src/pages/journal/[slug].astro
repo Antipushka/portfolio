@@ -17,7 +17,7 @@ const relatedNotes = note.relatedArticles.map((slug) => {
   if (!related) throw new Error(`Unknown related Journal article: ${slug}`);
   return related;
 });
-const metadata = journalMetadata(`/journal/${note.slug}/`, note.seoTitle, note.seoDescription);
+const metadata = journalMetadata(note.seoTitle, note.seoDescription);
 const publicationDate = note.publishedDate && new Intl.DateTimeFormat('en-US', {
   dateStyle: 'long',
   timeZone: 'UTC',
