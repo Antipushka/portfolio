@@ -67,7 +67,8 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const projectLink = viewport.querySelector<HTMLAnchorElement>('[data-active-project]');
   const introHeader = viewport.closest('.space')?.querySelector<HTMLElement>('.space-header');
   const credits = viewport.closest('body')?.querySelector<HTMLElement>('.site-footer-credits');
-  if (!cards.length || !links.length) return;
+  const rotateOnly = viewport.hasAttribute('data-rotate-only');
+  if (!cards.length || (!rotateOnly && !links.length)) return;
   const desktopLayout = matchMedia('(min-width: 1200px)');
 
   const points = cards.map((_, i): Vector => {
@@ -156,6 +157,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
 
   function center(index = closest()) {
     momentum = undefined;
+    if (rotateOnly) return;
     zoomTarget = 1;
     const { axis, angle } = alignment(rotate(points[index], rotation));
     if (reducedMotion.matches) {
@@ -217,6 +219,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   }
 
   function begin() {
+    if (rotateOnly) return;
     overview = false;
     viewport.setAttribute('data-moving', '');
     viewport.removeAttribute('data-overview');
@@ -258,7 +261,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   viewport.tabIndex = 0;
   viewport.dataset.overview = '';
   viewport.dataset.pannable = '';
-  activate(0);
+  if (!rotateOnly) activate(0);
   resize();
   const observer = new ResizeObserver(resize);
   observer.observe(viewport);
@@ -367,7 +370,8 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
       : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? width : 1;
     spin(-(event.deltaX || (event.shiftKey ? event.deltaY : 0)) * scale, event.shiftKey ? 0 : -event.deltaY * scale);
-    wheelTimer = window.setTimeout(() => center(), 115);
+    if (rotateOnly) schedule();
+    else wheelTimer = window.setTimeout(() => center(), 115);
   }, { signal, passive: false });
 
   viewport.addEventListener('keydown', (event) => {
@@ -379,6 +383,10 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     begin();
     const start = rotation;
     spin(direction[0] * Math.min(width, height) * .57, direction[1] * Math.min(width, height) * .57);
+    if (rotateOnly) {
+      schedule();
+      return;
+    }
     const index = closest();
     rotation = start;
     center(index);

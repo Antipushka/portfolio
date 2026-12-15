@@ -10,55 +10,50 @@ interface Props {
 const { notFound = false } = Astro.props;
 const dragHint = 'Drag to explore';
 const title = notFound ? 'Page not found' : 'Space';
+const Frame = notFound ? 'div' : 'a';
 const description = notFound
   ? 'This page may have moved. Explore selected projects by Dmitriy Antipin.'
   : 'Explore design work and interface details from selected projects.';
 ---
 <Portfolio title={`${title} · AD²`} {description} noIndex={notFound} creditsOnly>
-  <span slot="header-status" class="space-header-hint" aria-hidden="true">{dragHint}</span>
+  <span slot="header-status" class="space-header-hint" aria-hidden="true">{!notFound && dragHint}</span>
   <section class:list={['space', { 'space-not-found': notFound }]} aria-labelledby="section-page-title">
     <header class="space-header">
-      {notFound ? (
-        <div class="space-error">
-          <span class="type-overline">404</span>
-          <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}</h1>
-          <a class="type-label" href="/works/">View works</a>
-        </div>
-      ) : <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}</h1>}
+      <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}</h1>
       <span class="space-hint type-label" id="space-hint">
         {dragHint}<span class="visually-hidden">, or use the arrow keys</span>
       </span>
     </header>
     <space-gallery>
-      <div class="space-viewport" role="region" aria-label="Project images" aria-describedby="space-hint">
-        <ul class="space-grid">
+      <div class="space-viewport" role="region" aria-label={notFound ? 'Rotating globe' : 'Project images'} aria-describedby="space-hint" data-rotate-only={notFound ? '' : undefined}>
+        <ul class="space-grid" aria-hidden={notFound ? 'true' : undefined}>
           {spaceFrames.map(({ image, alt, title, slug }, index) => (
             <li class="space-frame" style={{ '--space-frame-ratio': image.width / image.height }}>
               <figure>
-                <a
+                <Frame
                   class="space-frame-link"
-                  href={`/works/${slug}/`}
+                  href={notFound ? undefined : `/works/${slug}/`}
                   draggable="false"
-                  data-frame-title={title}
-                  aria-label={`View project: ${title}`}
+                  data-frame-title={notFound ? undefined : title}
+                  aria-label={notFound ? undefined : `View project: ${title}`}
                 >
                   <Image
                     src={image}
-                    alt={alt}
+                    alt={notFound ? '' : alt}
                     widths={[480, 800, 1200, 1600]}
                     sizes="(max-width: 680px) 92vw, (max-width: 1600px) 70vw, 1120px"
                     loading={index < 4 ? 'eager' : 'lazy'}
                     draggable={false}
                   />
-                </a>
+                </Frame>
               </figure>
             </li>
           ))}
         </ul>
-        <div class="space-caption">
+        {!notFound && <div class="space-caption">
           <span class="type-h3" data-active-title></span>
           <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project</a>
-        </div>
+        </div>}
       </div>
     </space-gallery>
   </section>
@@ -126,17 +121,6 @@ const description = notFound
   }
   .space:not(.space-not-found)[data-explored] .space-header { opacity: 0; }
   .space-not-found:not(:has([data-pannable])) space-gallery { display: none; }
-  .space-error {
-    display: grid;
-    justify-items: start;
-    gap: 8px;
-  }
-  .space-error a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    pointer-events: auto;
-  }
   @media (max-width: 1199px) {
     .space:not(.space-not-found):has([data-pannable]) .space-hint { display: inline; }
   }
@@ -214,7 +198,7 @@ const description = notFound
     inset: 0 auto auto 0;
     inline-size: min(var(--space-card-width), calc(var(--space-card-height) * var(--space-frame-ratio)));
   }
-  [data-pannable] .space-frame-link { cursor: pointer; }
+  [data-pannable] a.space-frame-link { cursor: pointer; }
   [data-pannable][data-dragging], [data-dragging] .space-frame-link { cursor: grabbing; }
   @media (max-width: 680px) {
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
