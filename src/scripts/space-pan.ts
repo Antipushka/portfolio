@@ -67,6 +67,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const projectLink = viewport.querySelector<HTMLAnchorElement>('[data-active-project]');
   const introHeader = viewport.closest('.space')?.querySelector<HTMLElement>('.space-header');
   if (!cards.length || !links.length) return;
+  const desktopLayout = matchMedia('(min-width: 1200px)');
 
   const points = cards.map((_, i): Vector => {
     const z = 1 - 2 * (i + .5) / cards.length;
@@ -85,6 +86,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   let zoomTarget = 0;
   let overview = true;
   let overviewFraming = 1;
+  let overviewScale = 1;
   let overviewTime = 0;
   let inView = false;
   let introInset = 0;
@@ -99,9 +101,9 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
 
   function render() {
     const scene = .64 + .36 * zoom;
-    const tileSize = .34 + .66 * zoom + .055 * overviewFraming;
+    const tileSize = .34 + .66 * zoom + (.395 * overviewScale - .34) * overviewFraming;
     const sceneCenterY = (height + introInset * overviewFraming) / 2;
-    const overviewRadius = Math.min(radius * 1.22, (height - introInset) * .86);
+    const overviewRadius = Math.min(radius * 1.22, (height - introInset) * .86) * overviewScale;
     const sceneRadius = radius + (overviewRadius - radius) * overviewFraming;
     cards.forEach((card, index) => {
       const [x, y, z] = rotate(points[index], rotation);
@@ -236,11 +238,12 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     const headerBottom = introHeader?.getBoundingClientRect().bottom ?? bounds.top;
     introInset = Math.min(height * .46, Math.max(0, headerBottom - bounds.top + 12));
     const narrow = width <= 680;
+    overviewScale = desktopLayout.matches ? 1.08 : 1;
     radius = Math.min(width * (narrow ? 1.18 : .72), height * 1.22);
     cardWidth = Math.min(width * (narrow ? .92 : .70), 1120);
     cardHeight = height * (narrow ? .62 : .72);
     // Below the desktop layout the caption sits under the centered frame.
-    if (!matchMedia('(min-width: 1200px)').matches) {
+    if (!desktopLayout.matches) {
       cardHeight = Math.min(cardHeight, Math.max(1, height - 2 * (12 + 44 + 4)));
     }
     viewport.style.setProperty('--space-card-width', `${cardWidth}px`);
@@ -256,6 +259,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   const observer = new ResizeObserver(resize);
   observer.observe(viewport);
   if (introHeader) observer.observe(introHeader);
+  desktopLayout.addEventListener('change', resize, { signal });
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
     if (shouldSpin()) schedule();
