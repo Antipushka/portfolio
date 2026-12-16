@@ -5,7 +5,7 @@ import '../styles/portfolio.css';
 import interTightLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 import type { ProjectTheme } from '../data/projects';
 import ContactInfo from '../components/ContactInfo.astro';
-import CursorTrail from '../components/CursorTrail.astro';
+import CursorDot from '../components/CursorDot.astro';
 import SiteCredits from '../components/SiteCredits.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 
@@ -71,7 +71,7 @@ const themeStyle = theme && {
     <ClientRouter fallback="swap" />
   </head>
   <body class="type-body">
-    <CursorTrail />
+    <CursorDot />
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <a class="wordmark type-label" href="/" aria-label="AD squared, home">AD²</a>

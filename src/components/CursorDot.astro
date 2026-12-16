@@ -1,0 +1,72 @@
+<cursor-dot aria-hidden="true" hidden></cursor-dot>
+
+<style>
+  cursor-dot {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 1000;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background: #fff;
+    mix-blend-mode: exclusion;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  cursor-dot[data-interactive] { scale: 1.6667; }
+
+  @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
+    :global(html[data-cursor-dot]),
+    :global(html[data-cursor-dot] :not(input, textarea, select, [contenteditable]:not([contenteditable="false"]), [contenteditable]:not([contenteditable="false"]) *)) {
+      cursor: none !important;
+    }
+  }
+</style>
+
+<script>
+  class CursorDot extends HTMLElement {
+    private controller?: AbortController;
+
+    connectedCallback() {
+      if (!CSS.supports('mix-blend-mode', 'exclusion')) return;
+
+      const supported = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none)');
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const root = document.documentElement;
+
+      const hide = () => {
+        this.hidden = true;
+        delete root.dataset.cursorDot;
+      };
+
+      const move = (event: PointerEvent) => {
+        const target = event.target;
+        if (!supported.matches || event.pointerType !== 'mouse' || !(target instanceof Element)
+            || target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) {
+          hide();
+          return;
+        }
+        this.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+        this.toggleAttribute('data-interactive', Boolean(target.closest('a, button, summary')));
+        this.hidden = false;
+        root.dataset.cursorDot = '';
+      };
+
+      window.addEventListener('pointermove', move, { signal, passive: true });
+      root.addEventListener('pointerleave', hide, { signal });
+      window.addEventListener('blur', hide, { signal });
+      window.addEventListener('keydown', hide, { signal });
+      window.addEventListener('resize', hide, { signal });
+      supported.addEventListener('change', hide, { signal });
+      signal.addEventListener('abort', hide, { once: true });
+    }
+
+    disconnectedCallback() {
+      this.controller?.abort();
+    }
+  }
+
+  customElements.define('cursor-dot', CursorDot);
+</script>

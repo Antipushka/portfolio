@@ -267,7 +267,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 
 @supports (mix-blend-mode: difference) {
   @media (prefers-contrast: no-preference) and (forced-colors: none) {
-    .site-header, .work-meta, cursor-trail { mix-blend-mode: difference; color: #fff; }
+    .site-header, .work-meta { mix-blend-mode: difference; color: #fff; }
   }
   @media (max-width: 1199px) {
     .site-header:has(.site-menu[open]) { mix-blend-mode: normal; color: var(--ink); }
