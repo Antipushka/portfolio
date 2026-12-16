@@ -411,10 +411,10 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   scroll-snap-type: x mandatory;
 }
 .journal-list li { position: relative; min-width: 0; scroll-snap-align: start; }
-.journal-list > li:nth-child(4n + 1) { --journal-cover-ratio: 6 / 7; }
-.journal-list > li:nth-child(4n + 2) { --journal-cover-ratio: 3 / 2; }
-.journal-list > li:nth-child(4n + 3) { --journal-cover-ratio: 1; }
-.journal-list > li:nth-child(4n) { --journal-cover-ratio: 5 / 4; }
+.journal-list > li:nth-child(4n + 1) { --journal-cover-ratio: 3 / 2; }
+.journal-list > li:nth-child(4n + 2) { --journal-cover-ratio: 1; }
+.journal-list > li:nth-child(4n + 3) { --journal-cover-ratio: 5 / 4; }
+.journal-list > li:nth-child(4n) { --journal-cover-ratio: 6 / 7; }
 .journal-list img { width: 100%; height: auto; aspect-ratio: var(--journal-cover-ratio, 7 / 5); object-fit: cover; display: block; }
 @media (min-width: 1025px) {
   .journal .journal-list { grid-auto-columns: calc((100% - 3 * var(--gutter)) / 4); }

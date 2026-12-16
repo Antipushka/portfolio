@@ -34,10 +34,6 @@ const desktopCoverSizes = ['50vw', '25vw', '33vw', '33vw', '25vw', '50vw'];
   }
   @media (min-width: 681px) {
     .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; }
-    .entries > :nth-child(4n + 1) { --journal-cover-ratio: 3 / 2; }
-    .entries > :nth-child(4n + 2) { --journal-cover-ratio: 1; }
-    .entries > :nth-child(4n + 3) { --journal-cover-ratio: 5 / 4; }
-    .entries > :nth-child(4n) { --journal-cover-ratio: 6 / 7; }
   }
   @media (min-width: 1025px) {
     .entries { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 80px var(--gutter); }
