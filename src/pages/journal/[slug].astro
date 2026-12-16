@@ -89,21 +89,21 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
   .article-detail { height: auto; }
   .journal-article { --reading-width: 640px; }
   .article-column { margin-inline: var(--gutter); }
-  .article-opening { padding-block-start: round(clamp(32px, 3.5vw, 56px), var(--space-unit)); }
-  .without-cover .article-opening { padding-block-start: round(clamp(48px, 10vw, 160px), var(--space-unit)); }
-  .article-opening:has(+ .article-detail) { padding-block-end: round(clamp(40px, 5vw, 72px), var(--space-unit)); }
-  .article-ending { padding-block: round(clamp(40px, 5.5vw, 80px), var(--space-unit)) 0; }
+  .article-opening { padding-block-start: round(clamp(32px, 3.5vw, 56px), var(--space-step)); }
+  .without-cover .article-opening { padding-block-start: round(clamp(48px, 10vw, 160px), var(--space-step)); }
+  .article-opening:has(+ .article-detail) { padding-block-end: round(clamp(40px, 5vw, 72px), var(--space-step)); }
+  .article-ending { padding-block: round(clamp(40px, 5.5vw, 80px), var(--space-step)) 0; }
   h1 { text-wrap: balance; }
   h1:focus { outline: none; }
   .article-meta {
-    margin: 1.25rem 0 round(clamp(28px, 5vw, 56px), var(--space-unit));
+    margin: 1.25rem 0 round(clamp(32px, 5vw, 56px), var(--space-step));
   }
   .article-prose {
     display: grid;
-    gap: round(1.25em, var(--space-unit));
+    gap: round(1.25em, var(--space-step));
   }
   .article-prose :global(blockquote) {
-    margin-block: round(clamp(28px, 4vw, 60px), var(--space-unit));
+    margin-block: round(clamp(32px, 4vw, 64px), var(--space-step));
     margin-inline: 0;
     text-wrap: balance;
   }
@@ -112,7 +112,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     align-items: baseline;
     flex-wrap: wrap;
     gap: .5rem 1rem;
-    margin-block-start: round(clamp(28px, 4vw, 56px), var(--space-unit));
+    margin-block-start: round(clamp(32px, 4vw, 56px), var(--space-step));
   }
   article-share[hidden] { display: none; }
   article-share button {
@@ -129,7 +129,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     .article-column {
       display: grid;
       grid-template-columns: var(--columns);
-      row-gap: round(clamp(1.75rem, 2.2vw, 2.25rem), var(--space-unit));
+      row-gap: 32px;
       align-items: start;
     }
     .article-column > :is(header, .article-prose, article-share) {
@@ -149,7 +149,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     .article-column {
       width: min(45%, var(--reading-width));
       margin-inline-start: auto;
-      margin-inline-end: round(max(var(--gutter), 4vw), var(--space-unit));
+      margin-inline-end: round(max(var(--gutter), 4vw), var(--space-step));
     }
   }
   @media (min-width: 681px) and (max-width: 1024px) {

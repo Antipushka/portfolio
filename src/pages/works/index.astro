@@ -44,8 +44,8 @@ const views = [
   portfolio-works {
     display: block;
     min-block-size: 75svh;
-    padding: round(clamp(48px, 10vw, 160px), var(--space-unit)) var(--gutter)
-      round(clamp(64px, 10vw, 144px), var(--space-unit));
+    padding: round(clamp(48px, 10vw, 160px), var(--space-step)) var(--gutter)
+      round(clamp(64px, 10vw, 144px), var(--space-step));
   }
   h1:focus { outline: none; }
   [hidden] { display: none !important; }
@@ -69,11 +69,11 @@ const views = [
     .works-views { margin-inline-end: -12px; }
   }
   .works-projects {
-    --works-offset: round(clamp(80px, 19vw, 384px), var(--space-unit));
+    --works-offset: round(clamp(80px, 19vw, 384px), var(--space-step));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: round(clamp(96px, 13vw, 256px), var(--space-unit)) var(--gutter);
+    gap: round(clamp(96px, 13vw, 256px), var(--space-step)) var(--gutter);
     margin: 32px 0 0;
     padding: 0 0 var(--works-offset);
     list-style: none;

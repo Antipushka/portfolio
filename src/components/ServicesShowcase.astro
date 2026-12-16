@@ -46,7 +46,7 @@ const { services } = Astro.props;
       inset-block-start: var(--header-height);
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto minmax(round(clamp(1.5rem, 8svh, 5rem), var(--space-unit)), 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto minmax(round(clamp(24px, 8svh, 80px), var(--space-step)), 1fr) auto;
       min-block-size: var(--stage-height);
       padding-block: 1rem;
       overflow: clip;
