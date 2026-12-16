@@ -5,16 +5,25 @@
     position: fixed;
     inset: 0 auto auto 0;
     z-index: 1000;
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: #fff;
+    inline-size: 10px;
+    block-size: 10px;
     mix-blend-mode: exclusion;
     translate: -50% -50%;
     pointer-events: none;
   }
 
-  cursor-dot[data-interactive] { scale: 1.6667; }
+  cursor-dot::before {
+    content: '';
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 50%;
+    background: #fff;
+    transition: scale 140ms ease-out;
+  }
+
+  cursor-dot[data-hover="control"]::before { scale: 1.4; }
+  cursor-dot[data-hover="media"]::before { scale: 1.6; }
 
   @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
     :global(html[data-cursor-dot]),
@@ -35,8 +44,39 @@
       this.controller = new AbortController();
       const { signal } = this.controller;
       const root = document.documentElement;
+      let x = 0;
+      let y = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let frame = 0;
+      let lastFrame = 0;
+
+      const render = () => {
+        this.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      };
+
+      const follow = (now: number) => {
+        frame = 0;
+        const elapsed = lastFrame ? Math.min(32, now - lastFrame) : 16;
+        lastFrame = now;
+        const blend = 1 - Math.exp(-elapsed / 12);
+        x += (targetX - x) * blend;
+        y += (targetY - y) * blend;
+
+        if (Math.hypot(targetX - x, targetY - y) > .15) {
+          frame = requestAnimationFrame(follow);
+        } else {
+          x = targetX;
+          y = targetY;
+          lastFrame = 0;
+        }
+        render();
+      };
 
       const hide = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        lastFrame = 0;
         this.hidden = true;
         delete root.dataset.cursorDot;
       };
@@ -48,10 +88,20 @@
           hide();
           return;
         }
-        this.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
-        this.toggleAttribute('data-interactive', Boolean(target.closest('a, button, summary')));
-        this.hidden = false;
-        root.dataset.cursorDot = '';
+        targetX = event.clientX;
+        targetY = event.clientY;
+        const hover = target.closest('img, video') ? 'media' : target.closest('a, button, summary') ? 'control' : '';
+        if (this.dataset.hover !== hover) this.dataset.hover = hover;
+
+        if (this.hidden) {
+          x = targetX;
+          y = targetY;
+          render();
+          this.hidden = false;
+          root.dataset.cursorDot = '';
+        } else if (!frame && (x !== targetX || y !== targetY)) {
+          frame = requestAnimationFrame(follow);
+        }
       };
 
       window.addEventListener('pointermove', move, { signal, passive: true });
