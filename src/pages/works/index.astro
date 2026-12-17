@@ -13,7 +13,7 @@ const views = [
 <Portfolio title="Works · AD²" description="Selected projects in digital design, art direction and visual identity.">
   <div slot="header-actions" class="works-views" id="works-views" role="group" aria-label="Project layout" hidden>
     {views.map(({ value, label, icon, fallback }) => (
-      <button type="button" data-view-option={value} aria-label={label} title={label} aria-pressed={value === 'cards'} aria-controls="works-projects works-presentation">
+      <button type="button" data-view-option={value} data-cursor-label={value === 'cards' ? 'Cards' : 'Full view'} aria-label={label} title={label} aria-pressed={value === 'cards'} aria-controls="works-projects works-presentation">
         <Icon name={icon} {fallback} />
       </button>
     ))}

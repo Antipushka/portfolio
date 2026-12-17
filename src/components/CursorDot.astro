@@ -1,12 +1,14 @@
-<cursor-dot aria-hidden="true" hidden></cursor-dot>
+<cursor-dot aria-hidden="true" hidden><span class="type-label"></span></cursor-dot>
 
 <style>
   cursor-dot {
+    --cursor-size: 9px;
+    --cursor-ease: cubic-bezier(.22, 1, .36, 1);
     position: fixed;
     inset: 0 auto auto 0;
     z-index: 1000;
-    inline-size: 10px;
-    block-size: 10px;
+    inline-size: var(--cursor-size);
+    block-size: var(--cursor-size);
     mix-blend-mode: exclusion;
     translate: -50% -50%;
     pointer-events: none;
@@ -19,11 +21,30 @@
     block-size: 100%;
     border-radius: 50%;
     background: #fff;
-    transition: scale 140ms ease-out;
+    transition: scale 280ms var(--cursor-ease);
   }
 
-  cursor-dot[data-hover="control"]::before { scale: 1.4; }
-  cursor-dot[data-hover="media"]::before { scale: 1.6; }
+  cursor-dot[data-hover="media"]::before { scale: calc(16 / 9); }
+  cursor-dot[data-hover="action"] { mix-blend-mode: normal; }
+  cursor-dot[data-hover="action"]::before { scale: 8; }
+
+  cursor-dot span {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    scale: .75;
+    opacity: 0;
+    white-space: nowrap;
+    color: #000;
+    transition: opacity 100ms ease-out, scale 200ms var(--cursor-ease);
+  }
+
+  cursor-dot[data-hover="action"] span {
+    scale: 1;
+    opacity: 1;
+    transition-delay: 70ms;
+  }
 
   @media (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none) {
     :global(html[data-cursor-dot]),
@@ -34,11 +55,29 @@
 </style>
 
 <script>
+  const nativeCursor = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+  function actionLabel(control: Element) {
+    if (control instanceof HTMLElement && control.dataset.cursorLabel) return control.dataset.cursorLabel;
+    if (control instanceof HTMLAnchorElement) {
+      if (control.protocol === 'mailto:') return 'Email';
+      if (control.origin === location.origin) {
+        if (/^\/works\/[^/]+\/?$/.test(control.pathname) || control.pathname === '/space/') return 'Explore';
+        if (/^\/journal\/[^/]+\/?$/.test(control.pathname)) return 'Read';
+      }
+    }
+    if (control.matches('summary')) return control.closest('details')?.open ? 'Close' : 'Menu';
+    if (control.matches('button[type="submit"]')) return 'Send';
+    return 'Open';
+  }
+
   class CursorDot extends HTMLElement {
     private controller?: AbortController;
 
     connectedCallback() {
       if (!CSS.supports('mix-blend-mode', 'exclusion')) return;
+      const label = this.querySelector('span');
+      if (!label) return;
 
       const supported = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference) and (prefers-contrast: no-preference) and (forced-colors: none)');
       this.controller = new AbortController();
@@ -81,19 +120,32 @@
         delete root.dataset.cursorDot;
       };
 
+      const updateHover = (target: EventTarget | null) => {
+        if (!(target instanceof Element) || target.closest(nativeCursor)) {
+          hide();
+          return false;
+        }
+        const control = target.closest('a[href], button:not(:disabled), summary');
+        if (control) {
+          const action = actionLabel(control);
+          if (label.textContent !== action) label.textContent = action;
+        }
+        const hover = control ? 'action' : target.closest('img, video') ? 'media' : '';
+        if (this.dataset.hover !== hover) this.dataset.hover = hover;
+        return true;
+      };
+
       const move = (event: PointerEvent) => {
-        const target = event.target;
-        if (!supported.matches || event.pointerType !== 'mouse' || !(target instanceof Element)
-            || target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) {
+        if (!supported.matches || event.pointerType !== 'mouse') {
           hide();
           return;
         }
+        const wasHidden = this.hidden;
+        if (!updateHover(event.target)) return;
         targetX = event.clientX;
         targetY = event.clientY;
-        const hover = target.closest('img, video') ? 'media' : target.closest('a, button, summary') ? 'control' : '';
-        if (this.dataset.hover !== hover) this.dataset.hover = hover;
 
-        if (this.hidden) {
+        if (wasHidden) {
           x = targetX;
           y = targetY;
           render();
@@ -105,6 +157,11 @@
       };
 
       window.addEventListener('pointermove', move, { signal, passive: true });
+      const refreshHover = () => {
+        if (!this.hidden) updateHover(document.elementFromPoint(targetX, targetY));
+      };
+      window.addEventListener('scroll', refreshHover, { signal, passive: true, capture: true });
+      window.addEventListener('toggle', refreshHover, { signal, capture: true });
       root.addEventListener('pointerleave', hide, { signal });
       window.addEventListener('blur', hide, { signal });
       window.addEventListener('keydown', hide, { signal });
