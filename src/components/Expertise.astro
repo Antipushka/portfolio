@@ -13,7 +13,7 @@ const { compact = false } = Astro.props;
     <h2 id="expertise-title" class="type-label">Expertise</h2>
     <ul>
       {sectors.map(({ title }, index) => (
-        <li><button class="type-h1" type="button" data-cursor-label="View" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
+        <li><button class="type-h1" type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{title}</button></li>
       ))}
     </ul>
     <div class="expertise-media" aria-hidden="true">

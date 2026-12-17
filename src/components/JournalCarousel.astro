@@ -17,8 +17,8 @@ const titleId = `${id}-title`;
   <div class="journal-header" data-divider="top">
     <h2 id={titleId} class="type-h1">{title}</h2>
     <journal-controls hidden>
-      <button type="button" data-direction="-1" data-cursor-label="Back" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
-      <button type="button" data-direction="1" data-cursor-label="Next" aria-label="Next journal entry"><Icon name="chevron-right" fallback="›" /></button>
+      <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
+      <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="chevron-right" fallback="›" /></button>
     </journal-controls>
   </div>
   <ul class="journal-list" aria-labelledby={titleId}>

@@ -63,7 +63,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
     <div class:list={['article-column', { 'article-ending': note.detail }]}>
       {ending && <div class="article-prose" set:html={ending} />}
       <article-share data-divider="top" data-title={note.title} hidden>
-        <button class="type-label" type="button" data-cursor-label="Share">Share Article</button>
+        <button class="type-label" type="button">Share Article</button>
         <span class="type-label" role="status"></span>
       </article-share>
     </div>

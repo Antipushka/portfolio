@@ -56,18 +56,11 @@
 <script>
   const nativeCursor = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
-  function actionLabel(control: Element) {
-    if (control instanceof HTMLElement && control.dataset.cursorLabel) return control.dataset.cursorLabel;
-    if (control instanceof HTMLAnchorElement) {
-      if (control.protocol === 'mailto:') return 'Email';
-      if (control.origin === location.origin) {
-        if (/^\/works\/[^/]+\/?$/.test(control.pathname) || control.pathname === '/space/') return 'Explore';
-        if (/^\/journal\/[^/]+\/?$/.test(control.pathname)) return 'Read';
-      }
-    }
-    if (control.matches('summary')) return control.closest('details')?.open ? 'Close' : 'Menu';
-    if (control.matches('button[type="submit"]')) return 'Send';
-    return 'Open';
+  function mediaActionLabel(control: Element | null) {
+    if (!(control instanceof HTMLAnchorElement) || control.origin !== location.origin) return '';
+    if (/^\/works\/[^/]+\/?$/.test(control.pathname) || control.pathname === '/space/') return 'Explore';
+    if (/^\/journal\/[^/]+\/?$/.test(control.pathname)) return 'Read';
+    return '';
   }
 
   class CursorDot extends HTMLElement {
@@ -125,11 +118,10 @@
           return false;
         }
         const control = target.closest('a[href], button:not(:disabled), summary');
-        if (control) {
-          const action = actionLabel(control);
-          if (label.textContent !== action) label.textContent = action;
-        }
-        const hover = control ? 'action' : target.closest('img, video') ? 'media' : '';
+        const media = target.closest('img, video');
+        const action = media ? mediaActionLabel(control) : '';
+        if (label.textContent !== action) label.textContent = action;
+        const hover = action ? 'action' : (media || control) ? 'media' : '';
         if (this.dataset.hover !== hover) this.dataset.hover = hover;
         return true;
       };
