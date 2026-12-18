@@ -108,6 +108,21 @@ const description = notFound
     margin-inline: var(--gutter);
     padding-block-end: 16px;
   }
+  /* Match the first line of the Contact heading at each wrapping width. */
+  .space:not(.space-not-found) h1 {
+    --title-end: min(55svh, clamp(320px, 51svh, 460px));
+    --title-lines: 2;
+    margin-block-start: max(0px, calc(var(--title-end) - var(--header-height) - 44px - var(--title-lines) * 1lh));
+  }
+  @media (max-width: 809px) {
+    .space:not(.space-not-found) h1 { --title-end: min(55svh, clamp(300px, 38svh, 360px)); }
+  }
+  @media (708px <= width < 1200px) {
+    .space:not(.space-not-found) h1 { --title-lines: 1; }
+  }
+  @media (width < 414px) {
+    .space:not(.space-not-found) h1 { --title-lines: 3; }
+  }
   .space-hint { display: none; color: var(--muted); text-align: end; }
   .space-header-hint { visibility: hidden; }
   :global(body:has(.space [data-pannable])) .space-header-hint { visibility: visible; }
