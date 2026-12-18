@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../assets/contact/dmitriy-antipin.webp';
+import portrait from '../assets/contact/chrome.webp';
 
 interface Props {
   title: string;
@@ -17,7 +17,7 @@ const { title } = Astro.props;
       <Image
         class="portrait-image"
         src={portrait}
-        alt="Black-and-white portrait of Dmitriy Antipin"
+        alt="Iridescent chrome head against black"
         widths={[480, 720, 960]}
         sizes="(max-width: 585px) 100vw, 585px"
         quality={90}
@@ -34,28 +34,27 @@ const { title } = Astro.props;
 </script>
 
 <style>
+  .portrait-hero { display: grid; height: calc(100svh - var(--header-height)); grid-template-rows: auto minmax(0, 1fr); }
   .portrait-hero header {
     display: grid;
     align-content: end;
-    min-block-size: calc(clamp(320px, 51svh, 460px) - var(--header-height));
-    padding: 24px var(--gutter) 20px;
+    padding: 2svh var(--gutter) 1svh;
   }
   .portrait-hero h1:focus { outline: none; }
   portrait-veil {
     display: block;
     position: relative;
     overflow: hidden;
-    height: min(86.67svh, 780px, 133.333vw);
+    container-type: size;
   }
-  /* Keep the full frame vertically centered and align the face horizontally. */
   .subject {
     position: absolute;
     top: 50%;
     left: 50%;
     height: 100%;
+    max-height: 133.33cqw;
     aspect-ratio: 3 / 4;
-    transform: translate(-48.02%, -50%);
-    mask: url("../assets/contact/portrait-mask.svg") center / contain no-repeat;
+    transform: translate(-50%, -50%);
   }
   canvas { image-rendering: pixelated; }
   .portrait-image, canvas {
@@ -71,8 +70,7 @@ const { title } = Astro.props;
   }
 
   @media (max-width: 809px) {
-    .portrait-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
+  .portrait-hero { display: grid; height: calc(100svh - var(--header-height)); grid-template-rows: auto minmax(0, 1fr); }
     .portrait-hero h1 { text-wrap: balance; }
-    portrait-veil { height: min(75svh, 133.333vw); }
   }
 </style>

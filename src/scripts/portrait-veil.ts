@@ -9,7 +9,9 @@ function dither(image: HTMLImageElement, width: number) {
   const errors = new Float32Array(width * (layer.height + 1));
   for (let i = 0; i < width * layer.height; i++) {
     const x = i % width;
-    const value = pixels.data[i * 4] * 1.18 + errors[i];
+    const j = i * 4;
+    const luma = .213 * pixels.data[j] + .715 * pixels.data[j + 1] + .072 * pixels.data[j + 2];
+    const value = Math.max(0, luma - 5) + errors[i];
     const tone = value >= 128 ? 255 : 0;
     pixels.data.fill(tone, i * 4, i * 4 + 3);
     const error = (value - tone) / 16;
