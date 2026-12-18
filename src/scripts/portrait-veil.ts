@@ -39,54 +39,116 @@ class PortraitVeil extends HTMLElement {
     const options = { signal: events.signal };
     let layer: HTMLCanvasElement | undefined;
     let frame = 0;
-    const trail: { x: number; y: number; time: number; burst: boolean }[] = [];
+    // Store the strongest remaining stroke per pixel so overlapping strokes
+    // don't brighten or harden the edge on high refresh rate displays.
+    const mask = document.createElement('canvas');
+    const brush = mask.getContext('2d')!;
+    let pixels: ImageData;
+    let trail: Float32Array;
+    let x = 0, y = 0, targetX = 0, targetY = 0;
+    let inside = false, strength = 0, last = 0;
+    let burst: { x: number; y: number; start: number } | undefined;
 
     function resize() {
       if (!image.naturalWidth || !canvas.clientWidth) return;
-      const width = Math.round(canvas.clientWidth / 1.2);
+      const width = Math.max(1, Math.round(canvas.clientWidth / 1.2));
       if (width === layer?.width) return;
-      trail.length = 0;
       layer = dither(image, width);
       canvas.width = width;
       canvas.height = layer.height;
+      mask.width = Math.ceil(width / 2);
+      mask.height = Math.ceil(layer.height / 2);
+      pixels = brush.createImageData(mask.width, mask.height);
+      trail = new Float32Array(mask.width * mask.height);
+      inside = false;
+      strength = 0;
+      burst = undefined;
       ctx!.drawImage(layer, 0, 0);
     }
 
-    function paint() {
+    function paint(now: number) {
       frame = 0;
       if (!layer) return;
-      const now = performance.now();
-      if (motion.matches) trail.length = 0;
-      while (trail.length && now - trail[0].time > 1100) trail.shift();
+      const dt = Math.max(0, now - last);
+      last = now;
+      const follow = 1 - Math.exp(-dt / 35);
+      const fromX = x, fromY = y;
+      x += (targetX - x) * follow;
+      y += (targetY - y) * follow;
+      strength += (Number(inside) - strength) * (1 - Math.exp(-dt / 160));
+      const dx = x - fromX, dy = y - fromY;
+      const lengthSquared = dx * dx + dy * dy || 1;
+      const { width, height } = mask;
+      const radius = Math.min(width * .38, 200 / 2.4) * (.45 + .55 * strength);
+      const age = burst ? (now - burst.start) / 1200 : 1;
+      if (age >= 1) burst = undefined;
+      let fading = false;
+      for (let row = 0, i = 0; row < height; row++) {
+        for (let col = 0; col < width; col++, i++) {
+          // Distance to the nearest point along this frame's entire stroke.
+          const u = col - fromX, v = row - fromY;
+          const t = Math.max(0, Math.min(1, (u * dx + v * dy) / lengthSquared));
+          const distance = Math.sqrt((u - dx * t) ** 2 + (v - dy * t) ** 2);
+          const value = strength * Math.max(0, 1 - distance / radius);
+          trail[i] = Math.max(value, trail[i] - dt / 1000);
+          if (trail[i] > value + .001) fading = true;
+          let a = Math.min(1, trail[i] * 1.65);
+          if (burst) {
+            const d = Math.sqrt((col - burst.x) ** 2 + (row - burst.y) ** 2);
+            const ring = Math.abs(d / width - age * .85);
+            a = Math.max(a, (1 - age) * Math.max(0, 1 - ring / .22));
+          }
+          pixels.data[i * 4 + 3] = Math.round(255 * a * a * (3 - 2 * a));
+        }
+      }
+      brush.putImageData(pixels, 0, 0);
       ctx!.globalCompositeOperation = 'source-over';
       ctx!.drawImage(layer, 0, 0);
       ctx!.globalCompositeOperation = 'destination-out';
-      for (const point of trail) {
-        const age = (now - point.time) / 1100;
-        const radius = canvas.width * (point.burst ? .16 + age * .46 : .15) * (1 - age ** 3);
-        if (radius <= 0) continue;
-        const { x, y } = point;
-        const mask = ctx!.createRadialGradient(x, y, 0, x, y, radius);
-        mask.addColorStop(.36, `rgba(0,0,0,${1 - age ** 4})`);
-        mask.addColorStop(1, 'transparent');
-        ctx!.fillStyle = mask;
-        ctx!.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-      }
-      if (trail.length) frame = requestAnimationFrame(paint);
+      ctx!.drawImage(mask, 0, 0, canvas.width, canvas.height);
+      const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > .01;
+      if (moving || fading || burst || Math.abs(Number(inside) - strength) > .001)
+        frame = requestAnimationFrame(paint);
+    }
+
+    function wake() {
+      if (frame || !layer) return;
+      last = performance.now();
+      frame = requestAnimationFrame(paint);
     }
 
     function reveal(event: PointerEvent) {
       if (!layer || motion.matches) return;
       const rect = canvas.getBoundingClientRect();
-      const x = (event.clientX - rect.left) * canvas.width / rect.width;
-      const y = (event.clientY - rect.top) * canvas.height / rect.height;
-      const burst = event.type === 'pointerdown';
-      const time = performance.now();
-      if (!burst && trail.length && time - trail[trail.length - 1].time < 30) return;
-      trail.push({ x, y, time, burst });
-      if (!frame) frame = requestAnimationFrame(paint);
+      targetX = (event.clientX - rect.left) * mask.width / rect.width;
+      targetY = (event.clientY - rect.top) * mask.height / rect.height;
+      if (!inside) {
+        x = targetX;
+        y = targetY;
+      }
+      inside = true;
+      if (event.type === 'pointerdown' && event.button === 0)
+        burst = { x: targetX, y: targetY, start: performance.now() };
+      wake();
     }
 
+    const leave = () => {
+      inside = false;
+      wake();
+    };
+    this.addEventListener('pointerenter', reveal, options);
+    this.addEventListener('pointerleave', leave, options);
+    this.addEventListener('pointercancel', leave, options);
+    window.addEventListener('blur', leave, options);
+    motion.addEventListener('change', () => {
+      cancelAnimationFrame(frame);
+      frame = strength = 0;
+      inside = false;
+      burst = undefined;
+      trail?.fill(0);
+      ctx.globalCompositeOperation = 'source-over';
+      if (layer) ctx.drawImage(layer, 0, 0);
+    }, options);
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     image.addEventListener('load', resize, options);
