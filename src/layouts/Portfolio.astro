@@ -13,7 +13,6 @@ interface Props {
   title: string;
   description: string;
   theme?: ProjectTheme;
-  inlineContactOnDesktop?: boolean;
   creditsOnly?: boolean;
   noIndex?: boolean;
   metadata?: {
@@ -23,7 +22,7 @@ interface Props {
   };
 }
 
-const { title, description, theme, metadata, inlineContactOnDesktop, creditsOnly, noIndex } = Astro.props;
+const { title, description, theme, metadata, creditsOnly, noIndex } = Astro.props;
 const navigation = [
   { label: 'Home', href: '/' },
   { label: 'Works', href: '/works/' },
@@ -105,7 +104,7 @@ const themeStyle = theme && {
         <SiteCredits {currentPath} />
       ) : (
         <>
-          <ContactInfo id="footer-contact-title" class={inlineContactOnDesktop ? 'footer-contact footer-contact-inline' : 'footer-contact'} />
+          <ContactInfo id="footer-contact-title" class="footer-contact" />
           <div class="footer-navigation" data-divider="top">
             <div class="footer-links">
               <nav aria-label="Footer navigation">

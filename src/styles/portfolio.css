@@ -473,7 +473,6 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 }
 .footer-meta a { margin-inline-start: auto; }
 @media (min-width: 1200px) {
-  .footer-contact-inline { display: none; }
   .site-footer .footer-meta {
     display: grid;
     grid-template-columns: var(--columns);
