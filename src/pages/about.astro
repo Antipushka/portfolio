@@ -94,7 +94,7 @@ const figures = [
   .about-intro {
     --space-visible-height: min(34svh, 24vw, 380px);
     min-block-size: calc(100svh - var(--header-height) - var(--space-visible-height));
-    padding: round(clamp(24px, calc(26svh - 96px), 128px), var(--space-step)) var(--gutter)
+    padding: var(--page-title-gap) var(--gutter)
       round(clamp(24px, 6svh, 56px), var(--space-step));
   }
   .about-intro h1 { max-inline-size: clamp(65rem, 74vw, 82rem); text-wrap: balance; }

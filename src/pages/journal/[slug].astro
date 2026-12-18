@@ -27,7 +27,12 @@ const body = await note.compiledContent();
 const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.replace(imageMarker, '')];
 ---
 <Portfolio title={note.seoTitle} description={note.seoDescription} {metadata}>
-  <article class:list={['journal-article', { 'without-cover': !note.cover }]} aria-labelledby="section-page-title">
+  <article class="journal-article" aria-labelledby="section-page-title">
+    <div class="article-column article-title">
+      <header>
+        <h1 id="section-page-title" class="type-h1" tabindex="-1">{note.title}</h1>
+      </header>
+    </div>
     {note.cover && <div class="article-cover">
       <Image
         src={note.cover.image}
@@ -40,9 +45,6 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
       />
     </div>}
     <div class="article-column article-opening">
-      <header>
-        <h1 id="section-page-title" class="type-h1" tabindex="-1">{note.title}</h1>
-      </header>
       <dl class="article-meta type-label">
         <DetailsRow label="Category">{note.category}</DetailsRow>
         {publicationDate && (
@@ -73,24 +75,13 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
 
 <style>
   .article-cover img, .article-detail { display: block; width: 100%; }
-  .article-cover {
-    position: relative;
-    margin-block-start: calc(-1 * var(--header-height));
-  }
   .article-cover img { height: min(clamp(360px, 126vw, 650px), 82svh); object-fit: cover; }
-  .article-cover::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: calc(2 * var(--header-height));
-    background: linear-gradient(rgb(0 0 0 / 65%) 35%, transparent);
-    pointer-events: none;
-  }
   .article-detail { height: auto; }
   .journal-article { --reading-width: 640px; }
   .article-column { margin-inline: var(--gutter); }
   .article-opening { padding-block-start: round(clamp(32px, 3.5vw, 56px), var(--space-step)); }
-  .without-cover .article-opening { padding-block-start: round(clamp(48px, 10vw, 160px), var(--space-step)); }
+  .article-title { padding-block-start: var(--page-title-gap); }
+  .article-title + .article-cover { margin-block-start: 24px; }
   .article-opening:has(+ .article-detail) { padding-block-end: round(clamp(40px, 5vw, 72px), var(--space-step)); }
   .article-ending { padding-block: round(clamp(40px, 5.5vw, 80px), var(--space-step)) 0; }
   h1 { text-wrap: balance; }

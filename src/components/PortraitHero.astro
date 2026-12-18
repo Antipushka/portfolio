@@ -38,14 +38,13 @@ const { title } = Astro.props;
   .portrait-hero header {
     display: grid;
     align-content: end;
-    --title-end: calc(min(55svh, clamp(320px, 51svh, 460px)) - var(--header-height));
     padding: 2svh var(--gutter) 1svh;
     z-index: 1;
     pointer-events: none;
   }
   /* Offset only the title, keeping the portrait grid track independent. */
   .portrait-hero h1 {
-    translate: 0 calc(max(24px, var(--title-end) - 20px - 100%) - 2svh);
+    translate: 0 calc(var(--page-title-gap) - 2svh);
     text-shadow: 0 1px 4px black, 0 0 .14em black;
   }
   .portrait-hero h1:focus { outline: none; }
@@ -78,7 +77,6 @@ const { title } = Astro.props;
   }
 
   @media (max-width: 809px) {
-    .portrait-hero header { --title-end: calc(min(55svh, clamp(300px, 38svh, 360px)) - var(--header-height)); }
     .portrait-hero h1 { text-wrap: balance; }
   }
 </style>

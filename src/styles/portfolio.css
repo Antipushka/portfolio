@@ -11,6 +11,7 @@
   --gutter: 20px;
   --columns: 7fr 5fr;
   --header-height: 48px;
+  --page-title-gap: clamp(24px, min(16svh, 20vw), 160px);
   --footer-group-gap: round(clamp(40px, 7.5svh, 96px), var(--space-step));
   --footer-bottom-space: max(2rem, env(safe-area-inset-bottom));
   --motion: 1500ms;
@@ -277,10 +278,8 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 .case-header {
   display: grid;
   grid-template-columns: var(--columns);
-  align-content: end;
   align-items: start;
-  min-height: calc(335px - var(--header-height));
-  padding: 24px var(--gutter) 24px;
+  padding: var(--page-title-gap) var(--gutter) 24px;
 }
 .case-header h1:focus { outline: none; }
 
@@ -315,7 +314,6 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
 
 @media (max-width: 680px) {
   .case-header { grid-template-columns: 1fr 2fr; }
-  .case-header { min-height: calc(355px - var(--header-height)); }
   .case-header h1 { max-width: 10ch; }
 }
 
