@@ -221,9 +221,11 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
 
   function begin() {
     if (rotateOnly) return;
+    const leavingOverview = overview;
     overview = false;
     viewport.setAttribute('data-moving', '');
     viewport.removeAttribute('data-overview');
+    if (leavingOverview) window.dispatchEvent(new Event('space:overview-end'));
     introHeader?.closest('.space')?.setAttribute('data-explored', '');
     if (reducedMotion.matches) overviewFraming = 0;
     zoomTarget = reducedMotion.matches ? 1 : 0;

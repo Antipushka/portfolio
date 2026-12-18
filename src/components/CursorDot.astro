@@ -119,7 +119,8 @@
         }
         const control = target.closest('a[href], button:not(:disabled), summary');
         const media = target.closest('img, video');
-        const action = media ? mediaActionLabel(control) : '';
+        const globe = target.closest('.space-viewport[data-overview] .space-frame');
+        const action = globe ? 'Drag' : media ? mediaActionLabel(control) : '';
         if (label.textContent !== action) label.textContent = action;
         const hover = action ? 'action' : (media || control) ? 'media' : '';
         if (this.dataset.hover !== hover) this.dataset.hover = hover;
@@ -151,6 +152,7 @@
       const refreshHover = () => {
         if (!this.hidden) updateHover(document.elementFromPoint(targetX, targetY));
       };
+      window.addEventListener('space:overview-end', refreshHover, { signal });
       window.addEventListener('scroll', refreshHover, { signal, passive: true, capture: true });
       window.addEventListener('toggle', refreshHover, { signal, capture: true });
       root.addEventListener('pointerleave', hide, { signal });

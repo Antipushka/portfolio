@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { notFound = false } = Astro.props;
-const dragHint = 'Drag to explore';
+const dragHint = 'Drag to rotate';
 const title = notFound ? 'Page not found' : 'Space';
 const Frame = notFound ? 'div' : 'a';
 const description = notFound
