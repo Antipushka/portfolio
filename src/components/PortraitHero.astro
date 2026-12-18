@@ -13,19 +13,13 @@ const { title } = Astro.props;
     <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}</h1>
   </header>
   <portrait-veil>
-    <svg width="0" height="0" aria-hidden="true">
-      <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
-        <!-- Silhouette in half-resolution source coordinates -->
-        <path transform="scale(.0020833333 .0015625)" d="M165 220 Q165 201 184 185 Q200 164 231 164 Q249 154 273 166 Q289 173 296 198 L293 211 L288 215 L292 245 L296 251 L288 259 L288 267 L296 285 Q296 291 287 292 L290 303 L286 308 L287 314 L281 318 Q282 346 258 343 L259 349 L280 357 L334 373 L360 420 H70 L105 370 L177 347 Q196 320 188 291 L176 276 Z"/>
-      </clipPath>
-    </svg>
     <div class="subject">
       <Image
         class="portrait-image"
         src={portrait}
         alt="Black-and-white portrait of Dmitriy Antipin"
         widths={[480, 720, 960]}
-        sizes="1460px"
+        sizes="(max-width: 585px) 100vw, 585px"
         quality={90}
         loading="eager"
         fetchpriority="high"
@@ -51,17 +45,17 @@ const { title } = Astro.props;
     display: block;
     position: relative;
     overflow: hidden;
-    height: min(86.67svh, 780px, 178vw);
+    height: min(86.67svh, 780px, 133.333vw);
   }
-  /* Center the head at (230.5, 252) within the 480 × 640 source. */
+  /* Keep the full frame vertically centered and align the face horizontally. */
   .subject {
     position: absolute;
     top: 50%;
     left: 50%;
-    height: 250%;
+    height: 100%;
     aspect-ratio: 3 / 4;
-    transform: translate(-48.02%, -39.375%);
-    clip-path: url(#portrait-outline);
+    transform: translate(-48.02%, -50%);
+    mask: url("../assets/contact/portrait-mask.svg") center / contain no-repeat;
   }
   canvas { image-rendering: pixelated; }
   .portrait-image, canvas {
@@ -79,6 +73,6 @@ const { title } = Astro.props;
   @media (max-width: 809px) {
     .portrait-hero header { min-block-size: calc(clamp(300px, 38svh, 360px) - var(--header-height)); }
     .portrait-hero h1 { text-wrap: balance; }
-    portrait-veil { height: min(75svh, 178vw); }
+    portrait-veil { height: min(75svh, 133.333vw); }
   }
 </style>

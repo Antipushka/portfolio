@@ -41,7 +41,7 @@ class PortraitVeil extends HTMLElement {
 
     function resize() {
       if (!image.naturalWidth || !canvas.clientWidth) return;
-      const width = Math.round(canvas.clientWidth / (canvas.clientWidth < 1000 ? 1.5 : 2));
+      const width = Math.round(canvas.clientWidth / 1.2);
       if (width === layer?.width) return;
       trail.length = 0;
       layer = dither(image, width);

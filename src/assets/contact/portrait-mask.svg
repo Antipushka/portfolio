@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280">
+  <defs>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".48" stop-color="white"/>
+      <stop offset=".64" stop-color="white" stop-opacity=".82"/>
+      <stop offset=".85" stop-color="white" stop-opacity=".18"/>
+      <stop offset=".99" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fade)" filter="url(#soft)" d="
+    M330 440 Q330 402 368 370 Q400 328 462 328 Q498 308 546 332
+    Q578 346 592 396 L586 422 L576 430 L584 490 L592 502 L576 518
+    L576 534 Q602 581 574 584 L580 606 L572 616 L574 628 L562 636
+    Q564 692 516 686 L518 698 L560 714 L665 745
+    Q717 791 709 900 Q722 1015 752 1120 L772 1280 H665 L635 1050
+    L624 1280 H56 Q117 1040 133 881 Q148 768 211 748 L211 740
+    L354 694 Q392 640 376 582 L352 552 Z"/>
+</svg>
