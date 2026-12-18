@@ -92,6 +92,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   let overviewTime = 0;
   let inView = false;
   let introInset = 0;
+  let overviewCenterY = 0;
   let frame = 0;
   let last = 0;
   let wheelTimer = 0;
@@ -104,7 +105,7 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
   function render() {
     const scene = .64 + .36 * zoom;
     const tileSize = .34 + .66 * zoom + (.395 * overviewScale - .34) * overviewFraming;
-    const sceneCenterY = (height + introInset * overviewFraming) / 2;
+    const sceneCenterY = height / 2 + (overviewCenterY - height / 2) * overviewFraming;
     const overviewRadius = Math.min(radius * 1.22, (height - introInset) * .86) * overviewScale;
     const sceneRadius = radius + (overviewRadius - radius) * overviewFraming;
     cards.forEach((card, index) => {
@@ -239,6 +240,8 @@ export function enableSpacePan(viewport: HTMLElement, reducedMotion: MediaQueryL
     const bounds = viewport.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     width = bounds.width;
+    // Center the globe on the screen independently of the title and credits.
+    overviewCenterY = window.innerHeight / 2 - bounds.top;
     // Draw behind the credits while keeping the existing framing above them.
     height = credits ? Math.min(bounds.height, credits.getBoundingClientRect().top - bounds.top) : bounds.height;
     if (height <= 0) return;
