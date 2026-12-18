@@ -1,3 +1,16 @@
+const cellSize = 2;
+
+// Stagger the reveal across each 8×8 tile, with a short fade per cell.
+const thresholds = Float32Array.from({ length: 64 }, (_, index) => {
+  const row = index >> 3;
+  const column = index & 7;
+  let rank = 0;
+  for (let bit = 0; bit < 3; bit++) {
+    rank = rank * 4 + (((column ^ row) >> bit) & 1) * 2 + ((row >> bit) & 1);
+  }
+  return (rank + .5) / 64;
+});
+
 // Diffuse luminance error once per resize. Only the reveal mask needs animation.
 function dither(image: HTMLImageElement, width: number) {
   const layer = document.createElement('canvas');
@@ -51,13 +64,13 @@ class PortraitVeil extends HTMLElement {
 
     function resize() {
       if (!image.naturalWidth || !canvas.clientWidth) return;
-      const width = Math.max(1, Math.round(canvas.clientWidth / 1.2));
+      const width = Math.max(1, Math.round(canvas.getBoundingClientRect().width / cellSize));
       if (width === layer?.width) return;
       layer = dither(image, width);
       canvas.width = width;
       canvas.height = layer.height;
-      mask.width = Math.ceil(width / 2);
-      mask.height = Math.ceil(layer.height / 2);
+      mask.width = width;
+      mask.height = layer.height;
       pixels = brush.createImageData(mask.width, mask.height);
       trail = new Float32Array(mask.width * mask.height);
       inside = false;
@@ -71,7 +84,7 @@ class PortraitVeil extends HTMLElement {
       if (!layer) return;
       const dt = Math.max(0, now - last);
       last = now;
-      const follow = 1 - Math.exp(-dt / 35);
+      const follow = 1 - Math.exp(-dt / 45);
       const fromX = x, fromY = y;
       x += (targetX - x) * follow;
       y += (targetY - y) * follow;
@@ -79,7 +92,7 @@ class PortraitVeil extends HTMLElement {
       const dx = x - fromX, dy = y - fromY;
       const lengthSquared = dx * dx + dy * dy || 1;
       const { width, height } = mask;
-      const radius = Math.min(width * .38, 200 / 2.4) * (.45 + .55 * strength);
+      const radius = Math.min(width * .38, 200 / cellSize) * (.45 + .55 * strength);
       const age = burst ? (now - burst.start) / 1200 : 1;
       if (age >= 1) burst = undefined;
       let fading = false;
@@ -90,7 +103,7 @@ class PortraitVeil extends HTMLElement {
           const t = Math.max(0, Math.min(1, (u * dx + v * dy) / lengthSquared));
           const distance = Math.sqrt((u - dx * t) ** 2 + (v - dy * t) ** 2);
           const value = strength * Math.max(0, 1 - distance / radius);
-          trail[i] = Math.max(value, trail[i] - dt / 1000);
+          trail[i] = Math.max(value, trail[i] - dt / 1150);
           if (trail[i] > value + .001) fading = true;
           let a = Math.min(1, trail[i] * 1.65);
           if (burst) {
@@ -98,6 +111,8 @@ class PortraitVeil extends HTMLElement {
             const ring = Math.abs(d / width - age * .85);
             a = Math.max(a, (1 - age) * Math.max(0, 1 - ring / .22));
           }
+          const threshold = thresholds[(row & 7) * 8 + (col & 7)];
+          a = Math.min(1, Math.max(0, (a - threshold * .78) / .22));
           pixels.data[i * 4 + 3] = Math.round(255 * a * a * (3 - 2 * a));
         }
       }
