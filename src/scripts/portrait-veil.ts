@@ -1,4 +1,4 @@
-const cellSize = 2;
+const cellSize = 1.98;
 
 // Stagger the reveal across each 8×8 tile, with a short fade per cell.
 const thresholds = Float32Array.from({ length: 64 }, (_, index) => {
@@ -60,6 +60,7 @@ class PortraitVeil extends HTMLElement {
     let trail: Float32Array;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     let inside = false, strength = 0, last = 0;
+    let touch = false;
     let burst: { x: number; y: number; start: number } | undefined;
 
     function resize() {
@@ -88,11 +89,16 @@ class PortraitVeil extends HTMLElement {
       const fromX = x, fromY = y;
       x += (targetX - x) * follow;
       y += (targetY - y) * follow;
-      strength += (Number(inside) - strength) * (1 - Math.exp(-dt / 160));
+      // Let even a brief tap reach full strength before fading.
+      const active = inside || (touch && burst !== undefined && now - burst.start < 320);
+      strength += (Number(active) - strength) * (1 - Math.exp(-dt / (touch ? 85 : 160)));
       const dx = x - fromX, dy = y - fromY;
       const lengthSquared = dx * dx + dy * dy || 1;
       const { width, height } = mask;
-      const radius = Math.min(width * .38, 200 / cellSize) * (.45 + .55 * strength);
+      const reach = touch ? Math.min(width * .55, 240 / cellSize) : Math.min(width * .38, 200 / cellSize);
+      const radius = reach * (.45 + .55 * strength);
+      const fade = dt / (touch ? 1600 : 1150);
+      const softness = touch ? .48 : .22;
       const age = burst ? (now - burst.start) / 1200 : 1;
       if (age >= 1) burst = undefined;
       let fading = false;
@@ -103,7 +109,7 @@ class PortraitVeil extends HTMLElement {
           const t = Math.max(0, Math.min(1, (u * dx + v * dy) / lengthSquared));
           const distance = Math.sqrt((u - dx * t) ** 2 + (v - dy * t) ** 2);
           const value = strength * Math.max(0, 1 - distance / radius);
-          trail[i] = Math.max(value, trail[i] - dt / 1150);
+          trail[i] = Math.max(value, trail[i] - fade);
           if (trail[i] > value + .001) fading = true;
           let a = Math.min(1, trail[i] * 1.65);
           if (burst) {
@@ -112,7 +118,7 @@ class PortraitVeil extends HTMLElement {
             a = Math.max(a, (1 - age) * Math.max(0, 1 - ring / .22));
           }
           const threshold = thresholds[(row & 7) * 8 + (col & 7)];
-          a = Math.min(1, Math.max(0, (a - threshold * .78) / .22));
+          a = Math.min(1, Math.max(0, (a - threshold * (1 - softness)) / softness));
           pixels.data[i * 4 + 3] = Math.round(255 * a * a * (3 - 2 * a));
         }
       }
@@ -122,7 +128,7 @@ class PortraitVeil extends HTMLElement {
       ctx!.globalCompositeOperation = 'destination-out';
       ctx!.drawImage(mask, 0, 0, canvas.width, canvas.height);
       const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > .01;
-      if (moving || fading || burst || Math.abs(Number(inside) - strength) > .001)
+      if (moving || fading || burst || Math.abs(Number(active) - strength) > .001)
         frame = requestAnimationFrame(paint);
     }
 
@@ -141,6 +147,7 @@ class PortraitVeil extends HTMLElement {
         x = targetX;
         y = targetY;
       }
+      touch = event.pointerType === 'touch';
       inside = true;
       if (event.type === 'pointerdown' && event.button === 0)
         burst = { x: targetX, y: targetY, start: performance.now() };
