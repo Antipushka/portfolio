@@ -26,7 +26,10 @@ const { inHero = false } = Astro.props;
 </section>
 
 <style>
-  .floating-space { padding-block: round(clamp(96px, 20vw, 200px), var(--space-step)); }
+  .floating-space {
+    --gallery-gap: round(clamp(96px, 20vw, 200px), var(--space-step));
+    padding-block: var(--gallery-gap) calc(var(--gallery-gap) + 64px);
+  }
   .floating-space.in-hero { padding-block: 0; }
   space-strip, .space-window { display: block; }
   .space-window { overflow: clip; }
