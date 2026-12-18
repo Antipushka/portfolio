@@ -153,8 +153,9 @@ const figures = [
     }
   }
   @media (max-width: 809px) {
+    .about-services { padding-block-end: 96px; }
     .about-services li, .about-figures { grid-template-columns: minmax(0, 1fr); }
-    .about-figures { padding-block-start: 0; }
+    .about-figures { margin-block-start: 96px; padding-block-start: 0; }
     .about-figures::before { display: none; }
   }
   @media (max-width: 680px) {
