@@ -79,4 +79,10 @@ const { title } = Astro.props;
   @media (max-width: 809px) {
     .portrait-hero h1 { text-wrap: balance; }
   }
+  @media (max-width: 680px) {
+    .subject {
+      transform-origin: center bottom;
+      transform: translate(-50%, -50%) scale(.92);
+    }
+  }
 </style>
