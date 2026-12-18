@@ -21,8 +21,9 @@ const { compact = false } = Astro.props;
         <Image
           src={image}
           alt=""
-          widths={[360, 480, 660, 960]}
-          sizes="(max-width: 809px) 58vw, (max-width: 1199px) 360px, 480px"
+          quality={85}
+          widths={[132, 220, 330, 440, 660]}
+          sizes="(max-width: 809px) 29vw, (max-width: 1199px) 180px, 220px"
           class:list={{ 'is-current': index === 0 }}
         />
       ))}
