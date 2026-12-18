@@ -104,6 +104,18 @@ const { compact = false } = Astro.props;
       width: 100%;
     }
   }
+  @media (max-width: 809px) and (prefers-reduced-motion: no-preference) {
+    /* Keep the preview inside Expertise until the last row reaches mid-screen. */
+    scroll-expertise::after {
+      content: "";
+      grid-area: 3 / 1 / 4 / -1;
+      min-block-size: max(0px, calc(50dvh - var(--type-heading-h1-size)));
+    }
+    .expertise-media {
+      grid-row: auto;
+      inset: var(--media-top, 90px) 0 auto auto;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     button, img { transition: none; }
   }
@@ -142,11 +154,12 @@ const { compact = false } = Astro.props;
         const index = buttons.findIndex(button => button.getBoundingClientRect().bottom > midpoint);
         select(index === -1 ? buttons.length - 1 : index);
 
-        if (motion.matches && wideLayout.matches) {
+        if (motion.matches) {
           const anchor = window.innerHeight - media.offsetHeight - 20;
           const lastTop = buttons[buttons.length - 1].getBoundingClientRect().top - top;
           // Release when the final row reaches the same line that selects each sector.
-          const limit = Math.min(anchor + lastTop - midpoint, height - media.offsetHeight - 20);
+          const release = anchor + lastTop - midpoint;
+          const limit = wideLayout.matches ? Math.min(release, height - media.offsetHeight - 20) : release;
           const offset = Math.max(90, Math.min(limit, anchor - top));
           this.style.setProperty('--media-top', `${offset}px`);
         } else {
@@ -167,6 +180,7 @@ const { compact = false } = Astro.props;
       }
       window.addEventListener('scroll', schedule, { passive: true, signal });
       window.addEventListener('resize', schedule, { signal });
+      window.visualViewport?.addEventListener('resize', schedule, { signal });
       motion.addEventListener('change', schedule, { signal });
       update();
     }
