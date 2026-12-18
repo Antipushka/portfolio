@@ -101,7 +101,7 @@ const figures = [
   .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
   .about-approach { margin-block-start: 0; padding-block: var(--about-section-gap); }
-  .about-services { padding: 0 var(--gutter) var(--about-section-gap); }
+  .about-services { padding: 0 var(--gutter) 96px; }
   .about-services h2 { margin-block-end: 24px; }
   .about-services ul, .about-figures ul {
     margin: 0;
@@ -122,7 +122,7 @@ const figures = [
     grid-template-columns: var(--columns);
     align-items: start;
     gap: 32px 0;
-    margin-block-start: var(--about-section-gap);
+    margin-block-start: 96px;
     padding: 24px var(--gutter) 0;
   }
   .about-figures li {
@@ -153,9 +153,8 @@ const figures = [
     }
   }
   @media (max-width: 809px) {
-    .about-services { padding-block-end: 96px; }
     .about-services li, .about-figures { grid-template-columns: minmax(0, 1fr); }
-    .about-figures { margin-block-start: 96px; padding-block-start: 0; }
+    .about-figures { padding-block-start: 0; }
     .about-figures::before { display: none; }
   }
   @media (max-width: 680px) {
