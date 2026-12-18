@@ -90,7 +90,7 @@ const figures = [
 </Portfolio>
 
 <style>
-  :global(#content:has(.about-hero)) { --about-section-gap: 64px; }
+  :global(#content:has(.about-hero)) { --about-section-gap: 64px; --expertise-gap: clamp(160px, 16vw, 224px); }
   .about-intro {
     --space-visible-height: min(34svh, 24vw, 380px);
     min-block-size: calc(100svh - var(--header-height) - var(--space-visible-height));
@@ -101,7 +101,7 @@ const figures = [
   .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
   .about-approach { margin-block-start: 0; padding-block: var(--about-section-gap); }
-  .about-services { padding: 0 var(--gutter) 96px; }
+  .about-services { padding: 0 var(--gutter) var(--expertise-gap); }
   .about-services h2 { margin-block-end: 24px; }
   .about-services ul, .about-figures ul {
     margin: 0;
@@ -122,7 +122,7 @@ const figures = [
     grid-template-columns: var(--columns);
     align-items: start;
     gap: 32px 0;
-    margin-block-start: 96px;
+    margin-block-start: var(--expertise-gap);
     padding: 24px var(--gutter) 0;
   }
   .about-figures li {

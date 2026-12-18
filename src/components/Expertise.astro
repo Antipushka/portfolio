@@ -40,7 +40,7 @@ const { compact = false } = Astro.props;
     padding: 32px var(--gutter) 0;
   }
   scroll-expertise.compact {
-    min-block-size: 0;
+    min-block-size: max(416px, calc(50svh + (var(--expertise-count) - 1) * var(--type-heading-h1-size)));
     padding-block-start: 0;
   }
 
