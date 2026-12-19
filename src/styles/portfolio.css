@@ -1,3 +1,7 @@
+:root { --section-gap: 120px; }
+@media (min-width: 810px) { :root { --section-gap: 160px; } }
+@media (min-width: 1200px) { :root { --section-gap: 200px; } }
+
 :root {
   color-scheme: dark;
   --paper: #000;
@@ -331,7 +335,7 @@ work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .wo
   color: var(--muted);
 }
 .editorial-copy { max-width: 42ch; color: var(--muted); }
-.ethos { margin-top: 96px; padding: 160px var(--gutter) 96px; }
+.ethos { padding: var(--section-gap) var(--gutter) 0; }
 .ethos-content {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -363,7 +367,6 @@ ethos-reel img.is-current { opacity: 1; }
   .work-meta { grid-template-columns: minmax(0, 1fr) fit-content(50%); column-gap: .75rem; }
   .work-year { display: none; }
   .work-info { justify-content: end; text-align: right; }
-  .ethos { padding-bottom: 48px; }
   .ethos-content { grid-template-columns: 1fr; }
   .ethos-text { grid-column: auto; margin-top: 40px; }
   .ethos-text > p:first-child { max-width: 330px; }
@@ -374,7 +377,7 @@ ethos-reel img.is-current { opacity: 1; }
   work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-meta { opacity: 1; }
 }
 
-.journal { padding: round(clamp(64px, 10vw, 144px), var(--space-step)) var(--gutter); }
+.journal { padding: var(--section-gap) var(--gutter) round(clamp(64px, 10vw, 144px), var(--space-step)); }
 .journal-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block-start: 20px; }
 journal-controls { display: inline-flex; }
 journal-controls[hidden] { display: none; }
@@ -494,7 +497,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 
 .case-details {
   margin-inline: var(--gutter);
-  padding-block: 40px round(clamp(80px, 10vw, 144px), var(--space-step));
+  padding-block: var(--section-gap);
 }
 
 .case-details dl, .detail-row dd, .case-details figure, .case-details blockquote {
@@ -529,5 +532,5 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
 .case-detail-links li:first-child a { padding-block-start: 0; }
 
 @media (min-width: 1200px) {
-  .case-details { margin-inline-start: calc(58.333% + 5px); padding-block-start: 64px; }
+  .case-details { margin-inline-start: calc(58.333% + 5px); }
 }

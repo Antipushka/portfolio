@@ -27,8 +27,7 @@ const { inHero = false } = Astro.props;
 
 <style>
   .floating-space {
-    --gallery-gap: round(clamp(96px, 20vw, 200px), var(--space-step));
-    padding-block: var(--gallery-gap) calc(var(--gallery-gap) + 64px);
+    padding-block: var(--section-gap);
   }
   .floating-space.in-hero { padding-block: 0; }
   space-strip, .space-window { display: block; }

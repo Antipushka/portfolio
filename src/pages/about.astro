@@ -90,7 +90,6 @@ const figures = [
 </Portfolio>
 
 <style>
-  :global(#content:has(.about-hero)) { --about-section-gap: 64px; --expertise-gap: clamp(160px, 16vw, 224px); }
   .about-intro {
     --space-visible-height: min(34svh, 24vw, 380px);
     min-block-size: calc(100svh - var(--header-height) - var(--space-visible-height));
@@ -100,8 +99,8 @@ const figures = [
   .about-intro h1 { max-inline-size: clamp(65rem, 74vw, 82rem); text-wrap: balance; }
   .about-intro h1 span { color: var(--muted); }
   .about-intro h1:focus { outline: none; }
-  .about-approach { margin-block-start: 0; padding-block: var(--about-section-gap); }
-  .about-services { padding: 0 var(--gutter) var(--expertise-gap); }
+  .about-approach { margin-block-start: 0; padding-block: var(--section-gap); }
+  .about-services { padding: 0 var(--gutter) var(--section-gap); }
   .about-services h2 { margin-block-end: 24px; }
   .about-services ul, .about-figures ul {
     margin: 0;
@@ -122,7 +121,7 @@ const figures = [
     grid-template-columns: var(--columns);
     align-items: start;
     gap: 32px 0;
-    margin-block-start: var(--expertise-gap);
+    margin-block-start: var(--section-gap);
     padding: 24px var(--gutter) 0;
   }
   .about-figures li {
@@ -131,14 +130,12 @@ const figures = [
     padding-block: 24px 40px;
   }
   .about-figures li:last-child { padding-block-end: 0; }
-  .about-figures + :global(.journal) { padding-block-start: var(--about-section-gap); }
   @media (min-width: 810px) {
     .about-figures li { padding-block-end: 56px; }
     .about-figures li:first-child { padding-block-start: 0; }
     .about-figures li:first-child::before { display: none; }
   }
   @media (min-width: 1200px) {
-    :global(#content:has(.about-hero)) { --about-section-gap: 96px; }
     .about-services h2 { margin-block-end: 48px; }
     .about-services li { padding-block: 32px 96px; }
   }
