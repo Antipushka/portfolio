@@ -377,7 +377,7 @@ ethos-reel img.is-current { opacity: 1; }
   work-presentation[data-ready] .project-link:not(.is-current, :focus-visible) .work-meta { opacity: 1; }
 }
 
-.journal { padding: var(--section-gap) var(--gutter) round(clamp(64px, 10vw, 144px), var(--space-step)); }
+.journal { padding: var(--section-gap) var(--gutter) 0; }
 .journal-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block-start: 20px; }
 journal-controls { display: inline-flex; }
 journal-controls[hidden] { display: none; }
@@ -451,7 +451,7 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   padding-block: 12px max(12px, env(safe-area-inset-bottom));
 }
 .footer-contact {
-  padding-block: var(--panel-top) round(clamp(48px, 12svh, 96px), var(--space-step));
+  padding-block: var(--section-gap) round(clamp(48px, 12svh, 96px), var(--space-step));
 }
 .footer-navigation {
   flex: 1;
