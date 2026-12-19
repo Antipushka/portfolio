@@ -10,10 +10,10 @@ order: 2
 seoTitle: "The Art of Simplicity | AD²"
 seoDescription: "Exploring the balance between visual restraint, expressive typography, and intentional design in an increasingly crowded digital world."
 coverImage: "the-art-of-simplicity-cover.webp"
-coverAlt: "A woman behind a curved white wall under a deep blue sky"
+coverAlt: "A man holding a laptop on a sunlit stair landing framed by angular shadows"
 contentImage: "the-art-of-simplicity-detail.webp"
 contentAlt: "A solitary figure next to a white wall with a barred window and the shadow of a tree"
-coverArtDirection: "Minimal composition with a sweeping white curve."
+coverArtDirection: "Strong diagonal shadows and a single figure in a pool of sunlight."
 contentArtDirection: "Negative space and sharp shadows on white stucco."
 relatedArticles: ["designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens"]
 ---
