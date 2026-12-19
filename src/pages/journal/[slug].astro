@@ -37,6 +37,7 @@ const [opening, ending] = note.detail ? body.split(imageMarker, 2) : [body.repla
       <Image
         src={note.cover.image}
         alt={note.cover.alt}
+        style={note.slug === 'designing-with-intelligence' ? 'object-position: 68% 8%' : undefined}
         quality={93}
         widths={[480, 800, 1024, 1440, 1920]}
         sizes="(max-width: 680px) 175vw, 100vw"

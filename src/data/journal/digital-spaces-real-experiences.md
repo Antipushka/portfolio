@@ -12,9 +12,9 @@ seoDescription: "Translating architecture, atmosphere, and the experience of phy
 coverImage: "digital-spaces-real-experiences-cover.webp"
 coverAlt: "Modern concrete pavilion overlooking the sea"
 contentImage: "digital-spaces-real-experiences-detail.webp"
-contentAlt: "A person on a waterfront plaza beside a glass-fronted building"
+contentAlt: "A skater gliding between concrete columns on a seafront promenade"
 coverArtDirection: "Contemporary premium residence, natural materials, architectural perspective. Existing Kestrel Residence assets may be suitable."
-contentArtDirection: "Architectural material or interior detail."
+contentArtDirection: "Frame the skater between columns with the sea beyond."
 relatedArticles: ["designing-for-the-game", "systems-over-screens", "beyond-the-interface", "the-art-of-simplicity"]
 ---
 

@@ -10,11 +10,11 @@ order: 6
 seoTitle: "Systems Over Screens | AD²"
 seoDescription: "Why designing connected systems rather than isolated interfaces creates more consistent, adaptable, and sustainable digital products."
 coverImage: "systems-over-screens-cover.webp"
-coverAlt: "Triangular glass-and-steel roof curving inward around a circular opening"
+coverAlt: "Pink flamingos flying in formation over teal water"
 contentImage: "systems-over-screens-detail.webp"
-contentAlt: "Repeating concrete panels framing an opening to the sky"
-coverArtDirection: "Modular graphic composition, Swiss modernist typography, geometric grids."
-contentArtDirection: "Close-up of a modular grid or systematic graphic pattern."
+contentAlt: "Passengers glimpsed through the blurred windows of a passing train"
+coverArtDirection: "Aerial composition with pink accents over deep teal."
+contentArtDirection: "Horizontal motion blur and dark teal tones."
 relatedArticles: ["beyond-the-interface", "the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences"]
 ---
 

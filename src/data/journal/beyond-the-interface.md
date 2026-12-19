@@ -10,11 +10,11 @@ order: 1
 seoTitle: "Beyond the Interface | AD²"
 seoDescription: "Why meaningful digital design starts with understanding the business, not the interface — and how strategic thinking shapes better experiences."
 coverImage: "beyond-the-interface-cover.webp"
-coverAlt: "Layered concrete forms in black and white"
+coverAlt: "Two silhouettes meeting behind reflective office glass"
 contentImage: "beyond-the-interface-detail.webp"
-contentAlt: "Curved glass roof crossed by a black triangular lattice"
-coverArtDirection: "Abstract concrete architecture, geometric forms, strong light and shadow."
-contentArtDirection: "Architectural detail emphasizing underlying structure."
+contentAlt: "Commuters riding an escalator past blue tiled walls"
+coverArtDirection: "Layered reflections in cool blue tones."
+contentArtDirection: "Diagonal movement through a blue tiled station."
 relatedArticles: ["the-art-of-simplicity", "designing-with-intelligence", "digital-spaces-real-experiences", "designing-for-the-game"]
 ---
 

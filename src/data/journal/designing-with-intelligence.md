@@ -10,11 +10,11 @@ order: 3
 seoTitle: "Designing with Intelligence | AD²"
 seoDescription: "How artificial intelligence is changing the creative process, expanding possibilities, and redefining the role of the modern designer."
 coverImage: "designing-with-intelligence-cover.webp"
-coverAlt: "Reflective black sculptural form with sharply pointed ridges"
+coverAlt: "A face and outstretched hand distorted by vertically ribbed glass"
 contentImage: "designing-with-intelligence-detail.webp"
-contentAlt: "Glossy black spikes catching the light against a blurred blue-grey background"
-coverArtDirection: "Abstract generative 3D sculpture combining organic and computational forms; no robots or circuit boards."
-contentArtDirection: "Detail of a generative sculptural experiment."
+contentAlt: "A hand pressed against a translucent surface"
+coverArtDirection: "Monochrome portrait through textured glass."
+contentArtDirection: "Soft monochrome silhouette with a clear point of contact."
 relatedArticles: ["digital-spaces-real-experiences", "designing-for-the-game", "systems-over-screens", "beyond-the-interface"]
 ---
 
