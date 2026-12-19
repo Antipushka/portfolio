@@ -99,6 +99,7 @@ const themeStyle = theme && {
     <main id="content" tabindex="-1">
       <slot />
     </main>
+    {currentPath !== '/space/' && (
     <footer class:list={['site-footer', { 'site-footer-credits': creditsOnly }]}>
       {creditsOnly ? (
         <SiteCredits {currentPath} />
@@ -123,6 +124,7 @@ const themeStyle = theme && {
         </>
       )}
     </footer>
+    )}
     <script>
       const mobileMenu = matchMedia('(max-width: 1199px)');
       const desktopMenuMotion = matchMedia('(min-width: 1200px) and (prefers-reduced-motion: no-preference)');
