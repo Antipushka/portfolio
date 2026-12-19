@@ -10,13 +10,6 @@
   letter-spacing: inherit;
 }
 
-.type-display-hero {
-  font-size: var(--type-display-hero-size);
-  line-height: .8;
-  letter-spacing: -.02em;
-  font-weight: 600;
-}
-
 .type-h1 {
   font-size: var(--type-heading-h1-size);
   line-height: 1;
