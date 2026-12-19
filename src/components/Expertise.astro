@@ -45,7 +45,6 @@ const { compact = false } = Astro.props;
     padding-block-start: 0;
   }
 
-  scroll-expertise.compact ul { display: grid; row-gap: 8px; }
   h2 { align-self: start; }
 
   ul { list-style: none; margin: 0; padding: 0; }
@@ -151,10 +150,13 @@ const { compact = false } = Astro.props;
         images[index].classList.add('is-current');
       };
 
+      const boundary = this.closest('main')?.querySelector('.about-figures, .journal-header');
+
       const update = () => {
         this.frame = 0;
         const { top } = this.getBoundingClientRect();
-        const first = buttons[0].getBoundingClientRect().top;
+        // Delay entry by 12px while keeping the same final release point.
+        const first = buttons[0].getBoundingClientRect().top + 12;
         const last = buttons[buttons.length - 1].getBoundingClientRect().bottom;
         const trigger = window.innerHeight * (wideLayout.matches ? .5 : .6);
         // Split the list into equal scroll intervals, including wrapped labels.
@@ -165,7 +167,10 @@ const { compact = false } = Astro.props;
         if (motion.matches) {
           const anchor = window.innerHeight - media.offsetHeight - 20;
           const release = anchor + last - top - trigger;
-          const offset = Math.max(0, Math.min(release, anchor - top));
+          // Mobile browser controls can change the viewport during a swipe.
+          const edge = boundary?.getBoundingClientRect().top ?? Infinity;
+          const limit = edge - top - media.getBoundingClientRect().height - 20;
+          const offset = Math.max(0, Math.min(release, anchor - top, limit));
           this.style.setProperty('--media-top', `${offset}px`);
         } else {
           this.style.removeProperty('--media-top');
