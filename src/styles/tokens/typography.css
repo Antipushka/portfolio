@@ -1,6 +1,6 @@
 :root {
   /* Interpolate from 390 to 768px, then from 768 to 1440px. */
-  --type-heading-h1-size: clamp(44px, calc(44px + (100vw - 430px) * 12 / 338), 56px);
+  --type-heading-h1-size: clamp(40px, calc(40px + (100vw - 430px) * 16 / 338), 56px);
   --type-heading-h2-size: clamp(32px, calc(32px + (100vw - 390px) * 4 / 378), 36px);
   --type-heading-h3-size: 20px;
   --type-body-regular-size: 16px;
