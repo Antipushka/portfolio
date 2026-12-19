@@ -2,7 +2,7 @@
 title: "Beyond the Interface"
 slug: "beyond-the-interface"
 excerpt: "Why meaningful digital design starts with understanding the business, not the interface — and how strategic thinking shapes better experiences."
-category: "Design & Strategy"
+category: "Strategy"
 author: "Dmitriy Antipin"
 publishedDate: "2026-12-07"
 readingTime: 2

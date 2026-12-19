@@ -2,7 +2,7 @@
 title: "Designing for the Game"
 slug: "designing-for-the-game"
 excerpt: "Exploring the relationship between emotion, information, and identity in digital experiences built for modern sports audiences."
-category: "Design & Sports"
+category: "Sports"
 author: "Dmitriy Antipin"
 publishedDate: "2026-10-15"
 readingTime: 2

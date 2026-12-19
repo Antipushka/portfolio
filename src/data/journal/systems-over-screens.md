@@ -2,7 +2,7 @@
 title: "Systems Over Screens"
 slug: "systems-over-screens"
 excerpt: "Why designing connected systems rather than isolated interfaces creates more consistent, adaptable, and sustainable digital products."
-category: "Design & Systems"
+category: "Systems"
 author: "Dmitriy Antipin"
 publishedDate: "2026-09-29"
 readingTime: 2

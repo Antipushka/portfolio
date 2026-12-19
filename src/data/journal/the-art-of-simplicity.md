@@ -2,7 +2,7 @@
 title: "The Art of Simplicity"
 slug: "the-art-of-simplicity"
 excerpt: "Exploring the balance between visual restraint, expressive typography, and intentional design in an increasingly crowded digital world."
-category: "Design & Aesthetics"
+category: "Aesthetics"
 author: "Dmitriy Antipin"
 publishedDate: "2026-11-25"
 readingTime: 2

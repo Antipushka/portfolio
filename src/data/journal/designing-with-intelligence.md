@@ -2,7 +2,7 @@
 title: "Designing with Intelligence"
 slug: "designing-with-intelligence"
 excerpt: "How artificial intelligence is changing the creative process, expanding possibilities, and redefining the role of the modern designer."
-category: "Design & Technology"
+category: "Technology"
 author: "Dmitriy Antipin"
 publishedDate: "2026-11-11"
 readingTime: 2

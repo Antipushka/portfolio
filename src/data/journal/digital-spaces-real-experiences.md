@@ -1,13 +1,13 @@
 ---
-title: "Digital Spaces, Real Experiences"
+title: "A Sense of Place"
 slug: "digital-spaces-real-experiences"
 excerpt: "Translating architecture, atmosphere, and the experience of physical spaces into meaningful digital environments."
-category: "Design & Real Estate"
+category: "Architecture"
 author: "Dmitriy Antipin"
 publishedDate: "2026-10-29"
 readingTime: 2
 order: 4
-seoTitle: "Digital Spaces, Real Experiences | AD²"
+seoTitle: "A Sense of Place | AD²"
 seoDescription: "Translating architecture, atmosphere, and the experience of physical spaces into meaningful digital environments."
 coverImage: "digital-spaces-real-experiences-cover.webp"
 coverAlt: "Modern concrete pavilion overlooking the sea"
