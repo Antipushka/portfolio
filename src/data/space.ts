@@ -31,11 +31,14 @@ const frameOrder = [
   ['morant', 'advantages'],
 ] as const;
 
+// Only device mockups in the shared carousel. Keep the full Space gallery above.
 const floatingOrder = [
-  ['alcove', 'mobile-flows'],
-  ['morant', 'product-page'],
+  ['platoon', '02'],
+  ['kestrel', 'phone-facade'],
   ['kestrel', 'phone-residence'],
-  ['fara', 'project-page'],
+  ['platoon', '06'],
+  ['kestrel', 'laptop-residences'],
+  ['kestrel', 'tablet-floor-plan'],
 ] as const;
 
 const projectsByFolder = new Map(portfolioProjects.map(project => [project.assetFolder, project]));
