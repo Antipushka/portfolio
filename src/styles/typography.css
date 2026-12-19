@@ -13,14 +13,14 @@
 .type-display-hero {
   font-size: var(--type-display-hero-size);
   line-height: .8;
-  letter-spacing: -.04em;
+  letter-spacing: -.03em;
   font-weight: 600;
 }
 
 .type-h1 {
   font-size: var(--type-heading-h1-size);
   line-height: 1;
-  letter-spacing: -.04em;
+  letter-spacing: -.03em;
   font-weight: 600;
 }
 
@@ -28,14 +28,14 @@
 .article-prose blockquote {
   font-size: var(--type-heading-h2-size);
   line-height: 1;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   font-weight: 600;
 }
 
 .type-h3 {
   font-size: var(--type-heading-h3-size);
   line-height: 1.2;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
   font-weight: 700;
 }
 
