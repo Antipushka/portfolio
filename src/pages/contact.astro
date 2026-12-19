@@ -5,7 +5,7 @@ import Portfolio from '../layouts/Portfolio.astro';
 import { projectEmail } from '../data/contact';
 ---
 <Portfolio title="Contact · AD²" description="Project inquiries, freelance work and creative collaborations.">
-  <PortraitHero title="Let’s create something meaningful." />
+  <PortraitHero title={'Let’s create\nyour project'} />
   <div class="contact-details">
     <section aria-labelledby="message-title">
       <h2 id="message-title" class="type-h3">Send a message</h2>
@@ -33,6 +33,7 @@ import { projectEmail } from '../data/contact';
 </Portfolio>
 
 <style>
+  :global(.portrait-hero #section-page-title) { white-space: pre-line; }
   .contact-details {
     padding: var(--section-gap) var(--gutter) 0;
   }
