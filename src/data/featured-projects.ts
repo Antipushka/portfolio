@@ -229,6 +229,10 @@ const projects: FeaturedProject[] = [
 const catalogueProjects: FeaturedProject[] = [
   {
     slug: 'platoon',
+    links: {
+      behance: 'https://www.behance.net/gallery/198433535/PLATOON-AVIATION-web-branding',
+      dprofile: 'https://dprofile.ru/case/68552/platoon-aviation-web-branding',
+    },
     assetFolder: 'platoon',
     title: 'Platoon',
     sector: sectorNames.aviation,
@@ -260,6 +264,10 @@ const catalogueProjects: FeaturedProject[] = [
   },
   {
     slug: 'toy-museum',
+    links: {
+      behance: 'https://www.behance.net/gallery/201315805/StPetersburg-Toy-Museum',
+      dprofile: 'https://dprofile.ru/case/73315/stpetersburg-toy-museum',
+    },
     assetFolder: 'toy-museum',
     title: 'Toy Museum',
     sector: sectorNames.culture,
