@@ -1,13 +1,17 @@
 ---
 import ProjectCards from './ProjectCards.astro';
-import { featuredProjects } from '../data/featured-projects';
+import { catalogueOrder } from '../data/featured-projects';
 
 interface Props {
   currentSlug: string;
 }
 
 const { currentSlug } = Astro.props;
-const related = featuredProjects.filter(({ slug }) => slug !== currentSlug).slice(0, 3);
+const currentIndex = catalogueOrder.findIndex(({ slug }) => slug === currentSlug);
+const related = [
+  ...catalogueOrder.slice(currentIndex + 1),
+  ...catalogueOrder.slice(0, Math.max(0, currentIndex)),
+].slice(0, 3);
 ---
 <section class="more-works" aria-labelledby="more-works-title" data-divider="top">
   <h2 id="more-works-title" class="type-h2">More works</h2>
