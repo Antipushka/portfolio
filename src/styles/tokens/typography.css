@@ -10,7 +10,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --type-heading-h1-size: clamp(56px, calc(56px + (100vw - 768px) * 16 / 672), 72px);
+    --type-heading-h1-size: clamp(56px, calc(56px + (100vw - 768px) * 8 / 672), 64px);
     --type-heading-h2-size: clamp(36px, calc(36px + (100vw - 768px) * 4 / 672), 40px);
     --type-heading-h3-size: clamp(20px, calc(20px + (100vw - 768px) * 4 / 672), 24px);
   }
