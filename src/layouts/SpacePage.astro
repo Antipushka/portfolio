@@ -50,6 +50,10 @@ const description = notFound
             </li>
           ))}
         </ul>
+        {!notFound && <div class="space-caption">
+          <span class="type-h3" data-active-title></span>
+          <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project</a>
+        </div>}
 
       </div>
     </space-gallery>
@@ -115,7 +119,9 @@ const description = notFound
     pointer-events: none;
     transition: opacity 360ms var(--text-reveal-ease);
   }
-  .space:not(.space-not-found)[data-explored] .space-header { opacity: 0; }
+  .space:not(.space-not-found)[data-explored] .space-header h1 { opacity: 0; }
+  .space-header h1 { transition: inherit; }
+  .space[data-explored] .space-hint { mix-blend-mode: difference; text-shadow: 0 1px 4px #000; }
   .space-not-found:not(:has([data-pannable])) space-gallery { display: none; }
   @media (max-width: 1199px) {
     .space:not(.space-not-found):has([data-pannable]) .space-hint { display: inline; }
@@ -161,6 +167,11 @@ const description = notFound
     transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
   }
   [data-pannable] .space-caption { display: flex; }
+  @media (min-width: 1200px) {
+    [data-pannable]:not([data-rotate-only]) .space-frame { transition: opacity 280ms ease; }
+    [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-side] { opacity: 0; pointer-events: none; }
+  }
+
   :is([data-overview], [data-moving]) .space-caption { opacity: 0; visibility: hidden; }
   .space-caption [data-active-title] { min-inline-size: 0; overflow-wrap: anywhere; }
   .space-caption a {
@@ -217,8 +228,7 @@ const description = notFound
   }
   .space:not(.space-not-found):has([data-pannable]) .space-header,
   .space:not(.space-not-found):has([data-pannable]) .space-hint { color: white; }
-  .space[data-explored] [data-pannable]::after,
-  :global(body:has(.space[data-explored])) .space-header-hint { opacity: 0; }
+  .space[data-explored] [data-pannable]::after { opacity: 0; }
   .space-header-hint { transition: opacity 360ms ease-out; }
   @media (prefers-reduced-motion: reduce) {
     .space:not(.space-not-found) [data-pannable]::after, .space-header-hint { transition: none; }
@@ -247,14 +257,49 @@ const description = notFound
     view.setAttribute('data-overview', '');
     view.tabIndex = 0;
     let w = 0, h = 0, dx = 1, dy = 1;
-    let x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0;
+    let x = 0, y = .075, vx = 0, vy = 0, raf = 0, last = 0;
     let pointer = -1, px = 0, py = 0, time = 0, dragged = false;
     const wrap = (n: number, period: number) => n - period * Math.round(n / period);
+    const title = view.querySelector<HTMLElement>('[data-active-title]')!;
+    const project = view.querySelector<HTMLAnchorElement>('[data-active-project]')!;
+    function caption(index: number) {
+      const frame = frames[index];
+      const link = frame.querySelector('a')!;
+      title.textContent = link.dataset.frameTitle || '';
+      project.href = link.href;
+      view.style.setProperty('--space-caption-width', frame.offsetWidth + 'px');
+      view.style.setProperty('--space-caption-top', (h + frame.offsetHeight) / 2 + 12 + 'px');
+      view.removeAttribute('data-overview');
+    }
+    let wheelTimer = 0;
+    function offset(i: number) {
+      const row = Math.floor(i / 6);
+      return {
+        u: wrap(i % 6 + row * 1.5 + x, 6) * dx,
+        v: wrap(row + y + (i % 3 - 1) * .075, 4) * dy,
+      };
+    }
+    function centerNearest(dt: number) {
+      let index = 0;
+      let nearest = offset(0);
+      for (let i = 1; i < frames.length; i++) {
+        const next = offset(i);
+        if (Math.hypot(next.u, next.v) < Math.hypot(nearest.u, nearest.v)) {
+          index = i;
+          nearest = next;
+        }
+      }
+      const done = motion.matches || Math.hypot(nearest.u, nearest.v) < .35;
+      const fraction = done ? 1 : 1 - Math.exp(-dt / 92);
+      x -= nearest.u * fraction / dx;
+      y -= nearest.v * fraction / dy;
+      if (!done) raf = requestAnimationFrame(tick);
+      else caption(index);
+    }
     function draw() {
       frames.forEach((frame, i) => {
-        const row = Math.floor(i / 6);
-        const u = wrap((i % 6 + row * 1.5 + x) * dx, dx * 6);
-        const v = wrap((row + y + (i % 3 - 1) * .075) * dy, dy * 4);
+        const {u, v} = offset(i);
+        frame.toggleAttribute("data-side", Math.abs(v) < dy * .25 && Math.abs(u) > dx * .5);
         const a = Math.max(-1, Math.min(1, 2 * u / w));
         const b = Math.max(-1, Math.min(1, 2 * v / h));
         frame.style.transform = `translate3d(${w/2+u}px,${h/2+v}px,0) translate(-50%,-50%) perspective(1000px) rotateY(${-a*16}deg) rotateX(${b*10}deg) scale(${1-.065*(a*a+b*b)})`;
@@ -268,11 +313,14 @@ const description = notFound
       view.style.setProperty('--space-card-width', dx * .65 + 'px');
       view.style.setProperty('--space-card-height', dy * .64 + 'px');
       draw();
+      if (!view.hasAttribute("data-overview")) centerNearest(0);
     }
     const observer = new ResizeObserver(resize);
     observer.observe(view);
     resize();
     function stop() {
+      clearTimeout(wheelTimer);
+      wheelTimer = 0;
       cancelAnimationFrame(raf);
       raf = vx = vy = 0;
     }
@@ -280,17 +328,21 @@ const description = notFound
       raf = 0;
       const dt = Math.max(0, Math.min(now - last, 48));
       last = now;
-      if (pointer < 0 && !motion.matches) {
+      if (pointer < 0 && !wheelTimer && !motion.matches && Math.hypot(vx, vy) > .32) {
         const decay = Math.exp(-dt / 245);
         x += vx * 245 * (1-decay) / dx;
         y += vy * 245 * (1-decay) / dy;
         vx *= decay;
         vy *= decay;
-        if (Math.hypot(vx, vy) > .012) raf = requestAnimationFrame(tick);
+        raf = requestAnimationFrame(tick);
+      } else if (pointer < 0 && !wheelTimer) {
+        vx = vy = 0;
+        centerNearest(dt);
       }
       draw();
     }
     function move(mx: number, my: number) {
+      view.setAttribute("data-overview", "");
       section.setAttribute('data-explored', '');
       x += mx / dx;
       y += my / dy;
@@ -329,12 +381,12 @@ const description = notFound
       pointer = -1;
       view.removeAttribute('data-dragging');
       if (e.type === 'pointercancel' || e.timeStamp - time > 75) vx = vy = 0;
-      if (dragged) move(0,0);
+      if (dragged || section.hasAttribute("data-explored")) move(0,0);
     }
     window.addEventListener('pointerup', release, {signal});
     window.addEventListener('pointercancel', release, {signal});
     view.addEventListener('click', e => {
-      if (dragged && e.detail) {
+      if (dragged && e.detail && !project.contains(e.target as Node)) {
         e.preventDefault();
         e.stopImmediatePropagation();
       }
@@ -344,6 +396,10 @@ const description = notFound
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? h : 1;
       stop();
+      wheelTimer = window.setTimeout(() => {
+        wheelTimer = 0;
+        move(0,0);
+      }, 110);
       move(-e.deltaX * unit, -e.deltaY * unit);
     }, {signal, passive:false});
     view.addEventListener('keydown', e => {
