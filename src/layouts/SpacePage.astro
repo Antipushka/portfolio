@@ -179,6 +179,11 @@ const description = notFound
     }
   }
 
+  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    [data-pannable][data-focusing] .space-frame[data-active] img {
+      transition: filter 260ms ease-out, transform 660ms cubic-bezier(.25, .1, .22, 1);
+    }
+  }
   :is([data-overview], [data-moving]) .space-caption { opacity: 0; visibility: hidden; }
   .space-caption [data-active-title] { min-inline-size: 0; overflow-wrap: anywhere; }
   .space-caption a {
@@ -334,7 +339,7 @@ const description = notFound
       dx = Math.max(w * .37, Math.min(h * .36, w * .77));
       dy = Math.max(h * .41, Math.min(w * .28, h * .62));
       const mobile = w <= 680;
-      focusScale = mobile ? 1.54 : 1.16;
+      focusScale = mobile ? 1.54 : w >= 1200 ? 1.48 : 1.16;
       view.style.setProperty('--focus-scale', String(focusScale));
       if (mobile) {
         dx = w * .80;
