@@ -167,18 +167,15 @@ const description = notFound
     transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
   }
   [data-pannable] .space-caption { display: flex; }
-  [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame:not([data-active]) img {
-    opacity: .22;
+  [data-focusing] .space-frame:not([data-active]) img {
+    filter: brightness(var(--card-light)) blur(var(--card-blur));
   }
-  @media (min-width: 1200px) {
-    [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-side]:not([data-active]) img { opacity: .12; }
-  }
-  [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-active] img {
+  [data-focusing] .space-frame[data-active] img {
     transform: scale(var(--focus-scale));
   }
   @media (prefers-reduced-motion: no-preference) {
     [data-pannable]:not([data-rotate-only]) .space-frame img {
-      transition: opacity 340ms ease, transform 460ms cubic-bezier(.22, 1, .36, 1);
+      transition: filter 260ms ease-out, transform 460ms cubic-bezier(.22, 1, .36, 1);
     }
   }
 
@@ -225,7 +222,7 @@ const description = notFound
     filter: blur(5px) brightness(.8);
   }
   @media (prefers-reduced-motion: no-preference) {
-    [data-pannable] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
+    [data-pannable][data-rotate-only] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
   }
   .space:not(.space-not-found) [data-pannable]::after {
     content: '';
@@ -276,7 +273,7 @@ const description = notFound
     view.style.setProperty('--focus-scale', String(focusScale));
     function caption(index: number) {
       const frame = frames[index];
-      frames.forEach(item => item.toggleAttribute('data-active', item === frame));
+
       const link = frame.querySelector('a')!;
       title.textContent = link.dataset.frameTitle || '';
       project.href = link.href;
@@ -302,6 +299,20 @@ const description = notFound
           nearest = next;
         }
       }
+      if (!view.hasAttribute('data-focusing') || !frames[index].hasAttribute('data-active')) {
+        const target = offset(index);
+        frames.forEach((frame, i) => {
+          frame.toggleAttribute('data-active', i === index);
+          const position = offset(i);
+          const horizontal = Math.abs(wrap((position.u - target.u) / dx, 6));
+          const vertical = Math.abs(wrap((position.v - target.v) / dy, 4));
+          const distance = Math.hypot(horizontal, vertical);
+          const light = Math.max(.13, .55 - distance * .17 - .18 * Math.max(0, 1 - vertical * 2));
+          frame.style.setProperty('--card-light', light.toFixed(3));
+          frame.style.setProperty('--card-blur', Math.min(3, distance * 1.4).toFixed(2) + 'px');
+        });
+        view.setAttribute('data-focusing', '');
+      }
       const done = motion.matches || Math.hypot(nearest.u, nearest.v) < .35;
       const fraction = done ? 1 : 1 - Math.exp(-dt / 92);
       x -= nearest.u * fraction / dx;
@@ -312,7 +323,6 @@ const description = notFound
     function draw() {
       frames.forEach((frame, i) => {
         const {u, v} = offset(i);
-        frame.toggleAttribute("data-side", Math.abs(v) < dy * .25 && Math.abs(u) > dx * .5);
         const a = Math.max(-1, Math.min(1, 2 * u / w));
         const b = Math.max(-1, Math.min(1, 2 * v / h));
         frame.style.transform = `translate3d(${w/2+u}px,${h/2+v}px,0) translate(-50%,-50%) perspective(1000px) rotateY(${-a*16}deg) rotateX(${b*10}deg) scale(${1-.065*(a*a+b*b)})`;
@@ -355,6 +365,7 @@ const description = notFound
       draw();
     }
     function move(mx: number, my: number) {
+      view.removeAttribute('data-focusing');
       view.setAttribute("data-overview", "");
       section.setAttribute('data-explored', '');
       x += mx / dx;
@@ -412,7 +423,7 @@ const description = notFound
       wheelTimer = window.setTimeout(() => {
         wheelTimer = 0;
         move(0,0);
-      }, 110);
+      }, 65);
       move(-e.deltaX * unit, -e.deltaY * unit);
     }, {signal, passive:false});
     view.addEventListener('keydown', e => {
