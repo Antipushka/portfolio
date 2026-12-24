@@ -167,9 +167,19 @@ const description = notFound
     transition: opacity 280ms var(--text-reveal-ease), visibility 280ms;
   }
   [data-pannable] .space-caption { display: flex; }
+  [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame:not([data-active]) img {
+    opacity: .22;
+  }
   @media (min-width: 1200px) {
-    [data-pannable]:not([data-rotate-only]) .space-frame { transition: opacity 280ms ease; }
-    [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-side] { opacity: 0; pointer-events: none; }
+    [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-side]:not([data-active]) img { opacity: .12; }
+  }
+  [data-pannable]:not([data-rotate-only], [data-overview]) .space-frame[data-active] img {
+    transform: scale(var(--focus-scale));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-pannable]:not([data-rotate-only]) .space-frame img {
+      transition: opacity 340ms ease, transform 460ms cubic-bezier(.22, 1, .36, 1);
+    }
   }
 
   :is([data-overview], [data-moving]) .space-caption { opacity: 0; visibility: hidden; }
@@ -211,7 +221,7 @@ const description = notFound
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  [data-pannable]:not([data-overview], [data-moving]) .space-frame:not([data-active]) img {
+  [data-pannable][data-rotate-only]:not([data-overview], [data-moving]) .space-frame:not([data-active]) img {
     filter: blur(5px) brightness(.8);
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -262,13 +272,16 @@ const description = notFound
     const wrap = (n: number, period: number) => n - period * Math.round(n / period);
     const title = view.querySelector<HTMLElement>('[data-active-title]')!;
     const project = view.querySelector<HTMLAnchorElement>('[data-active-project]')!;
+    const focusScale = 1.16;
+    view.style.setProperty('--focus-scale', String(focusScale));
     function caption(index: number) {
       const frame = frames[index];
+      frames.forEach(item => item.toggleAttribute('data-active', item === frame));
       const link = frame.querySelector('a')!;
       title.textContent = link.dataset.frameTitle || '';
       project.href = link.href;
-      view.style.setProperty('--space-caption-width', frame.offsetWidth + 'px');
-      view.style.setProperty('--space-caption-top', (h + frame.offsetHeight) / 2 + 12 + 'px');
+      view.style.setProperty('--space-caption-width', frame.offsetWidth * focusScale + 'px');
+      view.style.setProperty('--space-caption-top', (h + frame.offsetHeight * focusScale) / 2 + 12 + 'px');
       view.removeAttribute('data-overview');
     }
     let wheelTimer = 0;
