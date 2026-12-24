@@ -11,11 +11,11 @@ const currentIndex = catalogueOrder.findIndex(({ slug }) => slug === currentSlug
 const related = [
   ...catalogueOrder.slice(currentIndex + 1),
   ...catalogueOrder.slice(0, Math.max(0, currentIndex)),
-].slice(0, 3);
+].slice(0, 2);
 ---
 <section class="more-works" aria-labelledby="more-works-title" data-divider="top">
   <h2 id="more-works-title" class="type-h2">More works</h2>
-  <ProjectCards projects={related} />
+  <ProjectCards projects={related} catalogue />
 </section>
 
 <style>
@@ -23,4 +23,5 @@ const related = [
     margin-inline: var(--gutter);
     padding-block: 16px 0;
   }
+  .more-works > :global(.project-cards) { margin-block-start: 40px; }
 </style>
