@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from './Portfolio.astro';
-import { spaceFrames } from '../data/space';
+import { spaceFrames, floatingSpace } from '../data/space';
 
 interface Props {
   notFound?: boolean;
 }
 
 const { notFound = false } = Astro.props;
-const dragHint = 'Drag to rotate';
+const dragHint = notFound ? 'Drag to rotate' : 'Drag to explore';
 const title = notFound ? 'Page not found' : 'Space';
 const Frame = notFound ? 'div' : 'a';
 const description = notFound
@@ -27,7 +27,7 @@ const description = notFound
     <space-gallery>
       <div class="space-viewport" role="region" aria-label={notFound ? 'Rotating globe' : 'Project images'} aria-describedby="space-hint" data-rotate-only={notFound ? '' : undefined}>
         <ul class="space-grid" aria-hidden={notFound ? 'true' : undefined}>
-          {spaceFrames.map(({ image, alt, title, slug }, index) => (
+          {(notFound ? spaceFrames : floatingSpace).map(({ image, alt, title, slug }, index) => (
             <li class="space-frame" style={{ '--space-frame-ratio': image.width / image.height }}>
               <figure>
                 <Frame
@@ -50,10 +50,7 @@ const description = notFound
             </li>
           ))}
         </ul>
-        {!notFound && <div class="space-caption">
-          <span class="type-h3" data-active-title></span>
-          <a class="type-label" data-active-project href={`/works/${spaceFrames[0].slug}/`}>View project</a>
-        </div>}
+
       </div>
     </space-gallery>
   </section>
@@ -209,10 +206,170 @@ const description = notFound
   @media (prefers-reduced-motion: no-preference) {
     [data-pannable] .space-frame img { transition: filter 280ms var(--text-reveal-ease); }
   }
+  .space:not(.space-not-found) [data-pannable]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 65% 60% at 0 0, #000e, transparent),
+                radial-gradient(ellipse 52% 48% at 100% 0, #000a, transparent);
+    transition: opacity 480ms ease-out;
+  }
+  .space:not(.space-not-found):has([data-pannable]) .space-header,
+  .space:not(.space-not-found):has([data-pannable]) .space-hint { color: white; }
+  .space[data-explored] [data-pannable]::after,
+  :global(body:has(.space[data-explored])) .space-header-hint { opacity: 0; }
+  .space-header-hint { transition: opacity 360ms ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    .space:not(.space-not-found) [data-pannable]::after, .space-header-hint { transition: none; }
+  }
 </style>
 
 <script>
   import { enableSpacePan } from '../scripts/space-pan';
+
+  function explore(view: HTMLElement, motion: MediaQueryList, signal: AbortSignal) {
+    const section = view.closest('section')!;
+    const grid = view.querySelector('ul')!;
+    const originals = Array.from(grid.children) as HTMLElement[];
+    if (!originals.length) return;
+    // Repeat outside the visible area so wrapping never cuts across the viewport.
+    const frames = [...originals];
+    while (frames.length < 24) {
+      const copy = originals[frames.length % originals.length].cloneNode(true) as HTMLElement;
+      copy.querySelector('img')!.loading = 'lazy';
+      copy.setAttribute('aria-hidden', 'true');
+      copy.querySelector('a')!.tabIndex = -1;
+      grid.append(copy);
+      frames.push(copy);
+    }
+    view.setAttribute('data-pannable', '');
+    view.setAttribute('data-overview', '');
+    view.tabIndex = 0;
+    let w = 0, h = 0, dx = 1, dy = 1;
+    let x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0;
+    let pointer = -1, px = 0, py = 0, time = 0, dragged = false;
+    const wrap = (n: number, period: number) => n - period * Math.round(n / period);
+    function draw() {
+      frames.forEach((frame, i) => {
+        const row = Math.floor(i / 6);
+        const u = wrap((i % 6 + row * 1.5 + x) * dx, dx * 6);
+        const v = wrap((row + y + (i % 3 - 1) * .075) * dy, dy * 4);
+        const a = Math.max(-1, Math.min(1, 2 * u / w));
+        const b = Math.max(-1, Math.min(1, 2 * v / h));
+        frame.style.transform = `translate3d(${w/2+u}px,${h/2+v}px,0) translate(-50%,-50%) perspective(1000px) rotateY(${-a*16}deg) rotateX(${b*10}deg) scale(${1-.065*(a*a+b*b)})`;
+      });
+    }
+    function resize() {
+      w = view.clientWidth || 1;
+      h = view.clientHeight || 1;
+      dx = Math.max(w * .37, Math.min(h * .36, w * .77));
+      dy = Math.max(h * .41, Math.min(w * .28, h * .62));
+      view.style.setProperty('--space-card-width', dx * .65 + 'px');
+      view.style.setProperty('--space-card-height', dy * .64 + 'px');
+      draw();
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(view);
+    resize();
+    function stop() {
+      cancelAnimationFrame(raf);
+      raf = vx = vy = 0;
+    }
+    function tick(now: number) {
+      raf = 0;
+      const dt = Math.max(0, Math.min(now - last, 48));
+      last = now;
+      if (pointer < 0 && !motion.matches) {
+        const decay = Math.exp(-dt / 245);
+        x += vx * 245 * (1-decay) / dx;
+        y += vy * 245 * (1-decay) / dy;
+        vx *= decay;
+        vy *= decay;
+        if (Math.hypot(vx, vy) > .012) raf = requestAnimationFrame(tick);
+      }
+      draw();
+    }
+    function move(mx: number, my: number) {
+      section.setAttribute('data-explored', '');
+      x += mx / dx;
+      y += my / dy;
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }
+    view.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      stop();
+      pointer = e.pointerId;
+      dragged = false;
+      px = e.clientX;
+      py = e.clientY;
+      time = e.timeStamp;
+    }, {signal});
+    window.addEventListener('pointermove', e => {
+      if (e.pointerId !== pointer) return;
+      const mx = e.clientX - px, my = e.clientY - py;
+      if (!dragged && Math.hypot(mx,my) < 6) return;
+      if (!dragged && e.buttons) view.setPointerCapture(pointer);
+      dragged = true;
+      view.setAttribute('data-dragging','');
+      const dt = Math.max(5, e.timeStamp - time);
+      const blend = 1 - Math.exp(-dt/36);
+      vx += (mx/dt - vx) * blend;
+      vy += (my/dt - vy) * blend;
+      px = e.clientX;
+      py = e.clientY;
+      time = e.timeStamp;
+      move(mx,my);
+    }, {signal});
+    function release(e: PointerEvent) {
+      if (pointer !== e.pointerId) return;
+      pointer = -1;
+      view.removeAttribute('data-dragging');
+      if (e.type === 'pointercancel' || e.timeStamp - time > 75) vx = vy = 0;
+      if (dragged) move(0,0);
+    }
+    window.addEventListener('pointerup', release, {signal});
+    window.addEventListener('pointercancel', release, {signal});
+    view.addEventListener('click', e => {
+      if (dragged && e.detail) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, {signal, capture:true});
+    view.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.metaKey || pointer >= 0) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? h : 1;
+      stop();
+      move(-e.deltaX * unit, -e.deltaY * unit);
+    }, {signal, passive:false});
+    view.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const dir = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key);
+      if (dir < 0) return;
+      e.preventDefault();
+      stop();
+      view.focus({preventScroll:true});
+      move([dx,-dx,0,0][dir], [0,0,dy,-dy][dir]);
+    }, {signal});
+    view.addEventListener('focusin', e => {
+      if (!(e.target instanceof HTMLAnchorElement) || !e.target.matches(':focus-visible')) return;
+      const i = originals.indexOf(e.target.closest('li')!);
+      if (i < 0) return;
+      stop();
+      x = -i;
+      y = -(i % 3 - 1) * .075;
+      move(0,0);
+    }, {signal});
+    signal.addEventListener('abort', () => {
+      stop();
+      observer.disconnect();
+      frames.slice(originals.length).forEach(frame => frame.remove());
+    }, {once:true});
+  }
 
   class SpaceGallery extends HTMLElement {
     private controller?: AbortController;
@@ -221,7 +378,8 @@ const description = notFound
       const viewport = this.querySelector<HTMLElement>('.space-viewport');
       if (!viewport) return;
       this.controller = new AbortController();
-      enableSpacePan(viewport, matchMedia('(prefers-reduced-motion: reduce)'), this.controller.signal);
+      const setup = viewport.hasAttribute('data-rotate-only') ? enableSpacePan : explore;
+      setup(viewport, matchMedia('(prefers-reduced-motion: reduce)'), this.controller.signal);
     }
 
     disconnectedCallback() {
