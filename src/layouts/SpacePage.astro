@@ -270,8 +270,7 @@ const description = notFound
     const wrap = (n: number, period: number) => n - period * Math.round(n / period);
     const title = view.querySelector<HTMLElement>('[data-active-title]')!;
     const project = view.querySelector<HTMLAnchorElement>('[data-active-project]')!;
-    const focusScale = 1.16;
-    view.style.setProperty('--focus-scale', String(focusScale));
+    let focusScale = 1.16;
     function caption(index: number) {
       const frame = frames[index];
 
@@ -335,9 +334,11 @@ const description = notFound
       dx = Math.max(w * .37, Math.min(h * .36, w * .77));
       dy = Math.max(h * .41, Math.min(w * .28, h * .62));
       const mobile = w <= 680;
+      focusScale = mobile ? 1.54 : 1.16;
+      view.style.setProperty('--focus-scale', String(focusScale));
       if (mobile) {
-        dx = w * .96;
-        dy = h * .55;
+        dx = w * .80;
+        dy = h * .48;
       }
       view.style.setProperty('--space-card-width', mobile
         ? 'calc((100vw - 2 * var(--gutter)) / var(--focus-scale))'
