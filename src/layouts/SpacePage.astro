@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Portfolio from './Portfolio.astro';
-import { spaceFrames, floatingSpace } from '../data/space';
+import { spaceFrames } from '../data/space';
 
 interface Props {
   notFound?: boolean;
@@ -27,7 +27,7 @@ const description = notFound
     <space-gallery>
       <div class="space-viewport" role="region" aria-label={notFound ? 'Rotating globe' : 'Project images'} aria-describedby="space-hint" data-rotate-only={notFound ? '' : undefined}>
         <ul class="space-grid" aria-hidden={notFound ? 'true' : undefined}>
-          {(notFound ? spaceFrames : floatingSpace).map(({ image, alt, title, slug }, index) => (
+          {spaceFrames.map(({ image, alt, title, slug }, index) => (
             <li class="space-frame" style={{ '--space-frame-ratio': image.width / image.height }}>
               <figure>
                 <Frame
@@ -360,8 +360,9 @@ const description = notFound
       const i = originals.indexOf(e.target.closest('li')!);
       if (i < 0) return;
       stop();
-      x = -i;
-      y = -(i % 3 - 1) * .075;
+      const row = Math.floor(i / 6);
+      x = -(i % 6 + row * 1.5);
+      y = -row - (i % 3 - 1) * .075;
       move(0,0);
     }, {signal});
     signal.addEventListener('abort', () => {
