@@ -123,7 +123,7 @@ const description = notFound
   .space-header h1 { transition: inherit; }
   .space[data-explored] .space-hint { mix-blend-mode: difference; text-shadow: 0 1px 4px #000; }
   .space-not-found:not(:has([data-pannable])) space-gallery { display: none; }
-  @media (max-width: 1199px) {
+  @media (min-width: 681px) and (max-width: 1199px) {
     .space:not(.space-not-found):has([data-pannable]) .space-hint { display: inline; }
   }
   space-gallery { display: block; flex: 1; }
@@ -215,6 +215,7 @@ const description = notFound
   [data-pannable] a.space-frame-link { cursor: pointer; }
   [data-pannable][data-dragging], [data-dragging] .space-frame-link { cursor: grabbing; }
   @media (max-width: 680px) {
+    .space-header-hint { display: none; }
     .space-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
@@ -333,8 +334,15 @@ const description = notFound
       h = view.clientHeight || 1;
       dx = Math.max(w * .37, Math.min(h * .36, w * .77));
       dy = Math.max(h * .41, Math.min(w * .28, h * .62));
-      view.style.setProperty('--space-card-width', dx * .65 + 'px');
-      view.style.setProperty('--space-card-height', dy * .64 + 'px');
+      const mobile = w <= 680;
+      if (mobile) {
+        dx = w * .96;
+        dy = h * .55;
+      }
+      view.style.setProperty('--space-card-width', mobile
+        ? 'calc((100vw - 2 * var(--gutter)) / var(--focus-scale))'
+        : dx * .65 + 'px');
+      view.style.setProperty('--space-card-height', (mobile ? h * .48 / focusScale : dy * .64) + 'px');
       draw();
       if (!view.hasAttribute("data-overview")) centerNearest(0);
     }
