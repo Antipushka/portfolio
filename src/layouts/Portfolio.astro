@@ -70,20 +70,18 @@ const themeStyle = theme && {
     )}
     <ClientRouter fallback="swap" />
     <style is:global>
-      /* Move both viewport snapshots together so their shared edge stays aligned. */
+      /* Capture the visible sections near the end of Home independently of the long root. */
       @media (prefers-reduced-motion: no-preference) {
-        html[data-journal-slide]::view-transition-image-pair(root) {
-          animation: page-out var(--motion) var(--ease) both;
-          overflow: visible;
+        body[data-leaving-journal] #journal { view-transition-name: home-journal; }
+        body[data-leaving-journal] #content > :has(+ #journal) { view-transition-name: home-expertise; }
+        body[data-leaving-journal] > .site-footer { view-transition-name: home-footer; }
+        ::view-transition-old(home-journal),
+        ::view-transition-old(home-expertise),
+        ::view-transition-old(home-footer) {
+          animation: var(--motion) var(--ease) both home-section-out;
+          mix-blend-mode: normal;
         }
-        html[data-journal-slide]::view-transition-old(root),
-        html[data-journal-slide]::view-transition-new(root) {
-          animation: none;
-          height: 100%;
-          object-fit: fill;
-        }
-        html[data-journal-slide]::view-transition-new(root) { transform: translateY(100%); }
-
+        @keyframes home-section-out { to { transform: translateY(-100dvh); } }
       }
     </style>
   </head>
@@ -291,14 +289,14 @@ const themeStyle = theme && {
           && (event.navigationType === 'traverse' || event.to.hash === '#work');
       });
 
+      document.addEventListener('astro:before-preparation', (event) => {
+        if (event.from.pathname !== '/' || !/^\/journal\/[^/]+\/?$/.test(event.to.pathname)) return;
+        const page = document.body;
+        page.setAttribute('data-leaving-journal', '');
+        event.signal.addEventListener('abort', () => page.removeAttribute('data-leaving-journal'), { once: true });
+      });
       document.addEventListener('astro:after-swap', observeDividers);
       document.addEventListener('astro:before-swap', (event) => {
-        if (event.from.pathname === '/' && event.newDocument.querySelector('.journal-article')) {
-          const root = event.newDocument.documentElement;
-          root.setAttribute('data-journal-slide', '');
-          const clear = () => document.documentElement.removeAttribute('data-journal-slide');
-          void event.viewTransition.finished.then(clear, clear);
-        }
         if (!('IntersectionObserver' in window)) return;
         event.newDocument.documentElement.setAttribute('data-text-motion', '');
         const nextContent = event.newDocument.getElementById('content');
