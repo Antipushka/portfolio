@@ -269,6 +269,33 @@ const themeStyle = theme && {
 
       document.addEventListener('astro:before-preparation', (event) => {
         closeMenu();
+        if (event.from.pathname === '/' && /^\/journal\/[^/]+\/?$/.test(event.to.pathname)
+          && event.navigationType !== 'traverse') {
+          const load = event.loader;
+          event.loader = async () => {
+            await load();
+            if (event.signal.aborted || event.defaultPrevented || event.newDocument === document) return;
+            const article = event.newDocument.querySelector('.journal-article');
+            const heading = article?.querySelector<HTMLElement>('h1');
+            if (heading) {
+              // Include the title in the incoming snapshot instead of revealing it after the slide.
+              heading.setAttribute('data-text-visible', '');
+              heading.style.animation = 'none';
+            }
+            const cover = article?.querySelector<HTMLImageElement>('.article-cover img');
+            if (!cover || !cover.getAttribute('src')) return;
+            const image = new Image();
+            image.fetchPriority = 'high';
+            image.sizes = cover.sizes;
+            image.srcset = cover.srcset;
+            image.src = new URL(cover.getAttribute('src')!, event.to).href;
+            // A slow or unavailable image must never hold navigation indefinitely.
+            await Promise.race([
+              image.decode().catch(() => undefined),
+              new Promise<void>(resolve => window.setTimeout(resolve, 250)),
+            ]);
+          };
+        }
         returningToWork = /^\/works\/[^/]+/.test(event.from.pathname)
           && event.to.pathname === '/'
           && (event.navigationType === 'traverse' || event.to.hash === '#work');
