@@ -70,14 +70,10 @@ const themeStyle = theme && {
     )}
     <ClientRouter fallback="swap" />
     <style is:global>
-      /* Capture the visible sections near the end of Home independently of the long root. */
+      /* Keep the Journal cards visible while the root captures the footer only within the viewport. */
       @media (prefers-reduced-motion: no-preference) {
         body[data-leaving-journal] #journal { view-transition-name: home-journal; }
-        body[data-leaving-journal] #content > :has(+ #journal) { view-transition-name: home-expertise; }
-        body[data-leaving-journal] > .site-footer { view-transition-name: home-footer; }
-        ::view-transition-old(home-journal),
-        ::view-transition-old(home-expertise),
-        ::view-transition-old(home-footer) {
+        ::view-transition-old(home-journal) {
           animation: var(--motion) var(--ease) both home-section-out;
           mix-blend-mode: normal;
         }
