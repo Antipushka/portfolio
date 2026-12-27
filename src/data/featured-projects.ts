@@ -342,7 +342,11 @@ function projectVideo(project: string, filename: string): string {
   return video;
 }
 
-export const portfolioProjects = [...projects, ...catalogueProjects].map((project, index) => ({
+// Within each year, follow the publication order on Behance (newest first).
+const orderedProjects = [...projects, ...catalogueProjects.slice().reverse()]
+  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+
+export const portfolioProjects = orderedProjects.map((project, index) => ({
   ...project,
   number: String(index + 1).padStart(2, '0'),
   cover: projectImage(project.assetFolder, project.coverFrame ?? 'cover'),
@@ -357,11 +361,6 @@ export const portfolioProjects = [...projects, ...catalogueProjects].map((projec
   })),
 }));
 
-export const featuredProjects = portfolioProjects.slice(0, projects.length);
-
-const middle = Math.ceil(featuredProjects.length / 2);
-export const catalogueOrder = [
-  ...featuredProjects.slice(0, middle),
-  ...portfolioProjects.slice(featuredProjects.length),
-  ...featuredProjects.slice(middle),
-];
+const featuredSlugs = new Set(projects.map(({ slug }) => slug));
+export const featuredProjects = portfolioProjects.filter(({ slug }) => featuredSlugs.has(slug));
+export const catalogueOrder = portfolioProjects;
