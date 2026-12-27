@@ -20,7 +20,7 @@ const frameOrder = [
   ['fara', 'clean-20'],
   ['alcove', 'clean-17'],
   ['morant', 'clean-01'],
-  ['fara', 'clean-19'],
+  ['fara', 'clean-01'],
   ['kestrel', 'phone-residence'],
 
   ['alcove', 'clean-22'],
@@ -28,7 +28,7 @@ const frameOrder = [
   ['platoon', '06'],
   ['fara', 'clean-07'],
   ['alcove', 'clean-11'],
-  ['morant', 'clean-00'],
+  ['morant', 'cover'],
 ] as const;
 
 // Only device mockups in the shared carousel. Keep the full Space gallery above.
