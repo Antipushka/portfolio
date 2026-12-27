@@ -4,7 +4,7 @@ import Portfolio from '../../layouts/Portfolio.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import MoreWorks from '../../components/MoreWorks.astro';
 import { publicationsFor } from '../../data/projects';
-import { portfolioProjects } from '../../data/featured-projects';
+import { portfolioProjects, projectImage } from '../../data/featured-projects';
 
 export function getStaticPaths() {
   return portfolioProjects.map((project) => ({
@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const cleanShots = project.slug === 'kestrel-residence';
 const rows: [string, string][] = [
   ['Project', project.title],
   ['Sector', project.sector],
@@ -40,22 +41,26 @@ rows.push(['Role', project.role]);
       <p>{project.overview}</p>
     </CaseDetails>
     {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
-      <section class="case-gallery project-case-gallery" aria-label={chapter.title}>
-        {chapter.images.map(({ image, alt, video }) => (
-          <figure>
-            {video ? (
-              <video muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback
-                poster={image.src} width={image.width} height={image.height} aria-label={alt}>
-                <source src={video} type="video/mp4" />
-              </video>
-            ) : <Image quality={93} format="webp"
-              src={image}
-              alt={alt}
-              widths={[480, 800, 1200, 1920]}
-              sizes="100vw"
-            />}
-          </figure>
-        ))}
+      <section class:list={["case-gallery", "project-case-gallery", { "clean-shots": cleanShots }]} aria-label={chapter.title}>
+        {chapter.images.map(({ name, image: original, alt, video }) => {
+          const image = cleanShots ? projectImage(project.assetFolder, `clean-${name}`) : original;
+          const square = cleanShots && image.width === image.height;
+          return (
+            <figure class:list={{ square }}>
+              {video ? (
+                <video muted loop playsinline preload="none" disablepictureinpicture disableRemotePlayback
+                  poster={image.src} width={image.width} height={image.height} aria-label={alt}>
+                  <source src={video} type="video/mp4" />
+                </video>
+              ) : <Image quality={93} format="webp"
+                src={image}
+                alt={alt}
+                widths={[480, 800, 1200, 1920]}
+                sizes={square ? "(max-width: 680px) 100vw, 50vw" : "100vw"}
+              />}
+            </figure>
+          );
+        })}
       </section>
     ))}
     <section class="case-details type-label" aria-labelledby="case-approach-title">
@@ -72,6 +77,10 @@ rows.push(['Role', project.role]);
   .project-case-cover { display: block; width: 100%; height: auto; }
   .project-case-gallery + .project-case-gallery { margin-block-start: var(--gutter); }
   .project-case-gallery video { pointer-events: none; }
+  @media (min-width: 681px) {
+    .project-case-gallery.clean-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .clean-shots figure:not(.square) { grid-column: 1 / -1; }
+  }
 </style>
 
 <script>
