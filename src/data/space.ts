@@ -3,7 +3,7 @@ import { galleryFor, portfolioProjects, projectImage } from './featured-projects
 // Each row mixes all six projects. The order also separates them across the seams.
 const frameOrder = [
   ['kestrel', 'phone-facade'],
-  ['toy-museum', 'clean-06'],
+  ['toy-museum', 'clean-12'],
   ['fara', 'clean-11'],
   ['platoon', '02'],
   ['morant', 'clean-05'],
@@ -36,7 +36,6 @@ const floatingOrder = [
   ['platoon', '02'],
   ['fara', 'clean-20'],
   ['alcove', 'clean-31'],
-  ['toy-museum', 'clean-06'],
   ['morant', 'clean-05'],
   ['kestrel', 'tablet-floor-plan'],
 ] as const;
