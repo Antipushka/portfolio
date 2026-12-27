@@ -79,6 +79,10 @@ const projects: FeaturedProject[] = [
   },
   {
     slug: 'alcove',
+    links: {
+      behance: 'https://www.behance.net/gallery/184134059/Alcove-Premium-Workspaces',
+      dprofile: 'https://dprofile.ru/case/45105/alcove-premialnye-kovorkingi',
+    },
     assetFolder: 'alcove',
     title: 'Alcove',
     sector: sectorNames.hospitality,
@@ -128,6 +132,10 @@ const projects: FeaturedProject[] = [
   },
   {
     slug: 'fara',
+    links: {
+      behance: 'https://www.behance.net/gallery/180972875/Fara-Real-Estate-Website-Branding',
+      dprofile: 'https://dprofile.ru/case/45184/fara-sait-developera',
+    },
     assetFolder: 'fara',
     title: 'Fara',
     sector: sectorNames.realEstate,
@@ -177,6 +185,10 @@ const projects: FeaturedProject[] = [
   },
   {
     slug: 'morant',
+    links: {
+      behance: 'https://www.behance.net/gallery/181093769/Morant-Branding-E-commerce-Website',
+      dprofile: 'https://dprofile.ru/case/47603/morant-brending-i-sait',
+    },
     assetFolder: 'morant',
     title: 'Morant®',
     sector: sectorNames.ecommerce,
