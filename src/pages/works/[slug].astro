@@ -4,7 +4,7 @@ import Portfolio from '../../layouts/Portfolio.astro';
 import CaseDetails from '../../components/CaseDetails.astro';
 import MoreWorks from '../../components/MoreWorks.astro';
 import { publicationsFor } from '../../data/projects';
-import { portfolioProjects, projectImage } from '../../data/featured-projects';
+import { portfolioProjects, projectImage, galleryFor } from '../../data/featured-projects';
 
 export function getStaticPaths() {
   return portfolioProjects.map((project) => ({
@@ -40,7 +40,7 @@ rows.push(['Role', project.role]);
     <CaseDetails {rows} publications={publicationsFor(project)}>
       <p>{project.overview}</p>
     </CaseDetails>
-    {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
+    {galleryFor(project).filter(({ images }) => images.length > 0).map((chapter) => (
       <section class="case-gallery project-case-gallery clean-shots" aria-label={chapter.title}>
         {chapter.images.map(({ name, image: original, alt, video }) => {
           const image = isKestrel ? projectImage(project.assetFolder, `clean-${name}`) : original;
