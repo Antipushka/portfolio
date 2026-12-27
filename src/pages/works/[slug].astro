@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const cleanShots = project.slug === 'kestrel-residence';
+const isKestrel = project.slug === 'kestrel-residence';
 const rows: [string, string][] = [
   ['Project', project.title],
   ['Sector', project.sector],
@@ -41,10 +41,10 @@ rows.push(['Role', project.role]);
       <p>{project.overview}</p>
     </CaseDetails>
     {project.chapters.filter(({ images }) => images.length > 0).map((chapter) => (
-      <section class:list={["case-gallery", "project-case-gallery", { "clean-shots": cleanShots }]} aria-label={chapter.title}>
+      <section class="case-gallery project-case-gallery clean-shots" aria-label={chapter.title}>
         {chapter.images.map(({ name, image: original, alt, video }) => {
-          const image = cleanShots ? projectImage(project.assetFolder, `clean-${name}`) : original;
-          const square = cleanShots && image.width === image.height;
+          const image = isKestrel ? projectImage(project.assetFolder, `clean-${name}`) : original;
+          const square = !video && image.width === image.height;
           return (
             <figure class:list={{ square }}>
               {video ? (
