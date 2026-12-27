@@ -1,9 +1,9 @@
 import { galleryFor, portfolioProjects, projectImage } from './featured-projects';
 
-// Each row mixes all six projects. The order also separates them across the seams.
+// Keep neighbouring projects distinct, including across the grid seams.
 const frameOrder = [
   ['kestrel', 'phone-facade'],
-  ['toy-museum', 'clean-12'],
+  ['toy-museum', 'cover'],
   ['fara', 'clean-11'],
   ['platoon', '02'],
   ['morant', 'clean-05'],
@@ -11,7 +11,7 @@ const frameOrder = [
 
   ['morant', 'clean-07'],
   ['alcove', 'clean-31'],
-  ['toy-museum', 'clean-10'],
+  ['platoon', 'clean-12b'],
   ['kestrel', 'tablet-floor-plan'],
   ['platoon', 'clean-08'],
   ['fara', 'clean-09'],
@@ -20,10 +20,10 @@ const frameOrder = [
   ['fara', 'clean-20'],
   ['alcove', 'clean-17'],
   ['morant', 'clean-01'],
-  ['toy-museum', 'clean-13'],
+  ['fara', 'clean-19'],
   ['kestrel', 'phone-residence'],
 
-  ['toy-museum', 'clean-17'],
+  ['alcove', 'clean-22'],
   ['kestrel', 'laptop-residences'],
   ['platoon', '06'],
   ['fara', 'clean-07'],
@@ -45,6 +45,9 @@ const projectsByFolder = new Map(portfolioProjects.map(project => [project.asset
 function spaceFrame([folder, name]: readonly [string, string]) {
   const project = projectsByFolder.get(folder);
   if (!project) throw new Error(`Missing Space project: ${folder}`);
+  if (name === 'cover') {
+    return { image: project.cover, alt: project.title, title: project.title, slug: project.slug };
+  }
   const frame = galleryFor(project).flatMap(({ images }) => images).find(image => image.name === name);
   if (!frame) throw new Error(`Missing Space frame: ${folder}/${name}`);
 
