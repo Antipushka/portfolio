@@ -18,6 +18,19 @@ import { projectEmail } from '../data/contact';
           <span class="visually-hidden">Email</span>
           <input type="email" name="email" autocomplete="email" placeholder="Email" maxlength="254" required />
         </label>
+        <label class="budget-field" data-divider="bottom">
+          <span class="visually-hidden">Project budget</span>
+          <select name="budget" required>
+            <option value="" disabled selected hidden>Select your budget</option>
+            <option>$1,000 – $2,000</option>
+            <option>$2,000 – $5,000</option>
+            <option>$5,000+</option>
+            <option>Not sure yet</option>
+          </select>
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16">
+            <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </label>
         <label class="message-field" data-divider="bottom">
           <span class="visually-hidden">Message</span>
           <textarea name="message" placeholder="Message" rows="6" maxlength="5000" required></textarea>
@@ -46,24 +59,61 @@ import { projectEmail } from '../data/contact';
     margin-block-start: 40px;
   }
   .contact-details label { display: block; }
-  .contact-details :is(input, textarea, button) {
+  .contact-details :is(input, textarea, select, button) {
     color: inherit;
     background: transparent;
     border: 0;
   }
-  .contact-details :is(input, textarea) {
+  .contact-details :is(input, textarea, select) {
     display: block;
     width: 100%;
     padding: 12px 0;
     border-radius: 0;
   }
   .contact-details :is(input, textarea)::placeholder { color: var(--muted); }
-  .contact-details :is(input, textarea, button):focus-visible {
+  .contact-details :is(input, textarea, select, button):focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
   .contact-details textarea { min-height: 139px; resize: vertical; }
-  .message-field, .contact-submit { grid-column: 1 / -1; }
+  .budget-field { position: relative; }
+  .budget-field select {
+    appearance: none;
+    font: inherit;
+    letter-spacing: inherit;
+    padding-inline-end: 28px;
+    cursor: pointer;
+  }
+  .budget-field select:invalid { color: var(--muted); }
+  .budget-field svg {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .budget-field option { color: var(--ink); background: var(--paper); }
+  @supports (appearance: base-select) and selector(select::picker(select)) {
+    .budget-field select, .budget-field select::picker(select) { appearance: base-select; }
+    .budget-field select::picker-icon { display: none; }
+    .budget-field select:open + svg { transform: translateY(-50%) rotate(180deg); }
+    .budget-field select::picker(select) {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0;
+    }
+    .budget-field option {
+      padding: 12px 16px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .budget-field option:is(:hover, :focus-visible, :checked) {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+  .budget-field, .message-field, .contact-submit { grid-column: 1 / -1; }
   .contact-submit button { padding: 0; cursor: pointer; }
   .contact-submit button:hover { text-decoration: underline; }
   .contact-submit p { margin-block-start: 8px; color: var(--muted); }
@@ -89,7 +139,7 @@ import { projectEmail } from '../data/contact';
     event.preventDefault();
     const data = new FormData(form);
     const subject = encodeURIComponent('Project inquiry');
-    const message = encodeURIComponent(`Name: ${data.get('name')}\r\nEmail: ${data.get('email')}\r\n\r\n${data.get('message')}`);
+    const message = encodeURIComponent(`Name: ${data.get('name')}\r\nEmail: ${data.get('email')}\r\nProject budget: ${data.get('budget')}\r\n\r\n${data.get('message')}`);
     const draft = document.createElement('a');
     draft.href = `${form.action}?subject=${subject}&body=${message}`;
     draft.click();
