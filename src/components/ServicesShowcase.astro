@@ -83,7 +83,7 @@ const { services } = Astro.props;
     }
     .service-panel[data-active] { visibility: visible; }
     .service-panel .editorial-copy { grid-area: 1 / 2; margin-inline-end: var(--gutter); }
-    .service-panel img { grid-area: 1 / 1; display: block; width: min(92%, calc(100% - var(--gutter)), 48svh, 25rem); height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+    .service-panel img { grid-area: 1 / 1; display: block; width: min(92%, calc(100% - var(--gutter)), 48svh, 25rem); height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; }
   }
 </style>
 
