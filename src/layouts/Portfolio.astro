@@ -81,6 +81,11 @@ const themeStyle = theme && {
         }
         @keyframes home-section-out { to { transform: translateY(-100dvh); } }
       }
+      @media (prefers-reduced-motion: no-preference) {
+        [data-text-motion] .case-index:not([data-text-visible]) { opacity: 0; }
+        [data-text-motion] #content .case-header h1[data-text-visible],
+        [data-text-motion] #content .case-details p[data-text-visible] { animation: none; }
+      }
     </style>
   </head>
   <body class="type-body">
@@ -146,6 +151,47 @@ const themeStyle = theme && {
       let dividerObserver: IntersectionObserver | undefined;
       let textObserver: IntersectionObserver | undefined;
 
+      const caseMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+
+      function revealCaseText(target: Element) {
+        if (!caseMotion.matches || !target.matches('.case-header :is(h1, .case-index), .case-details p')) return;
+        if (target.childElementCount || !target.textContent?.trim()) return;
+
+        const heading = target.closest('.case-header') !== null;
+        const text = target.textContent;
+        const letters = Array.from(text);
+        const step = heading ? 32 : Math.min(8, 850 / letters.length);
+        const fragment = document.createDocumentFragment();
+        const parts: HTMLElement[] = [];
+        for (const letter of letters) {
+          if (/\s/.test(letter)) {
+            fragment.append(letter);
+            continue;
+          }
+          const part = document.createElement('span');
+          part.textContent = letter;
+          part.style.position = 'relative';
+          fragment.append(part);
+          parts.push(part);
+        }
+
+        // Leave wrapping and line heights in the normal inline flow.
+        target.replaceChildren(fragment);
+        const animations = parts.map((part, i) => part.animate([
+          { opacity: 0, top: heading ? '50px' : '20px' },
+          { opacity: 1, top: '0px' },
+        ], {
+          duration: heading ? 780 : 540,
+          delay: i * step,
+          easing: 'cubic-bezier(.22, .61, .36, 1)',
+          fill: 'backwards',
+        }));
+        const restore = () => {
+          if (target.firstElementChild === parts[0]) target.textContent = text;
+        };
+        animations.at(-1)?.finished.then(restore, restore);
+      }
+
       function observeText() {
         if (!('IntersectionObserver' in window)) return;
         textObserver?.disconnect();
@@ -153,11 +199,12 @@ const themeStyle = theme && {
           entries.forEach(({ target, isIntersecting }) => {
             if (!isIntersecting) return;
             target.setAttribute('data-text-visible', '');
+            revealCaseText(target);
             observer.unobserve(target);
           });
         }, { rootMargin: '0px 0px -24px 0px' });
         document.querySelectorAll(
-          ':is(#content, .footer-contact) :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible]), .footer-links:not([data-text-visible])',
+          '.case-index:not([data-text-visible]), :is(#content, .footer-contact) :is(h1, h2, h3, h4, h5, h6, p, figcaption, [data-text-reveal]):not(.visually-hidden, dialog *, [role="status"], [data-text-visible]), .footer-links:not([data-text-visible])',
         ).forEach(text => textObserver?.observe(text));
         document.documentElement.setAttribute('data-text-motion', '');
         document.documentElement.setAttribute('data-text-ready', '');
