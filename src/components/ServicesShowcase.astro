@@ -100,30 +100,52 @@ const { services } = Astro.props;
       this.controller = new AbortController();
       const { signal } = this.controller;
       const animatedLayout = matchMedia('(min-width: 1200px) and (prefers-reduced-motion: no-preference)');
-      const update = () => {
-        this.frame = 0;
+      const measure = () => {
         const travel = this.offsetHeight - stage.offsetHeight;
-        if (travel <= 0) return;
+        if (travel <= 0) return null;
 
         const anchor = parseFloat(getComputedStyle(stage).insetBlockStart);
         const elapsed = anchor - this.getBoundingClientRect().top;
-        const progress = Math.min(1, Math.max(0, elapsed / travel));
-        const position = progress * (count - 1);
-        const index = Math.min(Math.floor(position), count - 2);
+        const step = travel / (count - 1);
+        return { elapsed, travel, step, position: Math.min(count - 1, Math.max(0, elapsed / step)) };
+      };
+      const update = () => {
+        this.frame = 0;
+        const state = measure();
+        if (!state) return;
+        const { position, step, elapsed } = state;
+        const nearest = Math.round(position);
+        const aligned = Math.abs(elapsed - nearest * step) <= 1;
+        const current = aligned ? nearest : position;
+        const index = Math.min(Math.floor(current), count - 2);
         const start = titles[index].offsetLeft;
         const distance = titles[index + 1].offsetLeft - start;
-        const x = titles[0].offsetLeft - start - distance * (position - index);
+        const x = titles[0].offsetLeft - start - distance * (current - index);
         this.style.setProperty('--track-x', x + 'px');
-        this.style.setProperty('--service-progress', String(position));
-        panels.forEach((panel, i) => panel.toggleAttribute('data-active', i === Math.round(position)));
+        this.style.setProperty('--service-progress', String(current));
+        panels.forEach((panel, i) => panel.toggleAttribute('data-active', i === nearest));
       };
       const schedule = () => {
         if (animatedLayout.matches && !this.frame) this.frame = requestAnimationFrame(update);
       };
 
       this.dataset.ready = '';
-      window.addEventListener('scroll', schedule, { signal, passive: true });
-      window.addEventListener('resize', schedule, { signal });
+      let timer = 0;
+      const snap = () => {
+        if (!animatedLayout.matches) return;
+        const state = measure();
+        if (!state || state.elapsed <= 0 || state.elapsed >= state.travel) return;
+        const delta = Math.round(state.position) * state.step - state.elapsed;
+        if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'smooth' });
+      };
+      const onScroll = () => {
+        schedule();
+        window.clearTimeout(timer);
+        if (animatedLayout.matches) timer = window.setTimeout(snap, 140);
+      };
+      signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
+      window.addEventListener('scroll', onScroll, { signal, passive: true });
+      window.addEventListener('resize', onScroll, { signal });
       animatedLayout.addEventListener('change', schedule, { signal });
       const observer = new ResizeObserver(schedule);
       titles.forEach(title => observer.observe(title));
