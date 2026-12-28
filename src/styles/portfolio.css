@@ -519,6 +519,32 @@ journal-controls button:disabled { opacity: .45; cursor: default; }
   color: var(--muted);
 }
 
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-divider-motion] #content .case-details .detail-row > .detail-label,
+  [data-divider-motion] #content .case-details .detail-row > dd:not(:has(p, ul)),
+  [data-divider-motion] #content .case-details .case-detail-links a {
+    --detail-delay: 140ms;
+    animation: case-detail-in 740ms var(--text-reveal-ease) var(--detail-delay) backwards;
+  }
+  [data-divider-motion] #content .case-details .detail-row > .detail-label {
+    --detail-delay: 40ms;
+  }
+  [data-divider-motion] #content .case-details .detail-row:not([data-divider-visible]) > .detail-label,
+  [data-divider-motion] #content .case-details .detail-row:not([data-divider-visible]) > dd:not(:has(p, ul)),
+  [data-divider-motion] #content .case-details .detail-row:not([data-divider-visible]) .case-detail-links a,
+  [data-divider-motion] #content .case-details .case-detail-links li[data-divider]:not([data-divider-visible]) a {
+    animation-play-state: paused;
+  }
+  [data-divider-motion] #content .case-details .case-detail-links a:focus-visible {
+    animation: none;
+  }
+  @keyframes case-detail-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
 .case-details dd p { max-inline-size: 60ch; }
 .case-details dd p + p { margin-block-start: 12px; }
 .case-detail-links { margin: 0; padding: 0; list-style: none; }
