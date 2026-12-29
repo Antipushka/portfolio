@@ -2,7 +2,7 @@
 interface Props { value: number }
 const { value } = Astro.props;
 ---
-<sup>[{String(value).padStart(2, '0')}]</sup>
+<sup>{String(value).padStart(2, '0')}</sup>
 
 <style>
   sup {
