@@ -1,5 +1,4 @@
 ---
-import Count from '../components/Count.astro';
 import { Image } from 'astro:assets';
 import { catalogueOrder } from '../data/featured-projects';
 
@@ -12,7 +11,7 @@ interface Props {
 const { id, hidden = false, prioritizeFirst = false } = Astro.props;
 ---
 <section {id} class="work" aria-labelledby={`${id}-title`} {hidden}>
-    <h2 id={`${id}-title`} class={id === 'work' ? 'type-h2 selected-title' : 'visually-hidden'}>Selected Works{id === 'work' && <Count value={catalogueOrder.length} />}</h2>
+    <h2 id={`${id}-title`} class="visually-hidden">Selected Works</h2>
     <work-presentation>
       {catalogueOrder.map((project, index) => (
         <a id={prioritizeFirst && index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
@@ -28,10 +27,6 @@ const { id, hidden = false, prioritizeFirst = false } = Astro.props;
       ))}
     </work-presentation>
 </section>
-
-<style>
-  .selected-title { margin: 0 var(--gutter) 32px; }
-</style>
 
 <script>
   class WorkPresentation extends HTMLElement {
