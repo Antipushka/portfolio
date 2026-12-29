@@ -1,4 +1,5 @@
 ---
+import Recognition from './Recognition.astro';
 import { Image } from 'astro:assets';
 import { catalogueOrder } from '../data/featured-projects';
 
@@ -14,6 +15,7 @@ const { id, hidden = false, prioritizeFirst = false } = Astro.props;
     <h2 id={`${id}-title`} class="visually-hidden">Selected Works</h2>
     <work-presentation>
       {catalogueOrder.map((project, index) => (
+        <div style={id === 'works-presentation' ? 'position:relative' : 'display:contents'}>
         <a id={prioritizeFirst && index === 0 ? 'featured-project' : undefined} class="project-link" href={`/works/${project.slug}/`}>
           <Image quality={93} format="webp" class="work-image" src={project.cover} alt="" widths={[480, 800, 1200, 1920]} sizes="100vw" loading={prioritizeFirst && index === 0 ? 'eager' : 'lazy'} fetchpriority={prioritizeFirst && index === 0 ? 'high' : undefined} />
           <span class="work-meta">
@@ -24,6 +26,8 @@ const { id, hidden = false, prioritizeFirst = false } = Astro.props;
             </span>
           </span>
         </a>
+        {id === 'works-presentation' && <Recognition slug={project.slug} cover full />}
+        </div>
       ))}
     </work-presentation>
 </section>

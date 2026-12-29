@@ -87,7 +87,7 @@ const figures = [
       ))}
     </ul>
   </section>
-  <section class="about-figures" aria-labelledby="recognition-title" data-divider="inset">
+  <section class="about-recognition" aria-labelledby="recognition-title" data-divider="inset">
     <h2 id="recognition-title" class="type-h2">Recognition</h2>
     <Recognition />
   </section>
@@ -95,6 +95,8 @@ const figures = [
 </Portfolio>
 
 <style>
+  .about-recognition { margin-block-start: var(--section-gap); padding: 24px var(--gutter) 0; }
+  .about-recognition h2 { margin-block-end: clamp(32px, 5vw, 80px); }
   .about-intro {
     --space-visible-height: min(34svh, 24vw, 380px);
     min-block-size: calc(100svh - var(--header-height) - var(--space-visible-height));
