@@ -62,7 +62,6 @@ const entries = [
   award-tips { position: absolute; top: 22px; left: 22px; display: flex; gap: 4px; z-index: 1; }
   award-tips.full { top: calc(var(--header-height) + 24px); left: var(--gutter); }
   button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; cursor: pointer; }
-  button :global(svg) { filter: drop-shadow(0 1px 3px #0003); }
   .tip { position: absolute; left: 0; top: 52px; width: max-content; max-width: min(260px, 70vw); padding: 10px 14px; color: white; background: #151515; text-align: left; pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity 180ms ease, transform 180ms ease; }
   button[aria-expanded=true] .tip { opacity: 1; transform: none; }
   @media (max-width: 680px) { award-tips { top: 14px; left: 14px; } }
