@@ -8,7 +8,7 @@ const description = 'Perspectives on design, technology and the process behind d
 const metadata = journalMetadata(`${title} · AD²`, description);
 const desktopCoverSizes = ['50vw', '25vw', '33vw', '33vw', '25vw', '50vw'];
 ---
-<SectionPage {title} {description} {metadata}>
+<SectionPage count={notes.length} {title} {description} {metadata}>
   <ul class="journal-list entries">
     {notes.map((note, index) => (
       <li>

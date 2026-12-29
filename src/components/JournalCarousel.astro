@@ -1,4 +1,5 @@
 ---
+import Count from '../components/Count.astro';
 import Icon from './Icon.astro';
 import JournalCard from './JournalCard.astro';
 import type { notes } from '../data/journal';
@@ -15,7 +16,7 @@ const titleId = `${id}-title`;
 ---
 <section id={id} class="journal" aria-labelledby={titleId} tabindex="-1">
   <div class="journal-header" data-divider="top">
-    <h2 id={titleId} class="type-h2">{title}</h2>
+    <h2 id={titleId} class="type-h2">{title}{id === 'journal' && <Count value={entries.length} />}</h2>
     <journal-controls hidden>
       <button type="button" data-direction="-1" aria-label="Previous journal entry"><Icon name="chevron-right" fallback="‹" /></button>
       <button type="button" data-direction="1" aria-label="Next journal entry"><Icon name="chevron-right" fallback="›" /></button>

@@ -1,4 +1,5 @@
 ---
+import Count from '../components/Count.astro';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/typography.css';
 import '../styles/portfolio.css';
@@ -23,12 +24,15 @@ interface Props {
 }
 
 const { title, description, theme, metadata, creditsOnly, noIndex } = Astro.props;
+import { catalogueOrder } from '../data/featured-projects';
+import { notes } from '../data/journal';
+
 const navigation = [
   { label: 'Home', href: '/' },
-  { label: 'Works', href: '/works/' },
+  { label: 'Works', href: '/works/', count: catalogueOrder.length },
   { label: 'Space', href: '/space/' },
   { label: 'About', href: '/about/' },
-  { label: 'Journal', href: '/journal/' },
+  { label: 'Journal', href: '/journal/', count: notes.length },
   { label: 'Contact', href: '/contact/' },
 ];
 const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
@@ -98,8 +102,8 @@ const themeStyle = theme && {
           <summary><span class="menu-open">Menu</span><span class="menu-close">Close</span></summary>
           <div class="site-menu-panel">
             <nav class="type-h1" aria-label="Main navigation">
-              {navigation.map(({ label, href }) => (
-                <a href={href} aria-current={currentPath === href ? 'page' : undefined}><span>{label}</span></a>
+              {navigation.map(({ label, href, count }) => (
+                <a href={href} aria-current={currentPath === href ? 'page' : undefined}><span>{label}{count !== undefined && <Count value={count} />}</span></a>
               ))}
             </nav>
             <section class="menu-social type-body" aria-labelledby="menu-social-title" data-divider="top">
@@ -128,8 +132,8 @@ const themeStyle = theme && {
             <div class="footer-links">
               <nav aria-label="Footer navigation">
                 <p class="type-overline">Menu</p>
-                {navigation.map(({ label, href }, index) => (
-                  <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}</span></a>
+                {navigation.map(({ label, href, count }, index) => (
+                  <a href={href} aria-current={currentPath === href ? 'page' : undefined} style={{ '--link-order': index }}><span>{label}{count !== undefined && <Count value={count} />}</span></a>
                 ))}
               </nav>
               <div class="footer-social">

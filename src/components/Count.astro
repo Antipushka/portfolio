@@ -1,0 +1,19 @@
+---
+interface Props { value: number }
+const { value } = Astro.props;
+---
+<sup>[{String(value).padStart(2, '0')}]</sup>
+
+<style>
+  sup {
+    display: inline-block;
+    margin-inline-start: 8px;
+    vertical-align: text-top;
+    padding-block-start: .28em;
+    font-size: max(12px, .33em);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    opacity: .65;
+  }
+</style>

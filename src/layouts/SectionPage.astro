@@ -1,9 +1,11 @@
 ---
+import Count from '../components/Count.astro';
 import Portfolio from './Portfolio.astro';
 import type { ComponentProps } from 'astro/types';
 
 interface Props {
   title: string;
+  count?: number;
   description: string;
   metadata?: ComponentProps<typeof Portfolio>['metadata'];
 }
@@ -13,7 +15,7 @@ const { title, description, metadata } = Astro.props;
 <Portfolio title={`${title} · AD²`} {description} {metadata}>
   <section class="section-page" aria-labelledby="section-page-title">
     <header data-divider="bottom">
-      <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}</h1>
+      <h1 id="section-page-title" tabindex="-1" class="type-h1">{title}{Astro.props.count !== undefined && <Count value={Astro.props.count} />}</h1>
     </header>
     <slot />
   </section>
