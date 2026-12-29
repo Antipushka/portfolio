@@ -37,7 +37,7 @@ rows.push(['Role', project.role]);
       loading="eager"
       fetchpriority="high"
     />
-    <CaseDetails {rows} publications={publicationsFor(project)}>
+    <CaseDetails slug={project.slug} {rows} publications={publicationsFor(project)}>
       <p>{project.overview}</p>
     </CaseDetails>
     {galleryFor(project).filter(({ images }) => images.length > 0).map((chapter) => (

@@ -1,0 +1,63 @@
+---
+import { portfolioProjects } from '../data/featured-projects';
+import RecognitionGroup from './RecognitionGroup.astro';
+import Icon from './Icon.astro';
+
+interface Props { slug?: string }
+const { slug } = Astro.props;
+const entries = [
+  { project: 'platoon', badge: 'DPA', label: 'Dprofile Award 2026 — Shortlist' },
+  { project: 'platoon', badge: 'UI', label: 'Dprofile — UI Design Recommendation' },
+  { project: 'toy-museum', badge: 'UI', label: 'Dprofile — UI Design Recommendation' },
+].flatMap(entry => {
+  if (slug && slug !== entry.project) return [];
+  const item = portfolioProjects.find(p => p.slug === entry.project);
+  return item?.links?.dprofile ? [{ ...entry, title: item.slug === 'platoon' ? 'Platoon Aviation' : 'St. Petersburg Toy Museum', href: item.links.dprofile }] : [];
+});
+
+// Dprofile badge outlines. Repeat one quarter of the UI seal around its centre.
+const quarter = 'M36.895 2.076c1.144-2.768 5.066-2.768 6.21 0 .96 2.32 4.032 2.807 5.661.897 1.944-2.28 5.673-1.068 5.906 1.919.195 2.503 2.967 3.915 5.107 2.602 2.553-1.567 5.725.738 5.024 3.65-.588 2.441 1.612 4.64 4.053 4.053 2.912-.701 5.217 2.47 3.65 5.024-1.313 2.14.099 4.912 2.602 5.107 2.987.233 4.198 3.962 1.92 5.906-1.911 1.63-1.425 4.702.896 5.661L40 40Z';
+const hex = 'M4.181 47.985C1.595 46.528 0 43.835 0 40.92V19.076c0-2.915 1.595-5.608 4.181-7.065L23.57 1.093a8.537 8.537 0 018.358 0L51.32 12.015c2.586 1.457 4.181 4.15 4.181 7.06V40.92c0 2.915-1.595 5.608-4.181 7.065L31.927 58.907a8.537 8.537 0 01-8.358 0L4.177 47.985h.004z';
+
+---
+{entries.length > 0 && (
+  <RecognitionGroup detail={!!slug}>
+    <ul class="recognition type-label">
+      {entries.map(({ badge, label, href, title }, index) => {
+        const Row = slug ? 'div' : 'a';
+        return (
+          <li data-divider={index ? 'top' : undefined}>
+            <Row class="recognition-row" {...(!slug ? { href, target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <svg aria-hidden="true" width="32" height="32" viewBox="0 0 80 80">
+                {badge === 'UI' ? (
+                  <g fill="#ad9058">
+                    <circle cx="40" cy="40" r="36"/>
+                    {[0,90,180,270].map(angle => <path transform={`rotate(${angle} 40 40)`} d={quarter}/>)}
+                  </g>
+                ) : <path fill="#303030" transform="translate(3 0) scale(1.33333)" d={hex}/>}
+                <text x="40" y="48" text-anchor="middle" fill="white" font-size="24">{badge}</text>
+              </svg>
+              <span>{label}</span>
+              {!slug && <><span class="project-name">{title}</span><span class="arrow"><Icon name="arrow-right-up" /></span><span class="visually-hidden"> (opens in a new tab)</span></>}
+            </Row>
+          </li>
+        );
+      })}
+    </ul>
+  </RecognitionGroup>
+)}
+<style>
+  .recognition { margin: 0; padding: 0; list-style: none; }
+  .recognition-row { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 4px 12px; padding-block: 16px; }
+  li:first-child .recognition-row { padding-block-start: 0; }
+  li:last-child .recognition-row { padding-block-end: 0; }
+  a.recognition-row { grid-template-columns: 32px 1.5fr 1fr auto; color: inherit; text-decoration: none; }
+  a:hover .project-name, a:focus-visible .project-name { text-decoration: underline; text-underline-offset: .2em; }
+  .arrow { display: flex; }
+  @media (max-width: 1100px) {
+    a.recognition-row { grid-template-columns: 32px 1fr auto; }
+    .project-name { grid-column: 2; color: var(--muted); }
+    a .arrow { grid-area: 1 / 3 / 3 / 4; }
+    a svg { grid-row: 1 / 3; }
+  }
+</style>

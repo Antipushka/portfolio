@@ -1,0 +1,5 @@
+---
+import DetailsRow from './DetailsRow.astro';
+interface Props { detail: boolean }
+---
+{Astro.props.detail ? <DetailsRow label="Recognition"><slot /></DetailsRow> : <slot />}

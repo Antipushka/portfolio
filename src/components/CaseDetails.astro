@@ -1,13 +1,15 @@
 ---
+import Recognition from './Recognition.astro';
 import Icon from './Icon.astro';
 import DetailsRow from './DetailsRow.astro';
 
 interface Props {
+  slug?: string;
   rows: [label: string, value: string][];
   publications?: { label: string; href: string }[];
 }
 
-const { rows, publications = [] } = Astro.props;
+const { slug, rows, publications = [] } = Astro.props;
 ---
 <section class="case-details type-label" aria-label="Project details">
   <dl>
@@ -15,6 +17,7 @@ const { rows, publications = [] } = Astro.props;
       <DetailsRow {label}>{value}</DetailsRow>
     ))}
     <DetailsRow label="About"><slot /></DetailsRow>
+    {slug && <Recognition {slug} />}
     {publications.length > 0 && (
       <DetailsRow label="Links">
         <ul class="case-detail-links">
