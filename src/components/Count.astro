@@ -12,4 +12,12 @@ const { value } = Astro.props;
     padding-block-start: .28em;
     color: var(--muted);
   }
+  @media (min-width: 1200px) {
+    :global(.site-menu) sup {
+      margin-inline-start: 4px;
+      padding-block-start: 0;
+      vertical-align: .32em;
+      line-height: 1;
+    }
+  }
 </style>
